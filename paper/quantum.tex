@@ -1,0 +1,166 @@
+\section{An open quantum version}\label{sec:quantum}
+
+This section builds a Lindbladian with the same two halves. The halting half (Theorem~\ref{thm:C}) holds for every translation-invariant finite-range Lindbladian whose drift of one local observable is close to that of the material; coherent, multi-site and non-additive perturbations are included, and the proof is a stationarity identity for macroscopic observables. The sustaining half (Theorem~\ref{thm:D}) holds on a ball of single-site perturbations under one hypothesis, a continuous-time form of Toom's theorem, stated as Hypothesis~\ref{hyp:T}.
+
+\subsection{The Lindbladian}
+
+Each site of $\Z^4$ carries the space $\mathbb C^B\otimes\mathbb C^2$ of a letter $\beta\in B$ and a \emph{kill bit} $k\in\{0,1\}$, with the basis $|\beta,k\rangle$, the \emph{computational basis}. Let $\mathfrak A$ be the quasi-local C$^*$-algebra of $\Z^4$, $\mathfrak A_{\mathrm{loc}}$ its local elements and $\tau_v$ the translations. The elements that are diagonal in the computational basis form a commutative algebra isomorphic to the continuous functions of configurations in $(B\times\{0,1\})^{\Z^4}$; the restriction of a state $\psi$ to it is a probability measure $\nu_\psi$ on configurations, the \emph{computational-basis statistics} of $\psi$. A \emph{translation-invariant finite-range Lindbladian} $\mathscr L$ is given by a finite set $R\subset\Z^4$ and elements $\mathsf h=\mathsf h^\dagger,J_1,\ldots,J_m$ of the algebra of $R$; it acts on $x\in\mathfrak A_{\mathrm{loc}}$ by the finite sum
+\[
+ \mathscr L^*(x)=\sum_{v\in\Z^4}\Bigl(i[\tau_v\mathsf h,x]+\sum_j\bigl(\tau_v(J_j)^\dagger x\,\tau_v(J_j)-\tfrac12\{\tau_v(J_j^\dagger J_j),x\}\bigr)\Bigr).
+\]
+A state $\psi$ is \emph{stationary} for $\mathscr L$ if $\psi(\mathscr L^*(x))=0$ for every $x\in\mathfrak A_{\mathrm{loc}}$.
+
+For a finite set $U\subset\Z^4$ and a map $f$ from configurations on $U$ to configurations on $U$, the channel with Kraus operators $|f(\zeta)\rangle\langle\zeta|$ measures $U$ in the computational basis and writes $f$ of the outcome; since $\sum_\zeta|\zeta\rangle\langle\zeta|=1$, the channel minus the identity is a Lindbladian with these jump operators and no Hamiltonian. For $v=(p;c)$ let $S_v=\{(p+s;c+u):s\in\{0,\be_1,\be_2\},\ u\in W\}$; the \emph{majority pattern} at $v$ is $u\mapsto\maj$ of the letters at $(p;c+u)$, $(p+\be_2;c+u)$ and $(p+\be_1;c+u)$. Four channels act at $v$:
+\begin{itemize}
+\item the vote $\mathsf V_v$ measures $\{v,v+\be_2,v+\be_1\}$ and gives $v$ the letter $\maj$ of the three letters;
+\item the check $\mathsf C_v$ measures $S_v$ and sets the kill bit of $v$ to $1$ if the majority pattern at $v$ lies in $\Pat$;
+\item the reset $\mathsf R_v$ measures $v$ and sets its kill bit to $0$;
+\item the dephasing $\Delta_v$ measures $v$ and changes nothing.
+\end{itemize}
+The material is
+\[
+ \mathscr L_0=\sum_{v\in\Z^4}\bigl[(\mathsf V_v-\mathrm{id})+(\mathsf C_v-\mathrm{id})+(\mathsf R_v-\mathrm{id})+(\Delta_v-\mathrm{id})\bigr],
+\]
+a translation-invariant finite-range Lindbladian. On diagonal states it is a classical process: every plane runs north-east-centre voting at rate $1$ per site, and the kill bit of a site is set at rate $1$ while its majority pattern is forbidden and cleared at rate $1$; letters never read kill bits. For $x\in X$, the basis state $|\hat x,0\rangle$ with letters $\hat x$ and all kill bits $0$ is fixed by every channel. The material measures and dephases every site, so it stores no qubit: what it keeps is classical information.
+
+Let $\Pi_\beta(v)$ and $\mathsf K_v$ be the projectors onto letter $\beta$ and onto kill bit $1$ at $v$, $\Pi_{\sa}(v)=\sum_{\pi(\beta)=\sa}\Pi_\beta(v)$ and likewise $\Pi_{\sbb}(v)$, and let $\mathsf F_v$ be the diagonal projector onto the letter configurations of $S_v$ whose majority pattern lies in $\Pat$.
+
+\begin{lemma}[Kill drift]\label{lem:killdrift}
+$\mathscr L_0^*(\mathsf K_v)=\mathsf F_v(1-\mathsf K_v)-\mathsf K_v$.
+\end{lemma}
+
+\begin{proof}
+In the Heisenberg picture, the channel with Kraus operators $|f(\zeta)\rangle\langle\zeta|$ sends a diagonal projector $D'$ to $\sum_\zeta\langle f(\zeta)|D'|f(\zeta)\rangle\,|\zeta\rangle\langle\zeta|$, which is the projector onto the configurations $\zeta$ with $f(\zeta)$ in the range of $D'$. Votes, dephasings, the checks at $v'\ne v$ and the resets at $v'\ne v$ never change the kill bit of $v$, so they fix $\mathsf K_v$. The check at $v$ maps $\mathsf K_v$ to $\mathsf K_v+\mathsf F_v(1-\mathsf K_v)$, and the reset at $v$ maps it to $0$.
+\end{proof}
+
+\subsection{Ordered states and the readout}
+
+Let $0<\gamma<\frac12$. A state $\psi$ on $\mathfrak A$ is a \emph{plane-ordered state} of $\mathscr L$ with tolerance $\gamma$ if it is stationary for $\mathscr L$, invariant under all translations, and $\nu_\psi$-almost surely, in every voting plane, some letter has frequency at least $1-\gamma$ and kill bits $1$ have frequency at most $\gamma$; $\cA_\gamma(\mathscr L)$ is the set of these states, and
+\[
+ V_n(\mathscr L)=\sup\bigl\{\psi\bigl(\Pi_{\sa}(0)\,\Pi_{\sbb}(4^n\be_3)\bigr):\psi\in\cA_\gamma(\mathscr L)\bigr\},\qquad\sup\emptyset=0.
+\]
+The class is defined from the generator, the translations, the voting planes, the two registers and $\gamma$. Its condition on kill bits is essential: kill bits do not feed back into the letters, and this condition is what excludes stationary states that show a forbidden readout (Remark~\ref{rem:dev-necessary}). The \emph{kill-drift deviation} of $\mathscr L$ is
+\[
+ \mathrm{dev}(\mathscr L)=\bigl\|\mathscr L^*(\mathsf K_0)-\mathscr L_0^*(\mathsf K_0)\bigr\|.
+\]
+If $\mathscr L=\mathscr L_0+\mathscr L'$ with $\mathscr L'$ translation-invariant of finite range, given by $\mathsf h'$ and $J'_j$, then $\mathrm{dev}(\mathscr L)\le\sum_v\bigl(2\|\tau_v\mathsf h'\|+2\sum_j\|J'_j\|^2\bigr)$, the sum over the translates whose support contains $0$; coherent, multi-site and non-unital terms are allowed. Changes of the material's own jump operators or rates count only through their effect on $\mathscr L^*(\mathsf K_0)$.
+
+\subsection{Macroscopic observables}
+
+Let $\psi$ be a state invariant under the in-plane translations $\tau_g$, $g\in\Z^2\times\{0\}$, with GNS representation $\Theta$ on $\mathcal H$, cyclic vector $\Omega$ and unitaries $\mathsf U_g$ with $\mathsf U_g\Theta(x)\mathsf U_g^*=\Theta(\tau_gx)$, $\mathsf U_g\Omega=\Omega$. For $a\in\mathfrak A_{\mathrm{loc}}$ let $a_L=|Q_L|^{-1}\sum_{g\in Q_L}\tau_g a$.
+
+\begin{lemma}[Macroscopic observables are central]\label{lem:central}
+For $a\in\mathfrak A_{\mathrm{loc}}$, $\Theta(a_L)$ converges strongly, as $L\to\infty$, to an operator $\bar a$ in the centre of $\Theta(\mathfrak A)''$. These limits commute; $\bar a$ is self-adjoint or positive when $a$ is, $\|\bar a\|\le\|a\|$, for in-plane $g$ the element $\tau_ga$ has the same limit $\bar a$, and products of the $\Theta(a^k_L)$ converge strongly to the products of the limits.
+\end{lemma}
+
+\begin{proof}
+For local $b$, $\Theta(a_L)\Theta(b)\Omega=\Theta(b)\Theta(a_L)\Omega+\Theta([a_L,b])\Omega$. The commutator has norm at most $2\|a\|\|b\|$ times the fraction of $g\in Q_L$ with $\tau_ga$ meeting the support of $b$, which tends to $0$, and $\Theta(a_L)\Omega=|Q_L|^{-1}\sum_{g\in Q_L}\mathsf U_g\Theta(a)\Omega$ converges by the mean ergodic theorem. The vectors $\Theta(b)\Omega$ are dense and $\|\Theta(a_L)\|\le\|a\|$, so $\Theta(a_L)$ converges strongly; the limit $\bar a$ lies in $\Theta(\mathfrak A)''$ and, since $\|[\Theta(a_L),\Theta(b)]\|\to0$, commutes with $\Theta(\mathfrak A)$. So it is central, and the centre is commutative. Self-adjointness, positivity and norm bounds pass to strong limits, $\|\tau_ga_L-a_L\|\to0$, and products of uniformly bounded strongly convergent sequences converge strongly.
+\end{proof}
+
+For central self-adjoint $Z_1,\ldots,Z_r$ we write $\E_\psi[\Phi'(Z_1,\ldots,Z_r)]=\langle\Omega,\Phi'(Z_1,\ldots,Z_r)\Omega\rangle$ for bounded Borel functions $\Phi'$, the expectation under their joint spectral measure; inequalities between commuting operators hold almost surely under it. For a diagonal local $a$, let $a^{\mathrm{cl}}(\zeta)=\lim_L|Q_L|^{-1}\sum_{g\in Q_L}a(\tau_g\zeta)$ be its in-plane frequency, which exists $\nu_\psi$-almost surely.
+
+\begin{lemma}[Diagonal observables are classical]\label{lem:diagonal}
+For diagonal local $a^1,\ldots,a^r$, the joint law of $(\bar a^1,\ldots,\bar a^r)$ under $\E_\psi$ is the joint law of $(a^{1,\mathrm{cl}},\ldots,a^{r,\mathrm{cl}})$ under $\nu_\psi$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:central}, $\E_\psi[\bar a^{k_1}\cdots\bar a^{k_j}]=\lim_L\psi(a^{k_1}_L\cdots a^{k_j}_L)$. The product is diagonal, so this is $\lim_L\int a^{k_1}_L\cdots a^{k_j}_L\dd\nu_\psi$, which equals $\int a^{k_1,\mathrm{cl}}\cdots a^{k_j,\mathrm{cl}}\dd\nu_\psi$ by bounded convergence. Bounded random vectors with the same moments have the same law.
+\end{proof}
+
+\begin{lemma}[Stationarity identity]\label{lem:identity}
+Let $\mathscr L$ be a translation-invariant finite-range Lindbladian and $\psi$ a state invariant under in-plane translations with $\psi(\mathscr L^*(x))=0$ for all $x\in\mathfrak A_{\mathrm{loc}}$. Let $a^1,\ldots,a^r\in\mathfrak A_{\mathrm{loc}}$ be self-adjoint, $A_k=\bar a^k$ and $\dot A_k=\overline{\mathscr L^*(a^k)}$. Then for every continuously differentiable $\mathfrak G$ on a box containing the ranges of the $A_k$,
+\[
+ \E_\psi\Bigl[\sum_k\partial_k\mathfrak G(A)\,\dot A_k\Bigr]=0.
+\]
+\end{lemma}
+
+\begin{proof}
+For one jump operator $J$, the map $x\mapsto J^\dagger xJ-\frac12\{J^\dagger J,x\}$ satisfies the product rule up to the term $[J^\dagger,x][y,J]$ for the product $xy$, and the Hamiltonian part is a derivation. By induction, $\mathscr L^*(x_1\cdots x_q)$ is $\sum_ix_1\cdots\mathscr L^*(x_i)\cdots x_q$ plus, for every pair $i<i'$ and every jump operator $\tau_v(J_j)$, the term with $[\tau_v(J_j)^\dagger,x_i]$ in place of $x_i$ and $[x_{i'},\tau_v(J_j)]$ in place of $x_{i'}$. For $x_i=a^k_L$ every such commutator has norm $O(1/|Q_L|)$, and only $O(|Q_L|)$ translates $\tau_v(J_j)$ fail to commute with $a^k_L$; so all these terms together have norm $O(1/|Q_L|)$. Translation invariance gives $\mathscr L^*(a^k_L)=(\mathscr L^*a^k)_L$. For a monomial $\mathfrak p$ in $r$ variables, $0=\psi(\mathscr L^*(\mathfrak p(a_L)))$ is therefore the sum of the terms $\psi(\cdots(\mathscr L^*a^k)_L\cdots)$ plus $O(1/|Q_L|)$, and by Lemma~\ref{lem:central} it converges to $\E_\psi[\sum_k\partial_k\mathfrak p(A)\dot A_k]$. This proves the identity for polynomials; a continuously differentiable $\mathfrak G$ and its gradient are uniform limits on the box of a polynomial and its gradient, and the $\dot A_k$ are bounded.
+\end{proof}
+
+The identity uses no smallness and no property of $\mathscr L$ beyond translation invariance and finite range.
+
+\subsection{The halting half under every small drift deviation}
+
+\begin{theorem}[Theorem~\ref{thm:C} in full]\label{thm:C-full}
+Let $0<\gamma\le\gamma_*=1/(12|W|)$, let $\mathscr L$ be a translation-invariant finite-range Lindbladian with $\mathrm{dev}(\mathscr L)<\frac34-2\gamma$, and let $\psi\in\cA_\gamma(\mathscr L)$. Then $\nu_\psi$-almost surely the majority letters of the voting planes form a configuration of $X$, and $\psi(\Pi_{\sa}(0)\Pi_{\sbb}(4^n\be_3))\le\frac18+2\gamma$ for every $n\in\cH$. Hence $V_n(\mathscr L)\le\frac18+2\gamma<\frac3{16}$ for every $n\in\cH$.
+\end{theorem}
+
+\begin{proof}
+Fix a transverse coordinate $c$ and a pattern $w\in\Pat$. Let $\mathsf y_{u,\beta}=\overline{\Pi_\beta(0;c+u)}$ for $u\in W$ and $\beta\in B$, let $\mathsf k_c=\overline{\mathsf K_{(0;c)}}$ and $\dot{\mathsf k}_c=\overline{\mathscr L^*(\mathsf K_{(0;c)})}$. By Lemma~\ref{lem:diagonal} and the definition of the class, almost surely $\mathsf k_c\le\gamma$ and $\mathsf y$ lies in the union of the sets $\mathcal Q_\varsigma=\{\mathsf y\in\mathcal S:\mathsf y_{u,\varsigma(u)}\ge1-\gamma\ \text{for all }u\in W\}$, $\varsigma\in B^W$, where $\mathcal S$ is the set of $\mathsf y\ge0$ with $\sum_\beta\mathsf y_{u,\beta}=1$ for every $u$. Any two of these finitely many compact sets are at distance at least $1-2\gamma$ in the maximum norm.
+
+By Lemma~\ref{lem:killdrift} and $\mathsf F_v\mathsf K_v\le\mathsf K_v$, $\mathscr L^*(\mathsf K_v)\ge\mathsf F_v-2\mathsf K_v-\mathrm{dev}(\mathscr L)$, and averaging gives $\dot{\mathsf k}_c\ge\overline{\mathsf F_{(0;c)}}-2\mathsf k_c-\mathrm{dev}(\mathscr L)$. If all the letters of $S_v$ at $(p+s;c+u)$ equal $w(u)$, the majority pattern at $v$ is $w$; so $\mathsf F_v\ge\prod_{u,s}\Pi_{w(u)}(p+s;c+u)\ge1-\sum_{u,s}\bigl(1-\Pi_{w(u)}(p+s;c+u)\bigr)$, a bound between commuting projectors, and averaging gives $\overline{\mathsf F_{(0;c)}}\ge1-3\sum_u(1-\mathsf y_{u,w(u)})$. On $\mathcal Q_w$ this is at least $1-3|W|\gamma\ge\frac34$, so $\dot{\mathsf k}_c\ge\frac34-2\gamma-\mathrm{dev}(\mathscr L)>0$ almost surely on $\{\mathsf y\in\mathcal Q_w\}$.
+
+Choose a smooth $\mathfrak h$ that equals $1$ near $\mathcal Q_w$ and $0$ near the other sets $\mathcal Q_\varsigma$, and apply Lemma~\ref{lem:identity} to the observables $\Pi_\beta(0;c+u)$ and $\mathsf K_{(0;c)}$ with $\mathfrak G(\mathsf y,\mathsf k)=\mathsf k\,\mathfrak h(\mathsf y)$. Near the support of the law of $\mathsf y$ the gradient of $\mathfrak h$ vanishes, so the identity reads $\E_\psi[\one_{\mathcal Q_w}(\mathsf y)\,\dot{\mathsf k}_c]=0$. Since $\dot{\mathsf k}_c>0$ on $\{\mathsf y\in\mathcal Q_w\}$, this event has probability $0$. By Lemma~\ref{lem:diagonal}, $\nu_\psi$-almost surely the majority letters of the planes $c+u$, $u\in W$, do not form the pattern $w$. Taking the countable union over $c$ and $w$, the majority field lies in $X$ almost surely.
+
+The readout is a diagonal observable, so $\psi(\Pi_{\sa}(0)\Pi_{\sbb}(4^n\be_3))$ is the $\nu_\psi$-probability that the letters at the two readout sites read $\sa$ and $\sbb$. The measure $\nu_\psi$ is translation-invariant, every plane has a majority letter of frequency at least $1-\gamma$, and the majority field lies in $X$. The proof of Proposition~\ref{prop:halting}(b) applies verbatim and gives the bound $\frac18+2\gamma$.
+\end{proof}
+
+\begin{remark}[A bound on the deviation is necessary]\label{rem:dev-necessary}
+Let $\mathscr L_{\mathrm{slow}}$ be $\mathscr L_0$ with the checks at rate $2\gamma$ and the resets at rate $2-2\gamma$ instead of $1$. Then $\mathscr L_{\mathrm{slow}}^*(\mathsf K_0)-\mathscr L_0^*(\mathsf K_0)=-(1-2\gamma)\bigl(\mathsf F_0(1-\mathsf K_0)+\mathsf K_0\bigr)$, and $\mathsf F_0(1-\mathsf K_0)+\mathsf K_0$ is a nonzero projector, so $\mathrm{dev}(\mathscr L_{\mathrm{slow}})=1-2\gamma$. Let $n\in\cH$, let $b_\sa,b_\sbb\in B$ have $\pi(b_\sa)=\sa$ and $\pi(b_\sbb)=\sbb$, and let $\xi_n(z,w)=b_{s_n(z)}$. Consider the diagonal state whose letters are the plane-constant lift of a uniformly random $z$-translate of $\xi_n$ and whose kill bits are independent, equal to $1$ with probability $\gamma$, the stationary probability of a two-state chain with rates $2\gamma$ and $2-2\gamma$, at the sites whose majority pattern is forbidden and $0$ elsewhere. The letters are fixed by the dynamics and each kill bit is a two-state chain at its stationary law, so the state is stationary; it is translation-invariant and lies in $\cA_\gamma(\mathscr L_{\mathrm{slow}})$, and its readout is $\frac12$. So Theorem~\ref{thm:C-full} fails if $\frac34-2\gamma$ is replaced by any number larger than $1-2\gamma$. The bound on kill bits in the definition of the class is needed as well: at $\mathscr L_0$ itself, the same letters with kill bits equal to $1$ with probability $\frac12$ at the sites whose majority pattern is forbidden give a stationary translation-invariant state in which every plane has a letter of frequency $1$, and its readout is $\frac12$.
+\end{remark}
+
+Theorem~\ref{thm:C-full} does not say that $\cA_\gamma(\mathscr L)$ is nonempty. It is nonempty for $\mathscr L_0$, whose class contains the averaged lifts of tilings, and, under Hypothesis~\ref{hyp:T}, on the ball of Theorem~\ref{thm:D-full}.
+
+\subsection{Both halves on a ball of single-site perturbations}
+
+\begin{hypothesis}[Continuous-time Toom stability for north-east-centre voting]\label{hyp:T}
+For $\mathfrak r>0$ let $(\zeta_t)_{t\ge0}$ be the process on $\{0,1\}^{\Z^2}$ started from all $0$ in which every site $p$ carries two Poisson processes, of rates $1$ and $\mathfrak r$, all these processes being independent: at a point of the first, $\zeta(p)$ becomes $\Maj(\zeta(p),\zeta(p+\be_2),\zeta(p+\be_1))$; at a point of the second, $\zeta(p)$ becomes $1$. Then $\rho_{\mathrm c}(\mathfrak r)=\sup_{t\ge0}\Prob[\zeta_t(0)=1]$ tends to $0$ as $\mathfrak r\to0$.
+\end{hypothesis}
+
+Gray \cite{gray99} proved a continuous-time analogue of Toom's stability theorem for a class of monotone interacting particle systems, and Chakraborty and Lee state that continuous-time north-east-centre voting belongs to it \cite[Section~I]{cl}. In their notation the statement above is stability of the all-$0$ configuration in the sense of \cite[Eq.~(7)]{cl}: their Theorem~1 gives this stability under a block criterion, and their Proposition~6 derives the criterion from Gray's shrinker condition for translation-invariant finite-range systems with exclusive, weakly attractive rates and two absorbing constant configurations. Since the statement in this form rests on a preprint and we do not reproduce Gray's proof, we use it as a hypothesis. Its discrete-time counterpart is Theorem~\ref{thm:toom}.
+
+A \emph{single-site Lindbladian} $\mathscr N$ is given by a self-adjoint $\mathsf h$ and operators $J_1,\ldots,J_m$ on $\mathbb C^B\otimes\mathbb C^2$; we write $\mathsf M=\sum_jJ_j^\dagger J_j$, $\mathrm{str}(\mathscr N)=\|\mathsf h\|+\frac12\|\mathsf M\|$, and $\mathscr L_0+\mathscr N$ for the Lindbladian that adds $\mathscr N$ at every site. Coherent fields, jumps that are not monomials in the computational basis, amplitude damping and couplings between letter and kill bit are all of this form.
+
+\begin{theorem}[Theorem~\ref{thm:D} in full]\label{thm:D-full}
+Assume Hypothesis~\ref{hyp:T}, and let $0<\gamma\le\gamma_*$. There is $\eps_1>0$ such that, for every single-site Lindbladian $\mathscr N$ with $\mathrm{str}(\mathscr N)\le\eps_1$ and $\mathscr L=\mathscr L_0+\mathscr N$, $V_n(\mathscr L)\ge\frac38$ for every $n\in\cN$. Together with Theorem~\ref{thm:C-full}, $\{n:V_n(\mathscr L)>\frac14\}=\cN$ at every such $\mathscr L$.
+\end{theorem}
+
+The proof has four steps: a stationary ordered state from a stability estimate (Proposition~\ref{prop:qwitness}); an exact classical description of the computational-basis statistics (Proposition~\ref{prop:product}); a survival bound for one site (Lemma~\ref{lem:survival}); and a coupling with Hypothesis~\ref{hyp:T}. The infinite-volume dynamics of such Lindbladians exists, and its generator acts on local elements by $\mathscr L^*$ \cite{nvz}; local statistics are limits of finite-volume ones. For $x\in X$ let $\nu^x_t$ be the computational-basis statistics at time $t$ of the evolution under $\mathscr L$ of the basis state $|\hat x,0\rangle$, and call a site $(p;c)$ \emph{wrong} if its letter differs from $x(c)$.
+
+\begin{proposition}[Ordered states from stability]\label{prop:qwitness}
+Let $\mathscr L$ be a translation-invariant finite-range Lindbladian with $\mathrm{dev}(\mathscr L)\le\gamma/2$. Suppose there are $\rho_*\le\gamma/(12|W|)$ and numbers $\beta_L\to0$ such that for every $x\in X$, $t\ge0$, site $v$ and $c\in\Z^2$: (S1) $\nu^x_t(v\text{ wrong})\le\rho_*$; (S2) the probability under $\nu^x_t$ that more than $2\rho_*|Q_L|$ sites of $Q_L\times\{c\}$ are wrong is at most $\beta_L$. Then for every $n\in\cN$ some $\psi\in\cA_\gamma(\mathscr L)$ has $\psi(\Pi_\sa(0)\Pi_\sbb(4^n\be_3))\ge\frac12-2\rho_*$.
+\end{proposition}
+
+\begin{proof}
+Take $x\in X$ with $\pi(x(z,w))=s_n(z)$, by (T2). Let $\psi_t$ be the state at time $t$ and $\psi^{(T)}=\frac1T\int_0^T\frac1{T^2}\sum_{c'\in\Lambda_T}\psi_t\circ\tau_{(0;c')}\dd t$. For local $x'$, $\frac{\mathrm d}{\mathrm dt}\psi_t(x')=\psi_t(\mathscr L^*x')$, so $|\psi^{(T)}(\mathscr L^*x')|\le2\|x'\|/T$; every $\psi_t$ is invariant under in-plane translations, and transverse unit translations change $\psi^{(T)}$ by at most $2/T$ in norm. A weak$^*$ limit point $\psi$ is therefore stationary and translation-invariant, and $\nu_\psi$ is the corresponding limit of the averaged statistics. As in Proposition~\ref{prop:nonhalting}, (S1) and Lemma~\ref{lem:frequencies} give $\psi(\Pi_\sa(0)\Pi_\sbb(4^n\be_3))\ge\frac12-2\rho_*$, and, as in Lemma~\ref{lem:limit}, the event that some letter fills at least $(1-2\rho_*)|Q_L|$ sites of $Q_L\times\{c\}$ has $\nu^x_t$-probability at least $1-\beta_L$ by (S2) and does not refer to $x$; with the Borel--Cantelli lemma along a sequence $L_r$ with $\sum_r(\beta_{L_r}+\beta_{L_r+1})<\infty$, $\nu_\psi$-almost surely every plane has a letter of frequency at least $1-2\rho_*\ge1-\gamma$.
+
+For the kill bits, a site $(p;c)$ with $p\in Q_L$ and forbidden majority pattern has a wrong site among its $3|W|$ inputs, which lie in the squares $Q_{L+1}$ of the planes $c+u$; so under $\nu^x_t$, with probability at least $1-|W|\beta_{L+1}$, at most $6|W|\rho_*|Q_{L+1}|$ sites of $Q_L\times\{c\}$ have a forbidden pattern. These events depend on finitely many sites and need no reference to $x$, so they pass to $\nu_\psi$, and the Borel--Cantelli lemma gives that the frequency of forbidden patterns in each plane is at most $6|W|\rho_*\le\gamma/2$ almost surely. By Lemma~\ref{lem:diagonal}, $\overline{\mathsf F_{(0;c)}}\le\gamma/2$ almost surely. By Lemma~\ref{lem:killdrift}, $\mathscr L^*(\mathsf K_v)\le\mathsf F_v-\mathsf K_v+\mathrm{dev}(\mathscr L)$, so $\dot{\mathsf k}_c\le\gamma-\mathsf k_c$ in the notation of the previous proof. Take $\mathfrak G(\mathsf k)=\mathfrak g(\mathsf k)$ with $\mathfrak g$ continuously differentiable, $\mathfrak g'=0$ on $[0,\gamma]$ and $\mathfrak g'>0$ on $(\gamma,1]$. Lemma~\ref{lem:identity} gives $\E_\psi[\mathfrak g'(\mathsf k_c)\dot{\mathsf k}_c]=0$, while $\mathfrak g'(\mathsf k_c)\dot{\mathsf k}_c<0$ on $\{\mathsf k_c>\gamma\}$; so $\mathsf k_c\le\gamma$ almost surely, and $\psi\in\cA_\gamma(\mathscr L)$.
+\end{proof}
+
+\begin{proposition}[Exact classical description]\label{prop:product}
+Let $\mathscr L=\sum_{\mathfrak c}(\mathcal E_{\mathfrak c}-\mathrm{id})+\sum_u\mathscr L_u$, where each clock $\mathfrak c$ carries a measure-then-update channel $\mathcal E_{\mathfrak c}$ with finite support at rate $1$, and each $\mathscr L_u$ is a single-site Lindbladian at site $u$. Start from a basis state. Then the computational-basis statistics at time $t$ are the law of the final reports of the following classical process. The clocks ring at the points of independent Poisson processes of rate $1$. Each site $u$ carries a nominal basis state $\eta_u$ and the time $t_u$ of its last measurement. At a ring of $\mathfrak c$ at time $t'$, every site $u$ of its support reports a basis state drawn independently from the diagonal of $e^{(t'-t_u)\mathscr L_u}(|\eta_u\rangle\langle\eta_u|)$; then the nominal states on the support become the update of the reports, and $t_u=t'$ there. At time $t$ every site reports once in the same way.
+\end{proposition}
+
+\begin{proof}
+In a finite volume with clock set $\mathfrak C$, $\mathscr L=\sum_{\mathfrak c}\mathcal E_{\mathfrak c}-|\mathfrak C|\,\mathrm{id}+\sum_u\mathscr L_u$, and the Dyson expansion of $e^{t\mathscr L}$ in the completely positive part $\sum_{\mathfrak c}\mathcal E_{\mathfrak c}$ is the average over the Poisson rings, with the free evolution $\bigotimes_ue^{s\mathscr L_u}$ between rings. By induction over the rings, given the rings and all reports so far, the state is the product of the single-site states $e^{(t'-t_u)\mathscr L_u}(|\eta_u\rangle\langle\eta_u|)$. Measuring a product state on a finite set in the computational basis gives independent outcomes with the diagonal marginals and leaves a basis state there, which the update maps to a basis state. In infinite volume both sides are limits of their finite-volume versions \cite{nvz,liggett}.
+\end{proof}
+
+\begin{lemma}[Survival of one site]\label{lem:survival}
+Let $\mathscr N$ be a single-site Lindbladian with $\mathrm{str}(\mathscr N)\le\frac1{64}$, let $\Delta$ be the full dephasing of the site, and $\mathscr L_1=\mathscr N+(\Delta-\mathrm{id})$. Then for every basis vector $\eta$ and $t\ge0$,
+\[
+ \mathfrak s(t)=\langle\eta|e^{t\mathscr L_1}(|\eta\rangle\langle\eta|)|\eta\rangle\ge e^{-\mathfrak r t},\qquad\mathfrak r=2\|\mathsf M\|+106\,\mathrm{str}(\mathscr N)^2.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $\mathfrak k=\mathrm{str}(\mathscr N)$, which we may take positive, and $\mathfrak K=\mathsf h-\frac i2\mathsf M$, so $\|\mathfrak K\|\le\mathfrak k$. Then $\mathscr L_1=\mathcal A+\mathcal B$ with the completely positive $\mathcal A(\varrho)=\sum_jJ_j\varrho J_j^\dagger+\Delta(\varrho)$ and $\mathcal B(\varrho)=-i(\mathfrak K\varrho-\varrho\mathfrak K^\dagger)-\varrho$, and $e^{s\mathcal B}(\varrho)=e^{-s}e^{-i\mathfrak Ks}\varrho\,e^{i\mathfrak K^\dagger s}$ is completely positive. Every term of the Dyson expansion of $e^{t\mathscr L_1}$ in $\mathcal A$ is completely positive. Keep only the terms in which $\mathcal A$ acts as $\Delta$, and after each $\Delta$ keep only the component along $|\eta\rangle\langle\eta|$, using $\Delta(\varrho)\ge\langle\eta|\varrho|\eta\rangle|\eta\rangle\langle\eta|$ for $\varrho\ge0$. This gives $\mathfrak s(t)\ge\mathfrak u(t)$, where $\mathfrak u(t)$ is the expectation of the product of $\mathfrak f(\text{gap})$ over the gaps of a rate-$1$ Poisson process on $[0,t]$ and $\mathfrak f(s)=|\langle\eta|e^{-i\mathfrak Ks}|\eta\rangle|^2$; equivalently $\mathfrak u(t)=e^{-t}\mathfrak f(t)+\int_0^te^{-s}\mathfrak f(s)\,\mathfrak u(t-s)\dd s$.
+
+For $\mathfrak ks\le\frac12$, $\langle\eta|e^{-i\mathfrak Ks}|\eta\rangle=1-is\langle\eta|\mathfrak K|\eta\rangle+\mathfrak e(s)$ with $|\mathfrak e(s)|\le e^{\mathfrak ks}-1-\mathfrak ks\le0.6\,\mathfrak k^2s^2$, and the real part of $1-is\langle\eta|\mathfrak K|\eta\rangle$ is $1-\frac12\mathfrak m s$ with $\mathfrak m=\langle\eta|\mathsf M|\eta\rangle\le\|\mathsf M\|$. Hence $\mathfrak f\ge\mathfrak f_0$, where $\mathfrak f_0(s)=(1-\mathfrak ms-1.2\,\mathfrak k^2s^2)_+$ for $s<s_1=1/(2\mathfrak k)$ and $\mathfrak f_0(s)=0$ for $s\ge s_1$. We show that $e^{-\mathfrak rt}\le e^{-t}\mathfrak f_0(t)+\int_0^te^{-s}\mathfrak f_0(s)e^{-\mathfrak r(t-s)}\dd s$ for all $t\ge0$. Multiplied by $e^{\mathfrak rt}$, the right side minus the left side equals $\int_{[0,t]}e^{-(1-\mathfrak r)s}\bigl(\mathfrak r\mathfrak f_0(s)\dd s+\mathrm d\mathfrak f_0(s)\bigr)$. The density $\mathfrak r\mathfrak f_0+\mathfrak f_0'$ is positive at $0$, since $\mathfrak r>\mathfrak m$, decreasing while $\mathfrak f_0>0$ and zero where $\mathfrak f_0=0$, and the only atom is a negative one at $s_1$. So the difference first increases and then decreases, it vanishes at $t=0$, and it suffices that its limit as $t\to\infty$ is nonnegative, that is $\int_0^\infty e^{-\mathfrak bs}\mathfrak f_0(s)\dd s\ge1$ with $\mathfrak b=1-\mathfrak r$. With $\mathfrak q=1.2\,\mathfrak k^2$, and since $\mathfrak f_0\ge1-\mathfrak ms-\mathfrak qs^2$ on $[0,s_1)$ and $1-\mathfrak ms-\mathfrak qs^2\le1$, this integral is at least $1/\mathfrak b-\mathfrak m/\mathfrak b^2-2\mathfrak q/\mathfrak b^3-e^{-\mathfrak bs_1}/\mathfrak b$, and it is at least $1$ as soon as $\mathfrak r\mathfrak b^2-\mathfrak m\mathfrak b-2\mathfrak q\ge e^{-\mathfrak bs_1}$. Using $\mathfrak r\ge2\mathfrak m+106\mathfrak k^2$, $\mathfrak r\le4\mathfrak k+106\mathfrak k^2\le5.7\,\mathfrak k$ and $\mathfrak k\le\frac1{64}$, we get $\mathfrak r\mathfrak b^2-\mathfrak m\mathfrak b-2\mathfrak q\ge\mathfrak r-2\mathfrak r^2-\mathfrak m-2.4\,\mathfrak k^2\ge\mathfrak m+103.6\,\mathfrak k^2-2\mathfrak r^2\ge38\,\mathfrak k^2$, while $e^{-\mathfrak bs_1}\le e^{-0.45/\mathfrak k}\le38\,\mathfrak k^2$. Finally, $\mathfrak u$ solves the renewal equation with the larger data $\mathfrak f\ge\mathfrak f_0$, and the renewal kernel is bounded by $1$, so its iterates on $[0,t]$ are bounded by $t^j/j!$; comparison gives $\mathfrak u(t)\ge e^{-\mathfrak rt}$.
+\end{proof}
+
+Without the dephasing the bound fails: for $\mathscr L_1=-i[\mathsf h,\cdot\,]$ with $\mathsf h$ the flip of two basis vectors, $\mathfrak s$ vanishes at $t=\pi/(2\|\mathsf h\|)$. The dephasing is used in the proof; whether it is needed for Theorem~\ref{thm:D-full} we do not know.
+
+\begin{proof}[Proof of Theorem~\ref{thm:D-full}]
+Choose $\eps_1\le\frac1{64}$ with $4\eps_1\le\gamma/2$ and $\rho_{\mathrm c}(6\eps_1)\le\rho_*=\gamma/(12|W|)$, by Hypothesis~\ref{hyp:T}, and put $\mathfrak r_1=6\eps_1$. Let $\mathrm{str}(\mathscr N)\le\eps_1$. At the origin only the copy of $\mathscr N$ at $0$ acts on $\mathsf K_0$, so $\mathrm{dev}(\mathscr L)\le2\|\mathsf h\|+2\|\mathsf M\|\le4\eps_1\le\gamma/2$, and the rate of Lemma~\ref{lem:survival} is at most $4\eps_1+106\eps_1^2\le\mathfrak r_1$. We verify (S1) and (S2) of Proposition~\ref{prop:qwitness}.
+
+Apply Proposition~\ref{prop:product} with the clocks $\mathsf V_v,\mathsf C_v,\mathsf R_v$ and $\mathscr L_u=\mathscr N_u+(\Delta_u-\mathrm{id})$. By Lemma~\ref{lem:survival}, a report of $u$ differs from its nominal state with probability at most $1-e^{-\mathfrak r_1\mathfrak t}$, where $\mathfrak t$ is the time since the last measurement of $u$. Let $\Upsilon_u$, $u\in\Z^4$, be independent Poisson processes of rate $\mathfrak r_1$, independent of the clocks. Realize each faulty report inside the event that $\Upsilon_u$ has a point in the last gap of $u$: that event has probability $1-e^{-\mathfrak r_1\mathfrak t}$ and is independent of the past, so an independent thinning makes the fault probability exact, and the value of a faulty report is drawn from its conditional law. This constructs the classical process of Proposition~\ref{prop:product} jointly with the $\Upsilon_u$.
+
+In each voting plane let $e$ be the binary process started from $0$ in which $e(u)$ becomes $1$ at the points of $\Upsilon_u$ and becomes $\Maj(e(u),e(u+\be_2),e(u+\be_1))$ at the rings of $\mathsf V_u$. Two properties hold at all times: (I1) if the nominal letter of $u$ is wrong, then $e(u)=1$; (I2) if $\Upsilon_u$ has a point since the last measurement of $u$, then $e(u)=1$. For (I2): $e(u)$ decreases only at rings of $\mathsf V_u$, which measure $u$. For (I1): the nominal letter of $u$ changes only at measurements of $u$. At a ring of a clock other than $\mathsf V_u$ it becomes the reported letter, which is wrong only if the nominal letter was wrong or the report is faulty, and then $e(u)=1$ by (I1) or (I2). At a ring of $\mathsf V_u$ it becomes the majority of three reported letters, which differs from the constant letter $x(c)$ of the plane only if two reports are wrong; then two of the three inputs of $e$ are $1$, and $e(u)$ becomes $1$. A final report is wrong only if the nominal letter is wrong or the report is faulty, so at every time the set of wrong sites lies inside $\{e=1\}$.
+
+In each plane, $e$ is the process of Hypothesis~\ref{hyp:T} with mark rate $\mathfrak r_1$, so $\nu^x_t(v\text{ wrong})\le\Prob[e_t(v)=1]\le\rho_{\mathrm c}(\mathfrak r_1)\le\rho_*$, which is (S1). The same process started from $0$ at times $-\sigma$, with the Poisson processes extended to negative times, increases with $\sigma$ to a limit $G_t\ge e_t$, by monotonicity of the updates; $\Prob[G_t(v)=1]\le\rho_*$, and $G_t$ restricted to a plane is a translation-equivariant function of independent Poisson processes, hence ergodic under in-plane translations. By the ergodic theorem the fraction of sites of $Q_L$ where $G_t=1$ converges almost surely to at most $\rho_*$, so the probability that it exceeds $2\rho_*$ tends to $0$ uniformly in $t$, $c$ and $x$, which is (S2). Proposition~\ref{prop:qwitness} gives $V_n(\mathscr L)\ge\frac12-2\rho_*\ge\frac38$ for $n\in\cN$, and Theorem~\ref{thm:C-full} applies because $\gamma/2<\frac34-2\gamma$.
+\end{proof}
+
+\begin{remark}[Entangling perturbations]\label{rem:entangling}
+The proof of Theorem~\ref{thm:D-full} uses that, given the clock rings and the reports, the state is a product (Proposition~\ref{prop:product}). A perturbation that entangles neighbouring sites destroys this, and Theorem~\ref{thm:D-full} says nothing about it; no failure of its conclusion for such perturbations is known. The halting half, Theorem~\ref{thm:C-full}, covers those that move the kill-bit drift by less than $\frac34-2\gamma$.
+\end{remark}

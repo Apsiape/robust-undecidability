@@ -2,7 +2,7 @@ Undecidability that survives every small change of the noise
 One cellular automaton on Z^4 and an open ball of its noisy versions that all
 read off the same undecidable set in their ordered stationary states
 Seth Douglas and Nidhal Mghirbi
-Version 1.0.0, December 2026
+Version 1.1.0, December 2026
 
 Build from this directory with an existing pdfLaTeX installation:
 python build.py

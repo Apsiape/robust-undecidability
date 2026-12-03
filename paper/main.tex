@@ -2,7 +2,7 @@
 \newcommand{\DoNotLoadEpstopdf}{}
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,mathrsfs}
 \usepackage[margin=1.08in]{geometry}
 \usepackage{microtype,array,booktabs,enumitem,xcolor}
 \usepackage{tikz}
@@ -13,6 +13,8 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{mainthm}{Theorem}
 \renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{hypothesis}{Hypothesis}
+\renewcommand{\thehypothesis}{T}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}
@@ -55,7 +57,7 @@
 \hypersetup{pdftitle={Undecidability that survives every small change of the noise},pdfauthor={Seth Douglas and Nidhal Mghirbi}}
 \title{\vspace{-1cm}\LARGE Undecidability that survives every small change of the noise\\[0.3em]\small One cellular automaton on $\Z^4$ and an open ball of its noisy versions that all read off the same undecidable set in their ordered stationary states}
 \author{Seth Douglas \and Nidhal Mghirbi}
-\date{\small Version 1.0.0, December 2026}
+\date{\small Version 1.1.0, December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -74,6 +76,7 @@
 \input{nonhalting}
 \input{ball}
 \input{restriction}
+\input{quantum}
 \input{discussion}
 \input{references}
 \end{document}
