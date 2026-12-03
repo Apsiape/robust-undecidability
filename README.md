@@ -2,7 +2,7 @@
 
 ## One cellular automaton on Z^4 and an open ball of its noisy versions that all read off the same undecidable set in their ordered stationary states
 
-Seth Douglas and Nidhal Mghirbi. Preprint, version 1.1.0, December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.24775910) (all versions); version 1.0.0: [10.5281/zenodo.24775911](https://doi.org/10.5281/zenodo.24775911).
+Seth Douglas and Nidhal Mghirbi. Preprint, version 1.1.0, December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.24775910) (all versions); version 1.1.0: [10.5281/zenodo.24777786](https://doi.org/10.5281/zenodo.24777786); version 1.0.0: [10.5281/zenodo.24775911](https://doi.org/10.5281/zenodo.24775911).
 
 ## Abstract
 
