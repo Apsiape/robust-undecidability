@@ -2,7 +2,7 @@
 
 ## One cellular automaton on Z^4 and an open ball of its noisy versions that all read off the same undecidable set in their ordered stationary states
 
-Seth Douglas and Nidhal Mghirbi. Preprint, version 1.0.0, December 2026.
+Seth Douglas and Nidhal Mghirbi. Preprint, version 1.0.0, December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.24775910) (all versions); version 1.0.0: [10.5281/zenodo.24775911](https://doi.org/10.5281/zenodo.24775911).
 
 ## Abstract
 
@@ -44,6 +44,6 @@ The language models Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Sol and GPT-6.2 A
 
 ## Citation and license
 
-Douglas, Seth, and Nidhal Mghirbi (2026). *Undecidability that survives every small change of the noise: one cellular automaton on Z^4 and an open ball of its noisy versions that all read off the same undecidable set in their ordered stationary states*. Version 1.0.0. Zenodo. [Citation metadata](CITATION.cff)
+Douglas, Seth, and Nidhal Mghirbi (2026). *Undecidability that survives every small change of the noise: one cellular automaton on Z^4 and an open ball of its noisy versions that all read off the same undecidable set in their ordered stationary states*. Version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.24775911. [Citation metadata](CITATION.cff)
 
 Paper and documentation are licensed under CC BY 4.0; the build script under MIT or Apache-2.0, at your option. [Licensing details](RIGHTS.md)

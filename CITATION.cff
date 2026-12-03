@@ -3,6 +3,7 @@ message: |-
   Preprint. Version 1.0.0. Text: CC BY 4.0. Programs: MIT or Apache-2.0.
 title: "Undecidability that survives every small change of the noise: one cellular automaton on Z^4 and an open ball of its noisy versions that all read off the same undecidable set in their ordered stationary states"
 version: 1.0.0
+doi: "10.5281/zenodo.24775910"
 date-released: '2026-12-03'
 license: CC-BY-4.0
 authors:
