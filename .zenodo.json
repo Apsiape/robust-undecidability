@@ -1,0 +1,87 @@
+{
+  "title": "Undecidability that survives every small change of the noise: one cellular automaton on Z^4 and an open ball of its noisy versions that all read off the same undecidable set in their ordered stationary states",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-03",
+  "creators": [
+    {
+      "name": "Douglas, Seth",
+      "orcid": "0009-0007-4708-3252"
+    },
+    {
+      "name": "Mghirbi, Nidhal",
+      "orcid": "0009-0005-6534-1118"
+    }
+  ],
+  "description": "Is undecidability in physics an artefact of fine-tuning? Known undecidable properties of lattice models hold for engineered interactions, and in one case an arbitrarily small perturbation makes the problem decidable. We show that in noisy dynamics an undecidable family of two-point probabilities can survive every small change of the dynamics. We fix one cellular automaton on the four-dimensional lattice: in each plane of the first two coordinates every site takes the majority of itself and its northern and eastern neighbours, as in Toom's model, and then checks a fixed tiling rule in the other two coordinates, writing an error symbol on a violation. Consider any translation-invariant, finite-range probabilistic cellular automaton that applies this rule with probability at least 1-ε at every site, with errors that may be biased and state-dependent; for small ε these include a total-variation ball of kernels with all transition probabilities positive. Over its stationary translation-invariant states in which one symbol dominates every voting plane, the supremum of the probability of seeing two fixed symbols a and b at distance 4^n along one axis is at least 3/8 if the n-th program never halts and below 3/16 if it halts. So for every such automaton, deciding whether this supremum exceeds 1/4 is equivalent to the halting problem, and no algorithm approximates it within 1/16 for all n: one undecidable set is read off every automaton of the ball, at noise bounded away from zero, from a class of states defined by the dynamics and its voting planes, with no boundary condition or prepared state. The proof combines Toom's stability theorem with the tiling simulation of Durand, Romashchenko and Shen. Whether the restriction to ordered states can be dropped is open.",
+  "keywords": [
+    "undecidability",
+    "halting problem",
+    "probabilistic cellular automata",
+    "noise",
+    "robustness",
+    "stationary measures",
+    "Toom's model",
+    "majority voting",
+    "tilings",
+    "subshifts of finite type",
+    "fine-tuning"
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "notes": "Preprint. Version 1.0.0. Text: CC BY 4.0. Programs: MIT or Apache-2.0.",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Apsiape/robust-undecidability/tree/v1.0.0",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.23780285",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.23782039",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24122307",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24122609",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24265098",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24353745",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24775399",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24147268",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24757892",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

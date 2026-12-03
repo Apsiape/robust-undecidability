@@ -1,0 +1,69 @@
+\section{Two imported theorems}\label{sec:imports}
+
+The proofs use two published theorems. Each is stated here with its hypotheses and then specialized to our setting.
+
+\subsection{Effectively closed subshifts as readouts of tilings}
+
+Durand, Romashchenko and Shen \cite{drs10} work with configurations of the plane over a finite alphabet $B$, the \emph{tiles}. A \emph{local rule} $\mathcal R$ is given by a positive integer $M$ and a list of prohibited $M\times M$ patterns; a configuration satisfies $\mathcal R$ if none of these patterns appears in it. For a second finite alphabet $C$ and a map $\pi:B\to C$ they assume that $\mathcal R$ prohibits patterns in which two letters with different $\pi$-images are vertical neighbours. Then the $\pi$-image of every configuration that satisfies $\mathcal R$ carries one letter on each vertical line, so it is a sequence in $C^\Z$; $\mathcal L(B,C,\mathcal R,\pi)\subset C^\Z$ is the set of these sequences.
+
+\begin{theorem}[{Durand, Romashchenko and Shen \cite[Theorem~1]{drs10}}]\label{thm:drs}
+The set $\mathcal L(B,C,\mathcal R,\pi)$ is an effectively closed subshift. For every effectively closed subshift $Y'\subset C^\Z$ one can find $B$, $\mathcal R$ and $\pi$ such that $Y'=\mathcal L(B,C,\mathcal R,\pi)$.
+\end{theorem}
+
+In \cite{drs10} the two alphabets are called $A$ and $B$, the rule $R$ and the subshift $S$. The same statement, as a letter factor of a two-dimensional shift of finite type, is \cite[Theorem~10, arXiv numbering]{drs12}. We use it in the following form, with the coordinates $(z,w)$ of the plane, $z$ horizontal and $w$ vertical. For a finite set $W\subset\Z^2$ and a set $\Pat$ of patterns on $W$ let
+\[
+ X_\Pat=\bigl\{x\in B^{\Z^2}:\ (x(c+u))_{u\in W}\notin\Pat\ \text{for every }c\in\Z^2\bigr\}.
+\]
+
+\begin{corollary}[Tiling data]\label{cor:tiling}
+There are a finite alphabet $B$, an integer $q\ge1$, a set $\Pat$ of patterns on the window $W=\{-q,\ldots,q\}^2$ and a map $\pi:B\to\{\sa,\sbb\}$ such that $X=X_\Pat$ satisfies:
+\begin{enumerate}[label=\textup{(T\arabic*)}]
+\item for every $x\in X$ the letter $\pi(x(z,w))$ does not depend on $w$, and the sequence $z\mapsto\pi(x(z,0))$ belongs to $Y$;
+\item for every $y\in Y$ there is $x\in X$ with $\pi(x(z,w))=y(z)$ for all $(z,w)$.
+\end{enumerate}
+In particular $X\ne\emptyset$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:Y}(a), $Y$ is an effectively closed subshift of $\{\sa,\sbb\}^\Z$. Theorem~\ref{thm:drs}, applied with $C=\{\sa,\sbb\}$ and $Y'=Y$, gives tiles $B$, a local rule $\mathcal R$ with prohibited $M\times M$ patterns, and $\pi:B\to\{\sa,\sbb\}$ with $\mathcal L(B,\{\sa,\sbb\},\mathcal R,\pi)=Y$. Let $q=\max(M-1,1)$, and let $\Pat$ be the set of patterns on $W$ whose restriction to $\{0,\ldots,M-1\}^2$ is prohibited by $\mathcal R$. Each placement of an $M\times M$ square in the plane is $c+\{0,\ldots,M-1\}^2\subset c+W$ for exactly one $c$, so $X_\Pat$ is the set of configurations that satisfy $\mathcal R$. (T1) and (T2) restate $\mathcal L(B,\{\sa,\sbb\},\mathcal R,\pi)=Y$ together with the constancy on vertical lines. $X\ne\emptyset$ because $Y\ne\emptyset$.
+\end{proof}
+
+The tile set can be computed from an algorithm that lists the forbidden words of $Y$, but it is very large, and we do not write it down. The theorems below hold for every choice of tiling data with (T1) and (T2); Section~\ref{sec:restriction} uses this freedom.
+
+\subsection{Toom's stability theorem}
+
+We state Toom's theorem \cite[Theorems~5 and~6]{toom80} in the form of Swart, Szabó and Toninelli \cite{sst}. Let $\mathfrak d\ge1$. A map $\Gamma:\{0,1\}^{\Z^{\mathfrak d}}\to\{0,1\}$ is \emph{local} if it depends on finitely many coordinates and \emph{monotone} if $\omega\le\omega'$ coordinatewise implies $\Gamma(\omega)\le\Gamma(\omega')$; $\Gamma_0$ denotes the constant map $0$. A finite set $A\subset\Z^{\mathfrak d}$ is a \emph{one-set} of $\Gamma$ if $\Gamma(\one_A)=1$, and a \emph{minimal} one-set if no proper subset is a one-set; $\mathcal O(\Gamma)$ is the set of minimal one-sets. With $(\theta_v\omega)(v')=\omega(v+v')$, the deterministic automaton of $\Gamma$ maps $\omega$ to $(\Gamma(\theta_v\omega))_{v\in\Z^{\mathfrak d}}$, and $\Gamma$ is an \emph{eroder} if this automaton, started from any configuration with finitely many zeros, reaches the all-one configuration in finitely many steps. For $\eps\in[0,1]$ the \emph{perturbed} process $(\omega^\eps_t)_{t\ge0}$ applies at every space-time point, independently, $\Gamma_0$ with probability $\eps$ and $\Gamma$ otherwise:
+\[
+ \omega^\eps_t(v)=\begin{cases}0,&\text{if $(v,t)$ is defective},\\ \Gamma(\theta_v\omega^\eps_{t-1}),&\text{otherwise,}\end{cases}
+\]
+with the defective space-time points chosen independently with probability $\eps$. Started from the all-one configuration, its one-site density converges to $\bar\rho(\eps)=\lim_{t\to\infty}\Prob[\omega^\eps_t(v)=1]$, which does not depend on $v$, the density of the upper invariant law, and the automaton is called \emph{stable} if $\lim_{\eps\to0}\bar\rho(\eps)=1$. (In \cite{sst} the noise parameter is called $p$ and configurations $x$.)
+
+\begin{theorem}[{Toom \cite[Theorems~5 and~6]{toom80}; \cite[Theorem~2 and Proposition~3]{sst}}]\label{thm:toom}
+Let $\Gamma$ be a monotone local map that is not constant.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\Gamma$ is an eroder if and only if $\bigcap_{A\in\mathcal O(\Gamma)}\mathrm{conv}(A)=\emptyset$.
+\item If $\Gamma$ is an eroder, the deterministic automaton of $\Gamma$ is stable: $\bar\rho(\eps)\to1$ as $\eps\to0$.
+\end{enumerate}
+\end{theorem}
+
+Part~(a) is \cite[Proposition~3]{sst}, a restatement of \cite[Theorem~6]{toom80} with simplifications from \cite[Section~1.3, Theorem~1]{ponselet}; part~(b) is the first half of \cite[Theorem~2]{sst}, attributed there to \cite[Theorem~5]{toom80}. The dimension $\mathfrak d$ is arbitrary in both.
+
+We apply it to the \emph{error envelope} on $\Z^4$. Write sites of $\Z^4$ as $v=(i,j;z,w)$, let $\be_1,\ldots,\be_4$ be the unit vectors, and let $W\subset\Z^2$ be the window of Corollary~\ref{cor:tiling}, viewed in the coordinates $(z,w)$; for $u\in W$ write $\hat u=(0,0;u)\in\Z^4$. Let $\Maj$ be the majority of three bits and
+\begin{equation}\label{eq:envelope}
+ \Phi(e)(v)=\max_{u\in W}\Maj\bigl(e(v+\hat u),\,e(v+\be_2+\hat u),\,e(v+\be_1+\hat u)\bigr),\qquad e\in\{0,1\}^{\Z^4}.
+\end{equation}
+So $\Phi(e)(v)=1$ when, in one of the planes read by the check at $v$, at least two of the three inputs of the vote are marked.
+
+\begin{lemma}[The envelope is stable]\label{lem:envelope}
+Let $(F_t)_{t\in\Z}$ be independent random subsets of $\Z^4$, each containing every site independently with probability $\eps$. For $\sigma\ge0$ let $e^{(\sigma)}_{-\sigma}=0$ and $e^{(\sigma)}_{t+1}=\one_{F_{t+1}}\vee\Phi(e^{(\sigma)}_t)$ for $t\ge-\sigma$. Then there is a function $\rho$ with $\rho(\eps)\to0$ as $\eps\to0$ such that
+\[
+ \Prob\bigl[e^{(\sigma)}_t(v)=1\bigr]\le\rho(\eps)\qquad\text{for all }\sigma\ge0,\ t\ge-\sigma,\ v\in\Z^4,
+\]
+and $\rho(\eps)\ge\eps$.
+\end{lemma}
+
+\begin{proof}
+Let $\Gamma(\omega)=1-\Phi(\one-\omega)(0)=\min_{u\in W}\Maj\bigl(\omega(\hat u),\omega(\be_2+\hat u),\omega(\be_1+\hat u)\bigr)$. It is local and monotone, and it is not constant, since $\Gamma(\one)=1$ and $\Gamma(0)=0$. A finite set is a one-set exactly when, for every $u\in W$, it contains at least two of the three points $\hat u$, $\be_2+\hat u$, $\be_1+\hat u$; so the minimal one-sets are the sets that contain exactly two of these three points for every $u$, and no other point. Choosing the same two points for every $u$, in the three possible ways, gives three minimal one-sets whose convex hulls project, in the coordinates $(i,j)$, onto the segment from $0$ to $\be_2$, the segment from $0$ to $\be_1$, and the segment from $\be_1$ to $\be_2$. These lie in the lines $i=0$, $j=0$ and $i+j=1$, which have no common point, so the three hulls have no common point, and $\Gamma$ is an eroder by Theorem~\ref{thm:toom}(a).
+
+The process $\one-e^{(\sigma)}_{t}$, $t\ge-\sigma$, is the perturbed process of $\Gamma$ started from all ones at time $-\sigma$, with defective set $F_t$ at time $t$. Its one-site probability of the value $1$ does not increase in time: with the same defects, the process started from all ones one step later lies above it, by monotonicity of $\Gamma$ and of $\Gamma_0$, and has the law of the original process one step earlier. So $\Prob[e^{(\sigma)}_t(v)=1]\le1-\bar\rho(\eps)=:\rho(\eps)$, which tends to $0$ by Theorem~\ref{thm:toom}(b). Finally $\Prob[e^{(\sigma)}_t(v)=1]\ge\Prob[v\in F_t]=\eps$ for $t>-\sigma$, so $\rho(\eps)\ge\eps$.
+\end{proof}

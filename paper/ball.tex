@@ -1,0 +1,45 @@
+\section{An open ball of kernels with one undecidable set}\label{sec:ball}
+
+The tolerance region $\Tol_{\eps}$ is defined by a weak inequality and contains deterministic kernels, which lie on the boundary of the set of all kernels. This section exhibits a genuine open ball of positive-rate kernels inside it and proves Theorem~\ref{thm:B}.
+
+Let $0<\vartheta\le1$ and let $K_\vartheta$ be the PCA with $k_\vartheta(\zeta)=(1-\vartheta)\,\delta_{S(\zeta)}+\vartheta\,\mathrm{u}_\Sigma$, where $\mathrm u_\Sigma$ is the uniform measure on $\Sigma$: it applies $S$ and then, with probability $\vartheta$ and independently at every site, replaces the symbol by a uniformly random one. Then $\err_S(K_\vartheta)=\vartheta(1-1/|\Sigma|)$, and every transition probability of $K_\vartheta$ is at least $\vartheta/|\Sigma|$.
+
+\begin{theorem}[Theorem~\ref{thm:B} in full]\label{thm:B-full}
+Let $0<\gamma\le\gamma_*$, let $\eps_0$ be as in Theorem~\ref{thm:A-full}, let $0<\vartheta\le\eps_0$, and let $\mathcal U=\{K:d(K,K_\vartheta)<\vartheta/(2|\Sigma|)\}$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\mathcal U$ is open, every $K\in\mathcal U$ has $k_0(\eta)(\ell)>\vartheta/(2|\Sigma|)$ for all $\eta$ and $\ell$, and $\err_S(K)<\vartheta-\vartheta/(2|\Sigma|)$; so $\mathcal U\subset\Tol_{\eps_0}$, with a margin.
+\item For every $K\in\mathcal U$, $\{n:V^\gamma_n(K)>\frac14\}=\cN$.
+\item This set is the same for all $K\in\mathcal U$. It is $\Pi^0_1$-complete, so not decidable, and if it is decidable relative to $K$ then $K$ computes the halting problem.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) $\mathcal U$ is an open ball of the metric $d$. Let $K\in\mathcal U$. For every $\eta$ and $\ell$, $k_0(\eta)(\ell)\ge k_{\vartheta,0}(\eta)(\ell)-d(K,K_\vartheta)>\vartheta/|\Sigma|-\vartheta/(2|\Sigma|)$, and
+\[
+ k_0(\eta)\bigl(\Sigma\setminus\{S(\eta)(0)\}\bigr)\le\vartheta\Bigl(1-\frac1{|\Sigma|}\Bigr)+d(K,K_\vartheta)<\vartheta-\frac\vartheta{2|\Sigma|}.
+\]
+(b) By (a), $\err_S(K)<\vartheta\le\eps_0$. By Theorem~\ref{thm:A-full}, $V^\gamma_n(K)\ge\frac38$ for $n\in\cN$ and $V^\gamma_n(K)\le\frac18+2\gamma<\frac3{16}$ for $n\in\cH$.
+(c) The first sentence restates (b). The set $\cN$ of programs that never halt is $\Pi^0_1$-complete. If it were decidable relative to $K$, so would be its complement, the halting problem.
+\end{proof}
+
+The real numbers $V^\gamma_n(K)$ may depend on $K$; the set of indices where they exceed $\frac14$ does not. The threshold $\frac14$ can be replaced by any number in $[\frac18+2\gamma,\frac38)$. Part~(c) is stated relative to $K$ because a kernel with real transition probabilities can itself encode the halting problem; for every kernel with computable transition probabilities, the set is not decidable relative to $K$. The values themselves lie within $2\gamma$ of numbers that do not depend on $K$:
+
+\begin{corollary}[The values up to the halting problem]\label{cor:degree}
+Let $f^*(n)=\max_{m\in\cN}f_m(n)$, with $f_m(n)$ as in Lemma~\ref{lem:frequencies}. For every $K\in\Tol_{\eps_0}$ and every $n\ge0$,
+\[
+ f^*(n)-\gamma\le V^\gamma_n(K)\le f^*(n)+2\gamma.
+\]
+Hence an algorithm with the halting problem as oracle approximates $n\mapsto V^\gamma_n(K)$ within $\frac1{16}$, and no algorithm does.
+\end{corollary}
+
+\begin{proof}
+The maximum exists: $f^*(n)=\frac12$ for $n\in\cN$, and for $n\in\cH$ it is $\frac12\,4^{n-m}$ for the least $m\in\cN$ with $m>n$, which exists because $\cN$ is infinite. So the halting problem computes $f^*$. The proof of Lemma~\ref{lem:frequencies} gives $\lambda(y(0)=\sa,\ y(4^n)=\sbb)\le f^*(n)\,\lambda(Y)$ for every $n$, and with this bound the proof of Proposition~\ref{prop:halting}(b) gives $\mu(R_n)\le f^*(n)+2\gamma$ for every $\mu\in\cA_\gamma(K)$. The proof of Proposition~\ref{prop:nonhalting}, run with $s_m$ in place of $s_n$ for an $m\in\cN$ that attains $f^*(n)$, gives $\nu\in\cA_\gamma(K)$ with $\nu(R_n)\ge f_m(n)-2\rho(\eps_0)>f^*(n)-\gamma$. Since $2\gamma\le\frac1{54}$, the number $f^*(n)$ approximates $V^\gamma_n(K)$ within $\frac1{16}$. An algorithm that approximated $V^\gamma_n(K)$ within $\frac1{16}$ would separate the values at least $\frac38$ from the values below $\frac3{16}$, and so decide $\cN$.
+\end{proof}
+
+\begin{remark}[Every positive-rate kernel of the region is a centre]\label{rem:every-centre}
+Let $K$ be a positive-rate PCA with $\err_S(K)<\eps_0$, and let $k_{\min}>0$ be its smallest transition probability. Every $K'$ with $d(K',K)<\min(k_{\min},\eps_0-\err_S(K))$ has all transition probabilities larger than $k_{\min}-d(K',K)>0$, and $\err_S(K')\le\err_S(K)+d(K',K)<\eps_0$. So the open ball of this radius about $K$ consists of positive-rate kernels to which Theorem~\ref{thm:A-full} applies.
+\end{remark}
+
+\begin{remark}[Why $\gamma$ comes first]\label{rem:order}
+If every transition probability of $K$ is at least $k_{\min}$, then no state is plane-ordered with tolerance $\gamma<(|\Sigma|-1)k_{\min}$. Indeed, let $\mu$ be stationary and invariant, $\eta_0\sim\mu$ and $\eta_1$ its image under $K$. Given $\eta_0$, the events $\{\eta_1(p;c)=\ell\}$ for fixed $c$ and $\ell$ are independent, of probability at most $1-(|\Sigma|-1)k_{\min}$, so by Hoeffding's inequality and the Borel--Cantelli lemma no symbol has a frequency larger than $1-(|\Sigma|-1)k_{\min}$ in any plane of $\eta_1\sim\mu$, almost surely. Hence the tolerance $\gamma$ must be fixed before the noise. In Theorem~\ref{thm:B-full} the two are compatible: the smallest transition probabilities in $\mathcal U$ are less than $\vartheta/|\Sigma|+\vartheta/(2|\Sigma|)$, and $(|\Sigma|-1)\cdot\frac{3\vartheta}{2|\Sigma|}<\frac32\eps_0<\gamma$, using $\eps_0\le\rho(\eps_0)<\gamma/2$.
+\end{remark}

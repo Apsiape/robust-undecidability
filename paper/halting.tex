@@ -1,0 +1,55 @@
+\section{Ordered states show only tilings}\label{sec:halting}
+
+This section proves part~(b) of Theorem~\ref{thm:A-full}. The argument is elementary, and it needs only that the noise is smaller than a fixed constant.
+
+\begin{proposition}[The halting bound]\label{prop:halting}
+Let $0<\gamma<\frac12$ and let $K$ be a PCA with $\err_S(K)+3|W|\gamma<\frac12$. For every $\mu\in\cA_\gamma(K)$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\mu$-almost surely the majority field $\chi(\eta)$ belongs to $X$ or is the all-$\dead$ configuration;
+\item $\mu(R_n)\le\frac18+2\gamma$ for every $n\in\cH$.
+\end{enumerate}
+\end{proposition}
+
+For the proof let $\eps=\err_S(K)$, fix $\mu\in\cA_\gamma(K)$, and let $(\eta_t)_{t\ge0}$ be the Markov chain with kernel $K$ and $\eta_0\sim\mu$. Since $\mu$ is stationary, $\eta_t\sim\mu$ for every $t$, so almost surely the majority fields $\chi_t=\chi(\eta_t)$ are defined for all $t$; they are given by one measurable map, so all $\chi_t$ have the same law. For $E\subset\Z^2$ let $\udens(E)=\limsup_{L\to\infty}|E\cap Q_L|/|Q_L|$ be its upper density. It is subadditive, and it does not change under translation of $E$, because $|(E+u)\cap Q_L|$ and $|E\cap Q_L|$ differ by at most $|Q_L\triangle(Q_L-u)|$, which is small compared with $|Q_L|$.
+
+\begin{lemma}[The majority field follows the check]\label{lem:exact}
+Almost surely $\chi_{t+1}=D(\chi_t)$ for every $t\ge0$.
+\end{lemma}
+
+\begin{proof}
+Fix $t$ and $c$; the statement for all $t$ and $c$ follows because there are countably many. For each $u\in W$ let $J_u=\{p:\eta_t(p;c+u)\ne\chi_t(c+u)\}$, the minority set of the plane of $c+u$; its upper density is at most $\gamma$. If all three inputs of the vote at $(p;c+u)$ equal $\chi_t(c+u)$, the vote returns $\chi_t(c+u)$; so outside
+\[
+ J=\bigcup_{u\in W}\bigl(J_u\cup(J_u-\be_2)\cup(J_u-\be_1)\bigr)
+\]
+the voted symbols at $(p;c+u)$, $u\in W$, are the symbols $\chi_t(c+u)$, and $S(\eta_t)(p;c)=D(\chi_t)(c)$, since the check at $(p;c)$ reads only these symbols. Here $\udens(J)\le3|W|\gamma$.
+
+Let $\Psi=\{p:\eta_{t+1}(p;c)\ne S(\eta_t)(p;c)\}$. Given $\eta_t$, the events $\{p\in\Psi\}$ are independent, each of probability at most $\eps$. By Hoeffding's inequality, for every $\varkappa>0$,
+\[
+ \Prob\bigl[\,|\Psi\cap Q_L|\ge(\eps+\varkappa)|Q_L|\ \bigm|\ \eta_t\bigr]\le\exp\bigl(-2\varkappa^2|Q_L|\bigr),
+\]
+which is summable in $L$; by the Borel--Cantelli lemma, applied for every rational $\varkappa>0$, $\udens(\Psi)\le\eps$ almost surely.
+
+So $\eta_{t+1}(p;c)=D(\chi_t)(c)$ for all $p$ outside $J\cup\Psi$, a set of upper density at most $3|W|\gamma+\eps<\frac12$. The symbol $D(\chi_t)(c)$ therefore has lower frequency larger than $\frac12$ in the plane of $c$ at time $t+1$. Almost surely the plane also has a majority symbol $\chi_{t+1}(c)$ of frequency at least $1-\gamma>\frac12$. Two different symbols cannot both have lower frequency larger than $\frac12$, so $\chi_{t+1}(c)=D(\chi_t)(c)$.
+\end{proof}
+
+\begin{lemma}[No new error symbols]\label{lem:no-new}
+Almost surely $D(\chi_0)=\chi_0$, so $\chi_0\in X$ or $\chi_0$ is the all-$\dead$ configuration.
+\end{lemma}
+
+\begin{proof}
+Fix $c$. By Lemma~\ref{lem:check}(a) and Lemma~\ref{lem:exact}, $\{\chi_0(c)=\dead\}\subset\{D(\chi_0)(c)=\dead\}=\{\chi_1(c)=\dead\}$ up to a null set. The first and the last event have the same probability, because $\chi_0$ and $\chi_1$ have the same law, so $D(\chi_0)(c)=\dead$ only where $\chi_0(c)=\dead$, up to a null set. By Lemma~\ref{lem:check}(a), $D(\chi_0)(c)=\chi_0(c)$ in all other cases. Taking the countable intersection over $c$, $D(\chi_0)=\chi_0$ almost surely, and Lemma~\ref{lem:check}(b) applies.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:halting}]
+Part~(a) is Lemma~\ref{lem:no-new}, since $\chi_0=\chi(\eta_0)$ with $\eta_0\sim\mu$. For (b), write $\chi=\chi(\eta)$ with $\eta\sim\mu$. The event $R_n$ is contained in the union of
+\[
+ \bigl\{\pi(\chi(0))=\sa,\ \pi(\chi(4^n\be_3))=\sbb\bigr\},\qquad\{\eta(0;0)\ne\chi(0)\},\qquad\{\eta(0;4^n\be_3)\ne\chi(4^n\be_3)\},
+\]
+where $\chi(0)$ and $\chi(4^n\be_3)$ are the majority symbols of the planes through the two readout sites.
+
+For a fixed $c$, a translation by $p$ within the planes changes no frequency, so it does not change $\chi(\eta)$, and by in-plane invariance $\Prob[\eta(p;c)\ne\chi(c)]$ does not depend on $p$. Averaging over $p\in Q_L$ and letting $L\to\infty$, by bounded convergence it equals $\E[1-\Fr_c(\eta,\chi(c))]\le\gamma$. So each of the last two events has probability at most $\gamma$.
+
+The first event fails when $\chi$ is the all-$\dead$ configuration, because $\pi(\dead)=\dead$. Let $\lambda$ be the image of $\mu$, restricted to $\{\chi(\eta)\in X\}$, under the map $\eta\mapsto y=(\pi(\chi(\eta)(z,0)))_{z\in\Z}$. By (T1), $y\in Y$ and $\pi(\chi(\eta)(z,w))=y(z)$ for all $(z,w)$, so the first event has probability $\lambda(y(0)=\sa,\ y(4^n)=\sbb)$. Translation by $\be_3$ maps $\{\chi\in X\}$ to itself and shifts $\chi$ and $y$ by one, so $\lambda$ is a shift-invariant measure on $Y$ of total mass at most $1$. By Lemma~\ref{lem:frequencies}, the first event has probability at most $\frac18$ for $n\in\cH$, and $\mu(R_n)\le\frac18+2\gamma$.
+\end{proof}
+
+The proof says more than the bound. In a plane-ordered state, at small noise, the majority field does not move: almost surely it is one and the same configuration of $X$, or all $\dead$, at every time, and the readout of the state is that of a translation-invariant measure on tilings, up to the minorities of the planes.

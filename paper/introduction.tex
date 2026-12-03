@@ -1,0 +1,114 @@
+\section{Introduction}\label{sec:intro}
+
+\paragraph{The question.} Many questions about lattice models are known to be undecidable: whether a translation-invariant quantum spin Hamiltonian is gapped \cite{cpw,bclp}, which phase a member of a one-parameter family of Hamiltonians is in \cite{bcw}, whether a cellular automaton, noisy or not, forgets its initial state \cite{bmm,dmforgetting}, and, under construction hypotheses stated there, which phase one classical interaction is in at a given temperature \cite{dmnoise}. These theorems encode each program into a local rule, or into a window of a parameter such as the temperature, and show that a property holds there exactly when the program halts. A standing objection is that such rules are fine-tuned. Their properties rest on exact couplings, cancellations or symmetries that an arbitrarily small change of the interaction could destroy, so the theorems might say nothing about a material that can only be specified to finite precision. For one family this has been made precise: Castilla-Castellano and Lucia \cite{ccl} show that the undecidable spectral-gap family of \cite{bclp} becomes decidable after adding a one-body term of arbitrarily small norm, the same at every site. Bausch, Cubitt and Watson list the stability of undecidability under arbitrary local perturbations of the Hamiltonian as open \cite[Discussion]{bcw}, and a recent review calls it an important open question which undecidability results are stable under natural sources of noise \cite[Section~6.3]{review}. For dynamical systems on compact spaces the known answers point the other way: a small amount of noise can remove the power to compute and make long-run statistics computable \cite{bgr}, and reachability that is robust to small perturbations is decidable \cite{asarinbouajjani,blancbournez}.
+
+This paper asks: \emph{can an undecidable family of features of one material survive every small change of its dynamics?}
+
+\paragraph{The answer for noisy dynamics.} It can. We construct one material on $\Z^4$, a deterministic cellular automaton $S$ with a finite alphabet, and consider every translation-invariant probabilistic cellular automaton of finite range that follows $S$ at every site with probability at least $1-\eps$. In $S$ every site first votes in its plane of the first two coordinates: it takes the symbol held by at least two of itself, its northern neighbour and its eastern neighbour, as in Toom's north-east-centre model \cite{toom80}. It then checks a fixed tiling rule in the remaining two coordinates: if the voted symbols around it contain a forbidden pattern or the error symbol $\dead$, it writes $\dead$, and otherwise it keeps its voted symbol (Figure~\ref{fig:material}). The tiling rule comes from the simulation theorem of Durand, Romashchenko and Shen \cite{drs10}. Read along one axis through a map to two letters, its tilings show alternating runs of $\sa$ and $\sbb$ of a single length $4^m$, for exactly the programs $m$ that never halt (apart from readouts with at most one change of letter).
+
+For such a kernel $K$, call a probability measure on configurations \emph{plane-ordered}, with tolerance $\gamma$, if it is stationary for $K$, invariant under all lattice translations, and almost surely every voting plane has one symbol of density at least $1-\gamma$. Let $V_n(K)$ be the supremum, over plane-ordered states of $K$, of the probability that the readout shows $\sa$ at the origin and $\sbb$ at distance $4^n$ along the reading axis. Theorem~\ref{thm:A} says that for every $\gamma$ in an explicit interval and every $\eps$ below a threshold that depends on $\gamma$, at every such kernel,
+\[
+ V_n(K)\ge\tfrac38\ \text{ if program $n$ never halts},\qquad V_n(K)\le\tfrac18+2\gamma<\tfrac3{16}\ \text{ if program $n$ halts}.
+\]
+The faults of $K$ may favour some symbols and may depend on the neighbourhood. These kernels contain an open ball of kernels whose transition probabilities are all positive (Theorem~\ref{thm:B}), and on that ball the set $\{n:V_n(K)>\frac14\}$ is one and the same undecidable set, the programs that never halt. The noise is bounded away from zero, and the states and the readout are defined from the kernel, the translations, the voting planes of the rule and the tolerance $\gamma$ alone: no program, boundary condition or initial state enters the definition. Noncomputable numbers that stay constant on an open region of positive-rate kernels already occur in two of our earlier papers: there they are read from cloned, anchored preparations \cite{dmcritical}, or, in every stationary state, through iterated limits of space-time statistics \cite{dmbeginning} (Section~\ref{sec:discussion}). What is new here is an undecidable set read from the simplest observable, a two-point probability, with a fixed gap.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.42]
+\begin{scope}
+ \draw[gray!60] (0,0) grid (5,5);
+ \fill[blue!25] (2,2) rectangle (3,3);
+ \fill[blue!10] (2,3) rectangle (3,4);
+ \fill[blue!10] (3,2) rectangle (4,3);
+ \draw[thick,->] (2.5,3.5) -- (2.5,3.05);
+ \draw[thick,->] (3.5,2.5) -- (3.05,2.5);
+ \node at (2.5,4.45) {\tiny N};
+ \node at (4.45,2.5) {\tiny E};
+ \draw[->] (0,-0.6) -- (1.6,-0.6) node[right] {\scriptsize $i$};
+ \draw[->] (-0.6,0) -- (-0.6,1.6) node[above] {\scriptsize $j$};
+ \node at (2.5,-1.9) {\small (a) vote};
+\end{scope}
+\begin{scope}[xshift=8cm]
+ \draw[gray!60] (0,0) grid (5,5);
+ \fill[orange!20] (1,1) rectangle (4,4);
+ \fill[orange!55] (2,2) rectangle (3,3);
+ \draw[thick] (1,1) rectangle (4,4);
+ \node at (2.5,4.45) {\tiny $c+W$};
+ \draw[->] (0,-0.6) -- (1.6,-0.6) node[right] {\scriptsize $z$};
+ \draw[->] (-0.6,0) -- (-0.6,1.6) node[above] {\scriptsize $w$};
+ \node at (2.5,-1.9) {\small (b) check};
+\end{scope}
+\begin{scope}[xshift=16cm,yshift=2cm]
+ \foreach \k in {0,...,3} {\fill[gray!15] (\k,0) rectangle (\k+1,1);}
+ \foreach \k in {4,...,7} {\fill[gray!55] (\k,0) rectangle (\k+1,1);}
+ \foreach \k in {8,...,11} {\fill[gray!15] (\k,0) rectangle (\k+1,1);}
+ \draw[gray!60] (0,0) grid (12,1);
+ \foreach \k in {0,...,3} {\node at (\k+0.5,0.5) {\tiny $\sa$};}
+ \foreach \k in {4,...,7} {\node at (\k+0.5,0.5) {\tiny $\sbb$};}
+ \foreach \k in {8,...,11} {\node at (\k+0.5,0.5) {\tiny $\sa$};}
+ \draw[thick,->] (1.5,2.1) node[above] {\scriptsize $0$} -- (1.5,1.1);
+ \draw[thick,->] (5.5,2.1) node[above] {\scriptsize $4^n$} -- (5.5,1.1);
+ \draw[->] (0,-0.6) -- (1.6,-0.6) node[right] {\scriptsize $z$};
+ \node at (6,-3.9) {\small (c) readout};
+\end{scope}
+\end{tikzpicture}
+\caption{The material. (a) In every plane of the coordinates $(i,j)$ each site takes the symbol held by at least two of itself, its northern and its eastern neighbour (Toom's north-east-centre vote). (b) Each site then reads the voted symbols in the window $c+W$ of its plane of the coordinates $(z,w)$ and writes the error symbol $\dead$ if they contain $\dead$ or a forbidden pattern. (c) Along the $z$ axis a tiling reads as alternating runs of $\sa$ and $\sbb$ of one length $4^m$ (here $4^m=4$). The event of the theorems asks for $\sa$ at the origin and $\sbb$ at distance $4^n$; along a readout with runs of length $4^m$ its frequency is $\frac12$ if $m=n$ and at most $\frac18$ otherwise.}\label{fig:material}
+\end{figure}
+
+\paragraph{How it works.} Three facts carry the proof. First, Toom's stability theorem \cite{toom80} makes ordered voting planes stable under every small noise of this kind; for each program that never halts it yields a plane-ordered stationary state that shows that program's readout up to rare errors. Second, in every plane-ordered stationary state the majority symbols of the planes follow the tiling check exactly: a voted symbol can be wrong only where one of its inputs is in the minority of its plane, and the minorities and the faults together occupy less than half of each plane. Third, the check can only write the error symbol, so in a plane-ordered stationary state it never turns a majority symbol into $\dead$, and the field of plane majorities is a tiling or all $\dead$; the noise cannot fake a forbidden readout. Gács and Reif \cite{gacsreif} introduced the stacking of Toom's vote with a computing rule to protect a computation from noise. Here the stack protects a static tiling, and the statements concern stationary states rather than trajectories from a prepared start.
+
+\paragraph{What it means, and its limits.} For noisy dynamics an undecidable family can be an open property of the dynamics, independent of the exact values of transition probabilities. The limits are these. (i) The supremum runs over plane-ordered states, not over all stationary states. The restriction is used only for halting programs. For a suitable presentation of the tiling rule it cannot be dropped at the rule itself, nor at some kernels with faults at any rate (Proposition~\ref{prop:routed}); whether it can be dropped on the ball of positive-rate kernels of Theorem~\ref{thm:B} is open, and related to an open question about Toom's model itself \cite[Section~2.4.3]{ponselet}. (ii) $V_n$ is the supremum of the correlation that the material sustains in an ordered stationary state, not its value in a selected state; for programs that never halt, the states that reach $\frac38$ are obtained by running the dynamics from a tiling. (iii) The material is engineered: its alphabet comes from a simulation theorem and is very large, and it uses four dimensions; three would suffice under a deterministic version of the simulation theorem (Remark~\ref{rem:three}). (iv) The noise is that of probabilistic cellular automata: given the present configuration, the sites update independently.
+
+\paragraph{The obvious objection.} Does the restriction to plane-ordered states hide the fine-tuning in the choice of states? The class is defined from the kernel by three conditions: stationarity, invariance under translations, and a dominant symbol in each voting plane, with a tolerance $\gamma$ that may be any number in $(0,\gamma_*]$. It refers to no program, boundary, initial state or particular kernel, and the dominant symbol is the ordered phase of Toom's model. The halting bound holds for \emph{every} state of the class at every kernel; what the class leaves out are stationary states in which some plane has no symbol of density at least $1-\gamma$, if a kernel of the ball has any, and that is the open question of limit (i).
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.25\textwidth}>{\raggedright\arraybackslash}p{.33\textwidth}>{\raggedright\arraybackslash}p{.34\textwidth}@{}}
+\toprule
+Result & What is undecidable & Robustness \\
+\midrule
+Cubitt, Pérez-García, Wolf \cite{cpw}; Bausch, Cubitt, Lucia, Pérez-García \cite{bclp} & the spectral gap, along a family of Hamiltonians, one per program & in one dimension, adding a one-body term of arbitrarily small norm at every site makes the family decidable \cite{ccl} \\
+Bausch, Cubitt, Watson \cite{bcw} & the phase, along one coupling parameter & the phase is constant on parameter sets of positive measure; stability under local perturbations is open \\
+Our earlier papers \cite{dmforgetting,dmrice} & ergodicity and other properties, along families of noisy automata & holds at one fixed rate, or at every rate of an interval, for noise of one fixed form \\
+Our earlier papers \cite{dmcritical,dmbeginning} & noncomputable numbers, one per rule & constant on an open region of positive-rate kernels; read from cloned, anchored preparations \cite{dmcritical}, or carried to every stationary state by an iterated space-time statistic \cite{dmbeginning} \\
+Our earlier paper \cite{dmnoise} & the phase of one interaction, with the temperature as input, under construction hypotheses stated there & holds on whole temperature windows, and on a relatively open set of equal-spectrum energy tables that keep the model a noisy automaton; small symmetric changes can remove the signed gap \\
+This paper & correlations at distance $4^n$ of one material, in plane-ordered stationary states & the same undecidable set at every kernel of an open ball of probabilistic cellular automata \\
+\bottomrule
+\end{tabular}
+\caption{Where the undecidability sits, and what is known about its robustness.}\label{tab:landscape}
+\end{table}
+
+\subsection{Main results}\label{sec:main}
+
+Section~\ref{sec:material} gives the definitions in full; we summarize them. A \emph{probabilistic cellular automaton} (PCA) on $\Sigma^{\Z^4}$, for a finite alphabet $\Sigma$, is a Markov kernel $K$ that, given the configuration $\eta$, chooses the new symbols of all sites independently, the symbol at a site $v$ with a law $k_v(\eta)$ on $\Sigma$ that depends on $\eta$ only through its restriction to $v+N$, for a finite set $N\subset\Z^4$, by the same rule at every site. For a deterministic cellular automaton $S$ on $\Sigma^{\Z^4}$, the \emph{error} of $K$ is the supremum, over all configurations, of the probability that $K$ does not write at the origin the symbol written by $S$:
+\[
+ \err_S(K)=\sup_{\eta}\;k_0(\eta)\bigl(\Sigma\setminus\{S(\eta)(0)\}\bigr).
+\]
+The distance of two PCA is $d(K,K')=\sup_\eta\|k_0(\eta)-k'_0(\eta)\|_{\mathrm{TV}}$. Programs are numbered $0,1,2,\ldots$ in a standard numbering, and $\cH$ is the set of programs that halt.
+
+The first theorem says that one material carries an undecidable family at every kernel within a fixed error of its rule.
+
+\begin{mainthm}[One material, every nearby kernel, one undecidable family]\label{thm:A}
+There are a finite alphabet $\Sigma$ with an error symbol $\dead$, a deterministic cellular automaton $S$ on $\Sigma^{\Z^4}$ that votes in planes and then checks a tiling (Definition~\ref{def:rule}), a readout map $\pi:\Sigma\to\{\sa,\sbb,\dead\}$ and a number $\gamma_*>0$ with the following property. Let $R_n$ be the event that $\pi(\eta(0))=\sa$ and $\pi(\eta(4^n\be_3))=\sbb$. For every $\gamma\in(0,\gamma_*]$ there is $\eps_0>0$ such that, for every PCA $K$ with $\err_S(K)\le\eps_0$, with $\cA_\gamma(K)$ its set of plane-ordered states with tolerance $\gamma$, and for every $n\ge0$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item if program $n$ never halts, some $\mu\in\cA_\gamma(K)$ has $\mu(R_n)\ge\frac38$;
+\item if program $n$ halts, every $\mu\in\cA_\gamma(K)$ has $\mu(R_n)\le\frac18+2\gamma<\frac3{16}$.
+\end{enumerate}
+\end{mainthm}
+
+Here $\be_3$ is the unit vector of the reading axis, and $\gamma_*=1/(12|W|)$, where $W$ is the window of the check. Part~(b) needs only $\err_S(K)<\frac14$ (Proposition~\ref{prop:halting}); part~(a) uses Toom's theorem. The order of quantifiers matters: at a kernel whose transition probabilities are all at least $k_{\min}$, no state is plane-ordered with a tolerance below $(|\Sigma|-1)k_{\min}$ (Remark~\ref{rem:order}), so $\gamma$ is fixed first and $\eps_0$ depends on it.
+
+The kernels of Theorem~\ref{thm:A} include deterministic ones. The next theorem gives a genuine open ball of positive-rate kernels among them.
+
+\begin{mainthm}[An open ball with one undecidable set]\label{thm:B}
+Let $\Sigma$, $S$, $\gamma$ and $\eps_0$ be as in Theorem~\ref{thm:A}, let $0<\vartheta\le\eps_0$, and let $K_\vartheta$ be the PCA that applies $S$ and then, with probability $\vartheta$ and independently at each site, replaces the symbol by a uniformly random one. Let $\mathcal U$ be the set of PCA $K$ with $d(K,K_\vartheta)<\vartheta/(2|\Sigma|)$, and let $V_n(K)=\sup\{\mu(R_n):\mu\in\cA_\gamma(K)\}$. Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\mathcal U$ is open, and every $K\in\mathcal U$ has all its transition probabilities larger than $\vartheta/(2|\Sigma|)$ and $\err_S(K)<\vartheta$;
+\item for every $K\in\mathcal U$, the set $\{n:V_n(K)>\frac14\}$ is the set of programs that never halt;
+\item this set is the same for all $K\in\mathcal U$; it is $\Pi^0_1$-complete, and it is not decidable even relative to $K$, unless $K$ computes the halting problem.
+\end{enumerate}
+\end{mainthm}
+
+The values $V_n(K)$ lie within $2\gamma$ of numbers that do not depend on $K$ and that the halting problem computes, so the function $n\mapsto V_n(K)$ can be approximated within $\frac1{16}$ with the halting problem as oracle, and by no algorithm (Corollary~\ref{cor:degree}). Every positive-rate kernel $K$ with $\err_S(K)<\eps_0$ is likewise the centre of an open ball of positive-rate kernels to which Theorem~\ref{thm:A} applies (Remark~\ref{rem:every-centre}). Section~\ref{sec:restriction} shows what the restriction to plane-ordered states does: for one presentation of the tiling rule, the noise-free rule, and kernels with faults at any rate, have translation-invariant stationary states with readout probability more than $\frac38$ at every distance $4^n$, halting or not (Proposition~\ref{prop:routed}).
+
+\paragraph{Reading guide.} Section~\ref{sec:language} defines the readout language and computes its two-point frequencies; it contains all the computability theory of the proofs. Section~\ref{sec:imports} states the two imported theorems, Toom's stability theorem and the simulation theorem, with their hypotheses, and specializes them to our setting. Section~\ref{sec:material} defines the material, the kernels and the plane-ordered states. Section~\ref{sec:halting} proves part~(b) of Theorem~\ref{thm:A}; it is elementary and uses the simulation theorem only through the existence of the tiling rule. Section~\ref{sec:nonhalting} proves part~(a) with Toom's theorem. Section~\ref{sec:ball} proves Theorem~\ref{thm:B}, Section~\ref{sec:restriction} discusses the restriction and three dimensions, and Section~\ref{sec:discussion} places the results among prior work. A reader who takes the simulation theorem as a black box can read Sections~\ref{sec:intro}, \ref{sec:material}, \ref{sec:halting} and~\ref{sec:discussion}, with Section~\ref{sec:language} and the statements of Section~\ref{sec:imports}.

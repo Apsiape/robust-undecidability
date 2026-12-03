@@ -1,0 +1,43 @@
+\section{The readout language}\label{sec:language}
+
+We fix a standard numbering of the programs of a universal machine, run on empty input, as $0,1,2,\ldots$. Let $\cH$ be the set of programs that halt and $\cN=\N\setminus\cH$ the set of programs that never halt. In a standard numbering every program has infinitely many equivalent indices, so $\cN$ is infinite; $\cN$ is $\Pi^0_1$-complete, so it is not decidable.
+
+For $m\ge0$ let $s_m\in\{\sa,\sbb\}^\Z$ be the sequence with $s_m(z)=\sa$ if $\lfloor z/4^m\rfloor$ is even and $s_m(z)=\sbb$ otherwise: alternating runs of length $4^m$, of period $2\cdot4^m$. A \emph{word} is a finite sequence of letters, and $|u|$ is the length of the word $u$; it \emph{occurs} in a sequence $y$ if it equals $y(z)y(z+1)\cdots y(z+|u|-1)$ for some $z$. A sequence or a word has a \emph{change} at $z$ if its letters at $z-1$ and $z$ differ. A \emph{subshift} of $\{\sa,\sbb\}^\Z$ is a closed set invariant under the shift; it is \emph{effectively closed} if there is an algorithm that lists a set of words such that the subshift is the set of sequences in which no listed word occurs.
+
+\begin{definition}[Readout language]\label{def:Y}
+$Y$ is the set of $y\in\{\sa,\sbb\}^\Z$ such that every word that occurs in $y$ occurs in $s_m$ for some $m\in\cN$.
+\end{definition}
+
+\begin{lemma}[The readout language]\label{lem:Y}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $Y$ is an effectively closed subshift.
+\item Every $y\in Y$ is constant, or has exactly one change, or is a translate of $s_m$ for some $m\in\cN$. In particular $s_n\in Y$ if and only if $n\in\cN$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In $s_m$ consecutive changes are exactly $4^m$ apart. Hence a word with at least two changes occurs in $s_m$ only if the distance between its first two changes is $4^m$; so it occurs in $s_m$ for at most one $m$, and whether it does is decidable.
+
+(a) $Y$ is closed and shift-invariant. List a word $u$ when one of the following is established: $u$ has at least two changes and occurs in no $s_m$ (decidable), or $u$ has at least two changes, occurs in $s_m$ for the unique possible $m$, and program $m$ halts (semi-decidable). A word $u$ with at most one change occurs in every $s_m$ with $4^m\ge|u|$, and such $m\in\cN$ exist because $\cN$ is infinite. So the listed words are exactly the words that occur in no $s_m$ with $m\in\cN$, and $Y$ is the set of sequences in which no listed word occurs.
+
+(b) Let $y\in Y$ have two changes, and let $z_1<z_2$ be consecutive ones. For every $L\ge0$ the word $y(z_1-1-L)\cdots y(z_2+L)$ occurs in some $s_m$ with $m\in\cN$, and $4^m=z_2-z_1$, so $m$ does not depend on $L$. In $s_m$ the position and the direction (from $\sa$ to $\sbb$ or back) of one change fix the translate, so $y$ agrees on $[z_1-1-L,z_2+L]$ with one translate of $s_m$, the same for all $L$; hence $y$ is that translate. If $s_n\in Y$, a word of $s_n$ with two changes occurs in some $s_m$ with $m\in\cN$, which forces $m=n$; conversely $s_n\in Y$ for $n\in\cN$ by definition.
+\end{proof}
+
+The theorems read the event that a sequence shows $\sa$ at $0$ and $\sbb$ at $4^n$.
+
+\begin{lemma}[Two-point frequencies]\label{lem:frequencies}
+For $m,n\ge0$ the indicator $z\mapsto\one[s_m(z)=\sa,\ s_m(z+4^n)=\sbb]$ has period $2\cdot4^m$ and mean
+\[
+ f_m(n)=\begin{cases}0,&m<n,\\ \frac12,&m=n,\\ \frac12\,4^{n-m}\le\frac18,&m>n.\end{cases}
+\]
+In particular $\bigl|\frac1T\sum_{z=0}^{T-1}\one[s_n(z)=\sa,\ s_n(z+4^n)=\sbb]-\frac12\bigr|\le2\cdot4^n/T$ for $T\ge1$. For every shift-invariant finite measure $\lambda$ on $Y$ and every $n\in\cH$,
+\[
+ \lambda\bigl(y(0)=\sa,\ y(4^n)=\sbb\bigr)\le\tfrac18\,\lambda(Y).
+\]
+\end{lemma}
+
+\begin{proof}
+If $m<n$ then $4^n=2\cdot4^m\cdot2\cdot4^{n-m-1}$ is a multiple of the period, so $s_m(z+4^n)=s_m(z)$ and $f_m(n)=0$. If $m=n$ then $s_n(z+4^n)\ne s_n(z)$ for every $z$, and $s_n(z)=\sa$ for half of each period. If $m>n$ then $4^n<4^m$, and $s_m(z)=\sa$, $s_m(z+4^n)=\sbb$ holds exactly for the last $4^n$ sites of each run of $\sa$, a fraction $4^n/(2\cdot4^m)$ of each period. The bound on the averages holds because a sum over a full period has mean exactly $\frac12$, and at most one incomplete period, of length less than $2\cdot4^n$, remains.
+
+By Lemma~\ref{lem:Y}(b), $Y$ is the disjoint union of the two constant sequences, the set $Y_1$ of sequences with exactly one change, and the finite orbits $O_m$ of $s_m$, $m\in\cN$, each of $2\cdot4^m$ points. $Y_1$ is the disjoint union of the sets of sequences whose change is at $z$, $z\in\Z$, which are translates of each other; so they have equal $\lambda$-measure, which is $0$, and $\lambda(Y_1)=0$. The event fails at the constant sequences. The shift permutes $O_m$ cyclically, so the restriction of $\lambda$ to $O_m$ is $\lambda(O_m)$ times the uniform measure on $O_m$, under which the event has probability $f_m(n)$. For $n\in\cH$ every $m\in\cN$ differs from $n$, so the event has measure at most $\sum_{m\in\cN}\frac18\lambda(O_m)\le\frac18\lambda(Y)$.
+\end{proof}

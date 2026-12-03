@@ -1,0 +1,57 @@
+\section{Ordered states that show a program's readout}\label{sec:nonhalting}
+
+This section proves part~(a) of Theorem~\ref{thm:A-full}. Throughout, $0<\gamma\le\gamma_*$, $\eps_0>0$ satisfies $\rho(\eps_0)<\gamma/2$, and $K\in\Tol_{\eps_0}$ is given by $N$ and $k$ as in Definition~\ref{def:pca}; enlarging $N$ does not change $K$, so we assume that $N$ contains the sites read by $S$ at the origin.
+
+\begin{proposition}[Witnesses]\label{prop:nonhalting}
+For every $n\in\cN$ there is $\mu\in\cA_\gamma(K)$ with $\mu(R_n)\ge\frac12-2\rho(\eps_0)$.
+\end{proposition}
+
+\paragraph{A coupling.} For $\zeta\in\Sigma^N$ let $S(\zeta)$ be the symbol that $S$ writes at the origin when its inputs are $\zeta$. Since $k(\zeta)(\{S(\zeta)\})\ge1-\eps_0$, the measure $\tilde k(\zeta)=\bigl(k(\zeta)-(1-\eps_0)\delta_{S(\zeta)}\bigr)/\eps_0$ is a probability measure, and $k(\zeta)=(1-\eps_0)\delta_{S(\zeta)}+\eps_0\,\tilde k(\zeta)$. Fix an order of $\Sigma$ and let $g(\zeta,\upsilon)=S(\zeta)$ for $\upsilon\ge\eps_0$, and, for $\upsilon<\eps_0$, let $g(\zeta,\upsilon)$ be the symbol whose interval in the cumulative distribution of $\tilde k(\zeta)$ contains $\upsilon/\eps_0$. If $\upsilon$ is uniform on $[0,1)$, then $g(\zeta,\upsilon)$ has law $k(\zeta)$.
+
+Let $(U_t(v))_{t\in\Z,\,v\in\Z^4}$ be independent and uniform on $[0,1)$, and let $F_t=\{v:U_t(v)<\eps_0\}$, the \emph{fault candidates} at time $t$. Fix $x\in X$, let $\eta_0=\hat x$ be its plane-constant lift, and let
+\[
+ \eta_{t+1}(v)=g\bigl((\eta_t(v+u))_{u\in N},\,U_{t+1}(v)\bigr),\qquad t\ge0.
+\]
+Given the past, the new symbols are independent with laws $k_v(\eta_t)$, so $(\eta_t)$ is the Markov chain with kernel $K$ started from $\hat x$, and $\eta_{t+1}(v)=S(\eta_t)(v)$ whenever $v\notin F_{t+1}$. The faults of $K$ may depend on the configuration and favour any symbols; the coupling puts all of them inside the independent sets $F_t$.
+
+\begin{lemma}[Domination]\label{lem:domination}
+Let $E_t=\{v:\eta_t(v)\ne\hat x(v)\}$. Then $\one_{E_{t+1}}\le\one_{F_{t+1}}\vee\Phi(\one_{E_t})$ for every $t\ge0$, with $\Phi$ the envelope \eqref{eq:envelope}.
+\end{lemma}
+
+\begin{proof}
+Let $v=(p;c)\notin F_{t+1}$ with $\Phi(\one_{E_t})(v)=0$. Then for every $u\in W$ at most one of the three inputs of the vote at $(p;c+u)$ differs from $\hat x$, which is constant equal to $x(c+u)$ on that plane; so two inputs equal $x(c+u)$ and the vote returns $x(c+u)$. The check at $v$ therefore sees the window of $x$ at $c$, which is allowed and free of $\dead$, and $\eta_{t+1}(v)=S(\eta_t)(v)=x(c)=\hat x(v)$.
+\end{proof}
+
+\paragraph{A stationary envelope.} With the sets $F_t$ of the coupling, define $e^{(\sigma)}_t$ as in Lemma~\ref{lem:envelope}. Since $\Phi$ is monotone and $e^{(\sigma+1)}_{-\sigma}\ge0=e^{(\sigma)}_{-\sigma}$, the configurations $e^{(\sigma)}_t$ increase with $\sigma$; let $G_t=\lim_{\sigma\to\infty}e^{(\sigma)}_t$, $t\in\Z$. Since $\Phi(e)(v)$ depends on finitely many sites, $G_{t+1}=\one_{F_{t+1}}\vee\Phi(G_t)$. By Lemma~\ref{lem:domination}, $E_0=\emptyset$ and induction, $\one_{E_t}\le G_t$ for all $t\ge0$. By monotone convergence and Lemma~\ref{lem:envelope}, $\Prob[G_t(v)=1]\le\rho(\eps_0)$.
+
+$G_t$ is a function of the independent field $(U_t(v))_{t,v}$ that commutes with translations in space and time. The field is mixing under the translations of the voting planes: two events that depend on finitely many of its variables become independent after a large enough translation, and such events approximate all others. Every event determined by $G_t$ is an event of the field, so the translations of the voting planes act on $G_t$ mixingly, hence ergodically. Hence, by the pointwise ergodic theorem \cite[Theorem~1.2]{lindenstrauss}, the fraction of sites $p\in Q_L$ with $G_t(p;c)=1$ converges almost surely to $\Prob[G_t(0;c)=1]\le\rho(\eps_0)<\gamma/2$. Therefore
+\[
+ \beta_L=\Prob\Bigl[\,\bigl|\{p\in Q_L:G_t(p;c)=1\}\bigr|>\tfrac\gamma2|Q_L|\Bigr]\longrightarrow0\qquad(L\to\infty),
+\]
+and $\beta_L$ does not depend on $t$ or $c$.
+
+\paragraph{Averaging.} Let $\mu_t$ be the law of $\eta_t$. It is invariant under in-plane translations, because $\hat x$ is and the construction commutes with them. For $c'\in\Z^2$ let $\tau_{c'}$ be the transverse translation $(\tau_{c'}\eta)(p;c)=\eta(p;c+c')$, let $\Lambda_T=\{0,\ldots,T-1\}^2$, and
+\[
+ \nu_T=\frac1T\sum_{t=0}^{T-1}\frac1{T^2}\sum_{c'\in\Lambda_T}\mu_t\circ\tau_{c'}^{-1}.
+\]
+The space of probability measures on $\Sigma^{\Z^4}$ is compact; let $\nu$ be the weak limit of a subsequence of $(\nu_T)$; all limits in $T$ below are taken along this subsequence.
+
+\begin{lemma}\label{lem:limit}
+$\nu$ is stationary for $K$, invariant, and belongs to $\cA_\gamma(K)$.
+\end{lemma}
+
+\begin{proof}
+Every $\nu_T$ is invariant under in-plane translations, hence so is $\nu$. A transverse unit translation changes $\nu_T$ by a signed measure of total mass at most $|\Lambda_T\triangle(\Lambda_T+\be)|/T^2\le2/T$. Since $K$ commutes with translations and $\mu_tK=\mu_{t+1}$, $\nu_TK-\nu_T$ has total mass at most $2/T$. For $h$ depending on finitely many sites, $Kh$ also does, so $\nu K(h)=\lim_T\nu_T(Kh)=\lim_T\nu_T(h)=\nu(h)$; such $h$ are dense among continuous functions, so $\nu K=\nu$, and in the same way $\nu$ is invariant under transverse translations.
+
+For $L\ge1$ and $c\in\Z^2$ let $\mathcal B_{L,c}$ be the event that no symbol occupies at least $(1-\frac\gamma2)|Q_L|$ sites of $Q_L\times\{c\}$. At time $t$, in the plane of $c+c'$, the configuration $\eta_t$ equals $x(c+c')$ outside $E_t\subset\{G_t=1\}$; so $\mu_t\circ\tau_{c'}^{-1}(\mathcal B_{L,c})\le\beta_L$, hence $\nu_T(\mathcal B_{L,c})\le\beta_L$ for all $T$. The event depends on finitely many sites, so $\nu(\mathcal B_{L,c})=\lim_T\nu_T(\mathcal B_{L,c})\le\beta_L$. Choose $L_1<L_2<\cdots$ with $\beta_{L_r}\le2^{-r}$. By the Borel--Cantelli lemma, $\nu$-almost surely, for every $c$ only finitely many of the events $\mathcal B_{L_r,c}$ occur. Almost surely all frequencies $\Fr_c(\eta,\ell)$ exist. Then for every $c$ some symbol occupies at least $(1-\frac\gamma2)|Q_{L_r}|$ sites of $Q_{L_r}\times\{c\}$ for infinitely many $r$, and its frequency is at least $1-\frac\gamma2\ge1-\gamma$. So $\nu\in\cA_\gamma(K)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:nonhalting}]
+Let $n\in\cN$. By Lemma~\ref{lem:Y}(b), $s_n\in Y$, and by (T2) there is $x\in X$ with $\pi(x(z,w))=s_n(z)$ for all $(z,w)$. Build $\nu$ from this $x$ as above. For $c'=(z',w')$ the readout sites of $\tau_{c'}\eta_t$ are the sites $(0;c')$ and $(0;c'+4^n\be_3)$ of $\eta_t$; on them $\hat x$ reads $s_n(z')$ and $s_n(z'+4^n)$, and each of them is in $E_t\subset\{G_t=1\}$ with probability at most $\rho(\eps_0)$. Hence
+\[
+ \mu_t\circ\tau_{c'}^{-1}(R_n)\ge\one\bigl[s_n(z')=\sa,\ s_n(z'+4^n)=\sbb\bigr]-2\rho(\eps_0).
+\]
+Averaging over $c'\in\Lambda_T$ and using Lemma~\ref{lem:frequencies}, $\nu_T(R_n)\ge\frac12-2\cdot4^n/T-2\rho(\eps_0)$. The event $R_n$ depends on two sites, so $\nu(R_n)=\lim_T\nu_T(R_n)\ge\frac12-2\rho(\eps_0)$, and $\nu\in\cA_\gamma(K)$ by Lemma~\ref{lem:limit}.
+\end{proof}
+
+The witness $\nu$ is built from a prepared tiling, but it is a stationary invariant state of $K$, and the supremum $V^\gamma_n(K)$ runs over the whole class $\cA_\gamma(K)$, whose definition involves no tiling.

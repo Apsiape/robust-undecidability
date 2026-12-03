@@ -1,0 +1,77 @@
+\section{The material, its kernels and its ordered states}\label{sec:material}
+
+\subsection{Coordinates and the rule}
+
+Sites of $\Z^4$ are written $v=(p;c)$ with $p=(i,j)\in\Z^2$ the \emph{in-plane} and $c=(z,w)\in\Z^2$ the \emph{transverse} coordinate. The unit vectors are $\be_1$ (east, $i$), $\be_2$ (north, $j$), $\be_3$ (the reading axis $z$) and $\be_4$ ($w$). The \emph{voting plane} of $c$ is $\Z^2\times\{c\}$. We write $Q_L=\{-L,\ldots,L\}^2$, and $p+\be_1$, $c+u$ and so on for the obvious translates.
+
+Fix tiling data $(B,q,\Pat,\pi)$ as in Corollary~\ref{cor:tiling}, with window $W=\{-q,\ldots,q\}^2$ and $X=X_\Pat$. Let $\Sigma=B\cup\{\dead\}$, where $\dead\notin B$ is the \emph{error symbol}, and extend $\pi$ to $\Sigma$ by $\pi(\dead)=\dead$, a third value distinct from $\sa$ and $\sbb$.
+
+\begin{definition}[Vote, check and rule]\label{def:rule}
+For $\ell_1,\ell_2,\ell_3\in\Sigma$ let $\maj(\ell_1,\ell_2,\ell_3)$ be the symbol that occurs at least twice among them, if there is one, and $\ell_1$ otherwise. The \emph{vote} $\Vote$ and the \emph{check} $D$ act on $\eta\in\Sigma^{\Z^4}$ by
+\begin{align*}
+ \Vote(\eta)(p;c)&=\maj\bigl(\eta(p;c),\,\eta(p+\be_2;c),\,\eta(p+\be_1;c)\bigr),\\
+ D(\eta)(p;c)&=\begin{cases}\dead,&\text{if }\eta(p;c+u)=\dead\text{ for some }u\in W,\text{ or }(\eta(p;c+u))_{u\in W}\in\Pat,\\ \eta(p;c),&\text{otherwise,}\end{cases}
+\end{align*}
+and the rule of the material is $S=D\circ\Vote$. For a transverse configuration $\xi\in\Sigma^{\Z^2}$ we write $D(\xi)$ for the same check applied to $\xi$ alone.
+\end{definition}
+
+$S(\eta)(v)$ depends on $\eta$ only through the sites $v+\hat u$, $v+\be_1+\hat u$ and $v+\be_2+\hat u$, $u\in W$, in the notation of \eqref{eq:envelope}. For $x\in X$ let $\hat x\in\Sigma^{\Z^4}$ be its \emph{plane-constant lift}, $\hat x(p;c)=x(c)$.
+
+\begin{lemma}[The check]\label{lem:check}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every $\xi\in\Sigma^{\Z^2}$ and $c$, $D(\xi)(c)\in\{\xi(c),\dead\}$, and $D(\xi)(c)=\dead$ if $\xi(c)=\dead$.
+\item If $D(\xi)=\xi$, then $\xi\in X$ or $\xi$ is the all-$\dead$ configuration.
+\item $S(\hat x)=\hat x$ for every $x\in X$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) is immediate from the definition, since $0\in W$. (b) Let $D(\xi)=\xi$ and let $I$ be the set of $c$ with $\xi(c)\ne\dead$. For $c\in I$ the window $c+W$ contains no $\dead$, so $c+W\subset I$; as $q\ge1$, $I$ contains the four neighbours of each of its points, so $I=\emptyset$ or $I=\Z^2$. If $I=\Z^2$, no window carries a pattern of $\Pat$, so $\xi\in X$. (c) The vote returns the common symbol of three equal inputs, so $\Vote(\hat x)=\hat x$; every window of $x$ is allowed and free of $\dead$, so $D(\hat x)=\hat x$.
+\end{proof}
+
+\subsection{Kernels}
+
+\begin{definition}[Probabilistic cellular automata]\label{def:pca}
+A \emph{PCA} on $\Sigma^{\Z^4}$ is given by a finite set $N\subset\Z^4$ and a map $k$ from $\Sigma^N$ to the probability measures on $\Sigma$. Its kernel $K$ maps $\eta\in\Sigma^{\Z^4}$ to the product measure $\bigotimes_{v\in\Z^4}k_v(\eta)$, where $k_v(\eta)=k\bigl((\eta(v+u))_{u\in N}\bigr)$. It is \emph{positive-rate} if $k(\zeta)(\ell)>0$ for all $\zeta\in\Sigma^N$ and $\ell\in\Sigma$. Its \emph{error} relative to $S$ is
+\[
+ \err_S(K)=\sup_{\eta\in\Sigma^{\Z^4}}k_0(\eta)\bigl(\Sigma\setminus\{S(\eta)(0)\}\bigr),
+\]
+and $\Tol_\eps=\{K:\err_S(K)\le\eps\}$ is the \emph{tolerance region}. The \emph{distance} of two PCA, of any finite ranges, is
+\[
+ d(K,K')=\sup_{\eta\in\Sigma^{\Z^4}}\bigl\|k_0(\eta)-k'_0(\eta)\bigr\|_{\mathrm{TV}},\qquad\|\lambda-\lambda'\|_{\mathrm{TV}}=\max_{\Sigma_0\subset\Sigma}|\lambda(\Sigma_0)-\lambda'(\Sigma_0)|.
+\]
+\end{definition}
+
+A PCA commutes with all translations of $\Z^4$. It is \emph{Feller}: if $h$ depends on finitely many sites, so does $Kh(\eta)=\int h\dd K(\eta,\cdot)$. Its faults, the sites where it does not write the symbol of $S$, may depend on the configuration and may favour some symbols; $\err_S(K)$ bounds their conditional probability at each site. The suprema in the definition are maxima over finitely many patterns. The tolerance region contains the deterministic rule $S$ itself.
+
+\subsection{Ordered states and the readout}
+
+A probability measure $\mu$ on $\Sigma^{\Z^4}$, with the product topology, is \emph{stationary} for $K$ if $\mu K=\mu$, and \emph{invariant} if it is invariant under all translations of $\Z^4$. For $\eta\in\Sigma^{\Z^4}$, $c\in\Z^2$ and $\ell\in\Sigma$ let
+\[
+ \Fr_c(\eta,\ell)=\lim_{L\to\infty}\frac{|\{p\in Q_L:\eta(p;c)=\ell\}|}{|Q_L|}
+\]
+when the limit exists, the frequency of $\ell$ in the voting plane of $c$. If $\mu$ is invariant under the in-plane translations, then $\mu$-almost surely all these limits exist, by the pointwise ergodic theorem for $\Z^2$-actions along the squares $Q_L$, which form a tempered F{\o}lner sequence \cite[Theorem~1.2]{lindenstrauss}; the limit is the conditional expectation given the events invariant under in-plane translations.
+
+\begin{definition}[Plane-ordered states]\label{def:ordered}
+Let $0<\gamma<\frac12$. A probability measure $\mu$ is a \emph{plane-ordered state} of $K$ with tolerance $\gamma$ if it is stationary for $K$, invariant, and $\mu$-almost surely, for every $c\in\Z^2$, some $\ell\in\Sigma$ has $\Fr_c(\eta,\ell)\ge1-\gamma$. This $\ell$ is unique; it is the \emph{majority symbol} $\chi(\eta)(c)$ of the plane, and $\chi(\eta)\in\Sigma^{\Z^2}$ is the \emph{majority field}. $\cA_\gamma(K)$ denotes the set of these states.
+\end{definition}
+
+The class $\cA_\gamma(K)$ is defined from the kernel, the translations of $\Z^4$, the splitting of $\Z^4$ into voting planes and the number $\gamma$. For $n\ge0$ the \emph{readout event} and the \emph{readout value} are
+\[
+ R_n=\bigl\{\eta:\ \pi(\eta(0))=\sa,\ \pi(\eta(4^n\be_3))=\sbb\bigr\},\qquad V^\gamma_n(K)=\sup\{\mu(R_n):\mu\in\cA_\gamma(K)\}.
+\]
+
+\begin{theorem}[Theorem~\ref{thm:A} in full]\label{thm:A-full}
+Let $\gamma_*=1/(12|W|)$ and $0<\gamma\le\gamma_*$, and let $\eps_0>0$ satisfy $\rho(\eps_0)<\gamma/2$, with $\rho$ as in Lemma~\ref{lem:envelope}. Then $\eps_0<\frac14$, and for every PCA $K\in\Tol_{\eps_0}$ and every $n\ge0$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item if $n\in\cN$, there is $\mu\in\cA_\gamma(K)$ with $\mu(R_n)\ge\frac12-2\rho(\eps_0)>\frac38$; in particular $\cA_\gamma(K)\ne\emptyset$;
+\item if $n\in\cH$, then $\mu(R_n)\le\frac18+2\gamma<\frac3{16}$ for every $\mu\in\cA_\gamma(K)$.
+\end{enumerate}
+So $V^\gamma_n(K)\ge\frac38$ for $n\in\cN$ and $V^\gamma_n(K)\le\frac18+2\gamma$ for $n\in\cH$.
+\end{theorem}
+
+\begin{proof}
+Such $\eps_0$ exists because $\rho(\eps)\to0$, and $\eps_0\le\rho(\eps_0)<\gamma/2<\frac14$ by Lemma~\ref{lem:envelope}. Part~(a) is Proposition~\ref{prop:nonhalting}, with $\frac12-2\rho(\eps_0)>\frac12-\gamma\ge\frac12-\frac1{108}$, using $|W|\ge9$. Part~(b) is Proposition~\ref{prop:halting}, which applies because $\err_S(K)\le\eps_0<\frac14$ and $3|W|\gamma\le\frac14$; finally $2\gamma\le\frac1{54}$ and $\frac18+\frac1{54}<\frac3{16}$.
+\end{proof}
+
+Theorem~\ref{thm:A} is Theorem~\ref{thm:A-full} with the alphabet $\Sigma$, the rule $S$ and the map $\pi$ built from any tiling data of Corollary~\ref{cor:tiling}.
