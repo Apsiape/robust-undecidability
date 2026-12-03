@@ -1,6 +1,6 @@
-\section{Two imported theorems}\label{sec:imports}
+\section{Three imported theorems}\label{sec:imports}
 
-The proofs use two published theorems. Each is stated here with its hypotheses and then specialized to our setting.
+The proofs use three published theorems: a simulation theorem for tilings (for the material on $\Z^4$), Toom's stability theorem, and Kari's machine tiles (for the material on $\Z^3$). Each is stated here with its hypotheses and then specialized to our setting.
 
 \subsection{Effectively closed subshifts as readouts of tilings}
 
@@ -32,21 +32,22 @@ The tile set can be computed from an algorithm that lists the forbidden words of
 
 \subsection{Toom's stability theorem}
 
-We state Toom's theorem \cite[Theorems~5 and~6]{toom80} in the form of Swart, Szabó and Toninelli \cite{sst}. Let $\mathfrak d\ge1$. A map $\Gamma:\{0,1\}^{\Z^{\mathfrak d}}\to\{0,1\}$ is \emph{local} if it depends on finitely many coordinates and \emph{monotone} if $\omega\le\omega'$ coordinatewise implies $\Gamma(\omega)\le\Gamma(\omega')$; $\Gamma_0$ denotes the constant map $0$. A finite set $A\subset\Z^{\mathfrak d}$ is a \emph{one-set} of $\Gamma$ if $\Gamma(\one_A)=1$, and a \emph{minimal} one-set if no proper subset is a one-set; $\mathcal O(\Gamma)$ is the set of minimal one-sets. With $(\theta_v\omega)(v')=\omega(v+v')$, the deterministic automaton of $\Gamma$ maps $\omega$ to $(\Gamma(\theta_v\omega))_{v\in\Z^{\mathfrak d}}$, and $\Gamma$ is an \emph{eroder} if this automaton, started from any configuration with finitely many zeros, reaches the all-one configuration in finitely many steps. For $\eps\in[0,1]$ the \emph{perturbed} process $(\omega^\eps_t)_{t\ge0}$ applies at every space-time point, independently, $\Gamma_0$ with probability $\eps$ and $\Gamma$ otherwise:
+We state Toom's theorem \cite[Theorems~5 and~6 and Section~IV]{toom80} in the forms of Swart, Szabó and Toninelli \cite{sst} and of Gács and Törmä \cite{gacstorma}. Let $\mathfrak d\ge1$. A map $\Gamma:\{0,1\}^{\Z^{\mathfrak d}}\to\{0,1\}$ is \emph{local} if it depends on finitely many coordinates and \emph{monotone} if $\omega\le\omega'$ coordinatewise implies $\Gamma(\omega)\le\Gamma(\omega')$; $\Gamma_0$ denotes the constant map $0$. A finite set $A\subset\Z^{\mathfrak d}$ is a \emph{one-set} of $\Gamma$ if $\Gamma(\one_A)=1$, and a \emph{minimal} one-set if no proper subset is a one-set; $\mathcal O(\Gamma)$ is the set of minimal one-sets. With $(\theta_v\omega)(v')=\omega(v+v')$, the deterministic automaton of $\Gamma$ maps $\omega$ to $(\Gamma(\theta_v\omega))_{v\in\Z^{\mathfrak d}}$, and $\Gamma$ is an \emph{eroder} if this automaton, started from any configuration with finitely many zeros, reaches the all-one configuration in finitely many steps. For $\eps\in[0,1]$ the \emph{perturbed} process $(\omega^\eps_t)_{t\ge0}$ applies at every space-time point, independently, $\Gamma_0$ with probability $\eps$ and $\Gamma$ otherwise:
 \[
  \omega^\eps_t(v)=\begin{cases}0,&\text{if $(v,t)$ is defective},\\ \Gamma(\theta_v\omega^\eps_{t-1}),&\text{otherwise,}\end{cases}
 \]
 with the defective space-time points chosen independently with probability $\eps$. Started from the all-one configuration, its one-site density converges to $\bar\rho(\eps)=\lim_{t\to\infty}\Prob[\omega^\eps_t(v)=1]$, which does not depend on $v$, the density of the upper invariant law, and the automaton is called \emph{stable} if $\lim_{\eps\to0}\bar\rho(\eps)=1$. (In \cite{sst} the noise parameter is called $p$ and configurations $x$.)
 
-\begin{theorem}[{Toom \cite[Theorems~5 and~6]{toom80}; \cite[Theorem~2 and Proposition~3]{sst}}]\label{thm:toom}
+\begin{theorem}[{Toom \cite[Theorems~5 and~6 and Section~IV]{toom80}; \cite[Theorem~2 and Proposition~3]{sst}; \cite[Proposition~8]{gacstorma}}]\label{thm:toom}
 Let $\Gamma$ be a monotone local map that is not constant.
 \begin{enumerate}[label=\textup{(\alph*)}]
 \item $\Gamma$ is an eroder if and only if $\bigcap_{A\in\mathcal O(\Gamma)}\mathrm{conv}(A)=\emptyset$.
 \item If $\Gamma$ is an eroder, the deterministic automaton of $\Gamma$ is stable: $\bar\rho(\eps)\to1$ as $\eps\to0$.
+\item (Sparse noise.) If $\Gamma$ is an eroder, there is a nondecreasing function $\rho_\Gamma$ with $\rho_\Gamma(\eps)\to0$ as $\eps\to0$ such that the following holds. Let $F\subseteq\Z^{\mathfrak d}\times\{1,2,\ldots\}$ be a random set with $\Prob[C\subseteq F]\le\eps^{|C|}$ for every finite set $C$, let $\omega_0$ be the all-one configuration, and for $t\ge1$ let $\omega_t(v)=0$ if $(v,t)\in F$ and $\omega_t(v)=\Gamma(\theta_v\omega_{t-1})$ otherwise. Then $\Prob[\omega_t(v)=0]\le\rho_\Gamma(\eps)$ for all $t\ge0$ and $v\in\Z^{\mathfrak d}$.
 \end{enumerate}
 \end{theorem}
 
-Part~(a) is \cite[Proposition~3]{sst}, a restatement of \cite[Theorem~6]{toom80} with simplifications from \cite[Section~1.3, Theorem~1]{ponselet}; part~(b) is the first half of \cite[Theorem~2]{sst}, attributed there to \cite[Theorem~5]{toom80}. The dimension $\mathfrak d$ is arbitrary in both.
+Part~(a) is \cite[Proposition~3]{sst}, a restatement of \cite[Theorem~6]{toom80} with simplifications from \cite[Section~1.3, Theorem~1]{ponselet}; part~(b) is the part of \cite[Theorem~2]{sst} on eroders, attributed there to \cite[Theorem~5]{toom80}. The dimension $\mathfrak d$ is arbitrary in both. Part~(c) is \cite[Section~IV]{toom80} in the form of \cite[Definition~2 and Proposition~8]{gacstorma}, for any $\mathfrak d$. There the stable configuration is all $0$, and an $\eps$-perturbation \cite[Section~2]{gacstorma} of the automaton is a random trajectory from every initial configuration such that, for every finite set $C$ of space-time points, the probability that the trajectory disagrees with the automaton at every point of $C$ is at most $\eps^{|C|}$. After exchanging $0$ and $1$, the process of (c), run from every initial configuration with the same set $F$, is such a perturbation, and so are its translates. So (c) holds with $\rho_\Gamma(\eps)=1-P(\eps)$, where $P(\eps)$, the infimum over all times and all $\eps$-perturbations started from the stable configuration of the probability of the stable value at the origin, is nonincreasing in $\eps$ and tends to $1$ as $\eps\to0$ by \cite[Proposition~8]{gacstorma}. Unlike~(b), part~(c) allows dependent defects.
 
 We apply it to the \emph{error envelope} on $\Z^4$. Write sites of $\Z^4$ as $v=(i,j;z,w)$, let $\be_1,\ldots,\be_4$ be the unit vectors, and let $W\subset\Z^2$ be the window of Corollary~\ref{cor:tiling}, viewed in the coordinates $(z,w)$; for $u\in W$ write $\hat u=(0,0;u)\in\Z^4$. Let $\Maj$ be the majority of three bits and
 \begin{equation}\label{eq:envelope}
@@ -66,4 +67,41 @@ and $\rho(\eps)\ge\eps$.
 Let $\Gamma(\omega)=1-\Phi(\one-\omega)(0)=\min_{u\in W}\Maj\bigl(\omega(\hat u),\omega(\be_2+\hat u),\omega(\be_1+\hat u)\bigr)$. It is local and monotone, and it is not constant, since $\Gamma(\one)=1$ and $\Gamma(0)=0$. A finite set is a one-set exactly when, for every $u\in W$, it contains at least two of the three points $\hat u$, $\be_2+\hat u$, $\be_1+\hat u$; so the minimal one-sets are the sets that contain exactly two of these three points for every $u$, and no other point. Choosing the same two points for every $u$, in the three possible ways, gives three minimal one-sets whose convex hulls project, in the coordinates $(i,j)$, onto the segment from $0$ to $\be_2$, the segment from $0$ to $\be_1$, and the segment from $\be_1$ to $\be_2$. These lie in the lines $i=0$, $j=0$ and $i+j=1$, which have no common point, so the three hulls have no common point, and $\Gamma$ is an eroder by Theorem~\ref{thm:toom}(a).
 
 The process $\one-e^{(\sigma)}_{t}$, $t\ge-\sigma$, is the perturbed process of $\Gamma$ started from all ones at time $-\sigma$, with defective set $F_t$ at time $t$. Its one-site probability of the value $1$ does not increase in time: with the same defects, the process started from all ones one step later lies above it, by monotonicity of $\Gamma$ and of $\Gamma_0$, and has the law of the original process one step earlier. So $\Prob[e^{(\sigma)}_t(v)=1]\le1-\bar\rho(\eps)=:\rho(\eps)$, which tends to $0$ by Theorem~\ref{thm:toom}(b). Finally $\Prob[e^{(\sigma)}_t(v)=1]\ge\Prob[v\in F_t]=\eps$ for $t>-\sigma$, so $\rho(\eps)\ge\eps$.
+\end{proof}
+
+\subsection{Machine tiles}\label{sec:kari}
+
+A \emph{Wang tile} is a quadruple $\alpha=(\alpha_{\mathrm N},\alpha_{\mathrm E},\alpha_{\mathrm S},\alpha_{\mathrm W})$ of colours, its north, east, south and west colours. A \emph{tiling} of the plane by a finite set $\mathsf T$ of Wang tiles is a map $\tau:\Z^2\to\mathsf T$ such that $\tau(i,j)_{\mathrm E}=\tau(i+1,j)_{\mathrm W}$ and $\tau(i,j)_{\mathrm N}=\tau(i,j+1)_{\mathrm S}$ for all $(i,j)$. The set $\mathsf T$ is \emph{NW-deterministic} if no two of its tiles have the same north colour and the same west colour, and \emph{SW-deterministic} if no two of its tiles have the same south colour and the same west colour.
+
+\begin{theorem}[{Kari \cite{kari92}; cf.\ Törmä \cite[Lemma~19]{torma}}]\label{thm:kari}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item There is an algorithm that computes, from a Turing machine $M$, a finite NW-deterministic set $\mathsf T_M$ of Wang tiles that admits a tiling of the plane if and only if $M$, started on the blank tape, never halts.
+\item Let $A$ be a Turing machine. For $n\ge0$ let $M_n$ be the Turing machine obtained from $A$ by adding a routine that writes the binary representation of $n$ on the blank tape, with one state for each binary digit of $n$ and a fixed number of further states, and then starts $A$ on this input. Then the tile set $\mathsf T_{M_n}$ of~(a) can be listed from $n$ in time bounded by a polynomial in $n+1$, whether or not $A$ halts on input $n$.
+\end{enumerate}
+\end{theorem}
+
+Part~(a) is Kari's theorem \cite{kari92}: he constructs an NW-deterministic version of Robinson's aperiodic tile set and embeds the machine in it. Törmä's proof of \cite[Lemma~19]{torma} uses this embedding for a particular family of halting machines, which write $n$ in binary and then compute a function of $n$, and records that the number of colours grows linearly in the number of states and transitions of the machine. Part~(b) is the following specialization of the same construction, in which termination plays no role.
+
+\begin{proof}[Proof of~(b)]
+Let $m$ be the number of states and transitions of $M_n$. The transition table of $M_n$ consists of the fixed table of $A$ and of the writing routine, which has $O(1+\log(n+1))$ states; so $m=O(1+\log(n+1))$, and the table is written down from $n$ in time polynomial in $n+1$, without running $A$. In Kari's construction the machine enters the tile set through a fixed finite collection of tile templates laid over the fixed aperiodic tile set, and the labels of these templates that depend on the machine are its states, its tape symbols and its transitions. So the colours of $\mathsf T_{M_n}$ form a set of $O(m)$ elements, listed from the table in time polynomial in $m$. List the $O(m^4)$ quadruples of colours and keep those that some template admits. Whether a template admits a quadruple depends only on equalities between labels and on whether a transition belongs to the table of $M_n$, so it is decided in time polynomial in $m$. Hence $\mathsf T_{M_n}$ is listed in time polynomial in $m$, and so in time polynomial in $n+1$. The procedure simulates no step of $M_n$, so this bound holds whether or not $A$ halts on input $n$.
+\end{proof}
+
+We use (b) only through the much weaker consequence that the tile sets below are computed from $n$ in space at most a constant times $4^n$.
+
+Let $A$ be a Turing machine that, started on the binary representation of a number $n$, runs program $n$ of the universal machine of Section~\ref{sec:language} on empty input, and for $n\ge0$ let $M_n$ be the machine of Theorem~\ref{thm:kari}(b) for this $A$. So $M_n$ halts if and only if $n\in\cH$. Let $\mathsf T_n$ be the set of tiles $(\alpha_{\mathrm S},\alpha_{\mathrm E},\alpha_{\mathrm N},\alpha_{\mathrm W})$ with $\alpha\in\mathsf T_{M_n}$, the tiles of $\mathsf T_{M_n}$ with north and south exchanged. For $\alpha,\beta\in\mathsf T_n$ let $\mathsf G_n(\alpha,\beta)$ be the tile $\kappa\in\mathsf T_n$ with $\kappa_{\mathrm W}=\alpha_{\mathrm E}$ and $\kappa_{\mathrm S}=\beta_{\mathrm N}$ if there is one, and let $\mathsf G_n(\alpha,\beta)$ be undefined otherwise. So $\mathsf G_n(\alpha,\beta)$ is the tile that fits east of $\alpha$ and north of $\beta$.
+
+\begin{corollary}[Machine tiles for the programs]\label{cor:kari}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\mathsf T_n$ is SW-deterministic, so $\mathsf G_n$ is a well-defined partial map, and $\mathsf T_n$ admits a tiling of the plane if and only if $n\in\cN$.
+\item A family $(q_{i,k})_{i,k\in\Z}$ of tiles of $\mathsf T_n$ satisfies $q_{i,k+1}=\mathsf G_n(q_{i-1,k},q_{i,k})$ for all $i,k\in\Z$ if and only if $\tau(i,j)=q_{i,i+j}$ is a tiling of the plane. Every tiling $\tau$ by $\mathsf T_n$ arises in this way, from $q_{i,k}=\tau(i,k-i)$.
+\item $\mathsf T_n$ can be computed from $n$ in time bounded by a polynomial in $n+1$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) Exchanging north and south turns NW-determinism into SW-determinism. If $\tau$ is a tiling by $\mathsf T_{M_n}$, then $(i,j)\mapsto$ the tile $\tau(i,-j)$ with north and south exchanged is a tiling by $\mathsf T_n$, and conversely; so by Theorem~\ref{thm:kari}(a), $\mathsf T_n$ tiles the plane if and only if $M_n$ never halts, that is, if and only if $n\in\cN$.
+
+(b) The west neighbour of $(i,j)$ is $(i-1,j)$, which carries $q_{i-1,i+j-1}$, and its south neighbour is $(i,j-1)$, which carries $q_{i,i+j-1}$. If the recurrence holds, the tile $q_{i,i+j}=\mathsf G_n(q_{i-1,i+j-1},q_{i,i+j-1})$ matches both neighbours; every edge of the plane is the west edge or the south edge of some position, so $\tau$ is a tiling. Conversely, if $\tau$ is a tiling, the tile $q_{i,k+1}=\tau(i,k+1-i)$ has west colour equal to the east colour of $\tau(i-1,k+1-i)=q_{i-1,k}$ and south colour equal to the north colour of $\tau(i,k-i)=q_{i,k}$, so it is $\mathsf G_n(q_{i-1,k},q_{i,k})$ by SW-determinism. The maps $(q_{i,k})\mapsto(q_{i,i+j})$ and $\tau\mapsto(\tau(i,k-i))$ are inverse to each other.
+
+(c) By Theorem~\ref{thm:kari}(b), since $\mathsf T_n$ is obtained from $\mathsf T_{M_n}$ by exchanging the north and south colours of every tile.
 \end{proof}

@@ -16,7 +16,7 @@ $Y$ is the set of $y\in\{\sa,\sbb\}^\Z$ such that every word that occurs in $y$ 
 \end{lemma}
 
 \begin{proof}
-In $s_m$ consecutive changes are exactly $4^m$ apart. Hence a word with at least two changes occurs in $s_m$ only if the distance between its first two changes is $4^m$; so it occurs in $s_m$ for at most one $m$, and whether it does is decidable.
+In $s_m$ consecutive changes are exactly $4^m$ apart. Hence a word with at least two changes occurs in $s_m$ only if the distance between its two leftmost changes is $4^m$; so it occurs in $s_m$ for at most one $m$, and whether it does is decidable.
 
 (a) $Y$ is closed and shift-invariant. List a word $u$ when one of the following is established: $u$ has at least two changes and occurs in no $s_m$ (decidable), or $u$ has at least two changes, occurs in $s_m$ for the unique possible $m$, and program $m$ halts (semi-decidable). A word $u$ with at most one change occurs in every $s_m$ with $4^m\ge|u|$, and such $m\in\cN$ exist because $\cN$ is infinite. So the listed words are exactly the words that occur in no $s_m$ with $m\in\cN$, and $Y$ is the set of sequences in which no listed word occurs.
 

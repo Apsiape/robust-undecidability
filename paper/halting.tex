@@ -37,7 +37,7 @@ Almost surely $D(\chi_0)=\chi_0$, so $\chi_0\in X$ or $\chi_0$ is the all-$\dead
 \end{lemma}
 
 \begin{proof}
-Fix $c$. By Lemma~\ref{lem:check}(a) and Lemma~\ref{lem:exact}, $\{\chi_0(c)=\dead\}\subset\{D(\chi_0)(c)=\dead\}=\{\chi_1(c)=\dead\}$ up to a null set. The first and the last event have the same probability, because $\chi_0$ and $\chi_1$ have the same law, so $D(\chi_0)(c)=\dead$ only where $\chi_0(c)=\dead$, up to a null set. By Lemma~\ref{lem:check}(a), $D(\chi_0)(c)=\chi_0(c)$ in all other cases. Taking the countable intersection over $c$, $D(\chi_0)=\chi_0$ almost surely, and Lemma~\ref{lem:check}(b) applies.
+Fix $c$. By Lemma~\ref{lem:check}(a) and Lemma~\ref{lem:exact}, $\{\chi_0(c)=\dead\}\subset\{D(\chi_0)(c)=\dead\}=\{\chi_1(c)=\dead\}$ up to a null set. The events at the two ends of this inclusion chain have the same probability, because $\chi_0$ and $\chi_1$ have the same law, so $D(\chi_0)(c)=\dead$ only where $\chi_0(c)=\dead$, up to a null set. By Lemma~\ref{lem:check}(a), $D(\chi_0)(c)=\chi_0(c)$ in all other cases. Taking the countable intersection over $c$, $D(\chi_0)=\chi_0$ almost surely, and Lemma~\ref{lem:check}(b) applies.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:halting}]
@@ -49,7 +49,7 @@ where $\chi(0)$ and $\chi(4^n\be_3)$ are the majority symbols of the planes thro
 
 For a fixed $c$, a translation by $p$ within the planes changes no frequency, so it does not change $\chi(\eta)$, and by in-plane invariance $\Prob[\eta(p;c)\ne\chi(c)]$ does not depend on $p$. Averaging over $p\in Q_L$ and letting $L\to\infty$, by bounded convergence it equals $\E[1-\Fr_c(\eta,\chi(c))]\le\gamma$. So each of the last two events has probability at most $\gamma$.
 
-The first event fails when $\chi$ is the all-$\dead$ configuration, because $\pi(\dead)=\dead$. Let $\lambda$ be the image of $\mu$, restricted to $\{\chi(\eta)\in X\}$, under the map $\eta\mapsto y=(\pi(\chi(\eta)(z,0)))_{z\in\Z}$. By (T1), $y\in Y$ and $\pi(\chi(\eta)(z,w))=y(z)$ for all $(z,w)$, so the first event has probability $\lambda(y(0)=\sa,\ y(4^n)=\sbb)$. Translation by $\be_3$ maps $\{\chi\in X\}$ to itself and shifts $\chi$ and $y$ by one, so $\lambda$ is a shift-invariant measure on $Y$ of total mass at most $1$. By Lemma~\ref{lem:frequencies}, the first event has probability at most $\frac18$ for $n\in\cH$, and $\mu(R_n)\le\frac18+2\gamma$.
+The majority-readout event fails when $\chi$ is the all-$\dead$ configuration, because $\pi(\dead)=\dead$. Let $\lambda$ be the image of $\mu$, restricted to $\{\chi(\eta)\in X\}$, under the map $\eta\mapsto y=(\pi(\chi(\eta)(z,0)))_{z\in\Z}$. By (T1), $y\in Y$ and $\pi(\chi(\eta)(z,w))=y(z)$ for all $(z,w)$, so the majority-readout event has probability $\lambda(y(0)=\sa,\ y(4^n)=\sbb)$. Translation by $\be_3$ maps $\{\chi\in X\}$ to itself and shifts $\chi$ and $y$ by one, so $\lambda$ is a shift-invariant measure on $Y$ of total mass at most $1$. By Lemma~\ref{lem:frequencies}, the majority-readout event has probability at most $\frac18$ for $n\in\cH$, and $\mu(R_n)\le\frac18+2\gamma$.
 \end{proof}
 
 The proof says more than the bound. In a plane-ordered state, at small noise, the majority field does not move: almost surely it is one and the same configuration of $X$, or all $\dead$, at every time, and the readout of the state is that of a translation-invariant measure on tilings, up to the minorities of the planes.

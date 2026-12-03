@@ -1,4 +1,4 @@
-Undecidability that survives every small change of the noise: one cellular automaton on Z^4 and an open ball of its noisy versions that all read off the same undecidable set in their ordered stationary states
+Undecidability that survives every small change of the noise: one cellular automaton on Z^3 and an open ball of its noisy versions that all read off the same undecidable set in their ordered stationary states, with an open quantum version
 Copyright 2026 Seth Douglas and Nidhal Mghirbi
 
 Text and documentation: CC BY 4.0. Programs: MIT or Apache-2.0, at your option.

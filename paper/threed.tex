@@ -1,0 +1,297 @@
+\section{Three dimensions}\label{sec:three}
+
+In the material of Theorems~\ref{thm:A} and~\ref{thm:B}, two coordinates carry the vote and two carry a static tiling check. This section replaces the two tiling coordinates by one coordinate and time. After the vote, every site applies a one-dimensional cellular automaton along the third coordinate of $\Z^3$, whose histories without the error symbol display exactly the readout language $Y$, frozen in time (Proposition~\ref{prop:cover}). Toom's vote in planes stacked over a one-dimensional automaton, as a noisy automaton on $\Z^3$, is the architecture of Gács and Reif \cite{gacsreif} and of Miękisz and Taati \cite[Sections~3 and~4]{miekisztaati}, whose line automaton comes from a deterministic tile set and has a spreading blank symbol. What is new here is a line automaton for $Y$: each run of the display is a processor of width $4^n$ that evaluates Kari's machine tiles for program $n$, one diagonal per clock cycle (Section~\ref{sec:cover}). The noise analysis is that of Sections~\ref{sec:halting}--\ref{sec:ball}, with a reference that moves in time. Theorems~\ref{thm:C} and~\ref{thm:D} and Proposition~\ref{prop:routed} concern the material on $\Z^4$; we do not carry them to $\Z^3$.
+
+\subsection{The material on \texorpdfstring{$\Z^3$}{Z\^{}3}}\label{sec:three-material}
+
+A \emph{history} of a cellular automaton $\mathcal F$ on a space of configurations is a sequence $(x_t)_{t\in\Z}$ with $x_{t+1}=\mathcal F(x_t)$ for all $t\in\Z$.
+
+\begin{proposition}[A line automaton for the readout language]\label{prop:cover}
+There are a finite alphabet $\Theta$, an integer $r\ge1$, a map $\pi:\Theta\to\{\sa,\sbb\}$ and a cellular automaton $\mathcal F$ on $(\Theta\cup\{\dead\})^\Z$, with $\dead\notin\Theta$ and neighbourhood $I=\{-r,\ldots,r\}$, such that $\mathcal F(x)(z)=\dead$ whenever $x(z+u)=\dead$ for some $u\in I$, and:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item for every history $(x_t)_{t\in\Z}$ of $\mathcal F$ in which no $x_t$ contains $\dead$, the letter $\pi(x_t(z))$ does not depend on $t$, and the sequence $z\mapsto\pi(x_0(z))$ belongs to $Y$;
+\item for every $y\in Y$ there is such a history with $\pi(x_t(z))=y(z)$ for all $t$ and $z$.
+\end{enumerate}
+\end{proposition}
+
+We call the histories of (i) \emph{live}. Section~\ref{sec:cover} proves the proposition, with $r=2$. The simulation theorem of Section~\ref{sec:imports} presents $Y$ by a tiling in which neither direction is computed from the other; the automaton $\mathcal F$ computes the second direction, time, from the spatial direction.
+
+\begin{definition}[The material on $\Z^3$]\label{def:rule3}
+Let $\Theta$, $r$, $I$, $\pi$ and $\mathcal F$ be as in Proposition~\ref{prop:cover}, let $\Sigma_3=\Theta\cup\{\dead\}$, and extend $\pi$ by $\pi(\dead)=\dead$. Sites of $\Z^3$ are written $v=(p;z)$ with $p=(i,j)\in\Z^2$ and $z\in\Z$, the unit vectors are $\be_1,\be_2,\be_3$, and the \emph{voting plane} of $z$ is $\Z^2\times\{z\}$. With $\maj$ as in Definition~\ref{def:rule}, the vote and the rule of the material are
+\[
+ \Vote(\eta)(p;z)=\maj\bigl(\eta(p;z),\,\eta(p+\be_2;z),\,\eta(p+\be_1;z)\bigr),\qquad S_3(\eta)(p;z)=\mathcal F\bigl(\Vote(\eta)(p;\cdot)\bigr)(z),
+\]
+for $\eta\in\Sigma_3^{\Z^3}$: in each line $\{p\}\times\Z$, the automaton $\mathcal F$ is applied to the voted symbols on that line.
+\end{definition}
+
+$S_3(\eta)(p;z)$ depends on $\eta$ only through the sites $(p;z+u)$, $(p+\be_2;z+u)$ and $(p+\be_1;z+u)$, $u\in I$. Probabilistic cellular automata on $\Sigma_3^{\Z^3}$, their error $\err_{S_3}(K)$, their distance, the frequencies $\Fr_z(\eta,\ell)$ in the voting planes, the plane-ordered states $\cA_\gamma(K)$ with tolerance $\gamma$, the majority symbols $\chi(\eta)(z)$, which form the \emph{majority row} $\chi(\eta)\in\Sigma_3^\Z$, and
+\[
+ R_n=\bigl\{\eta:\ \pi(\eta(0))=\sa,\ \pi(\eta(4^n\be_3))=\sbb\bigr\},\qquad V^\gamma_n(K)=\sup\{\mu(R_n):\mu\in\cA_\gamma(K)\},
+\]
+are defined as in Section~\ref{sec:material}, with $\Z^3$ in place of $\Z^4$ and $z\in\Z$ in place of $c\in\Z^2$. The \emph{error envelope} on $\Z^3$ is
+\[
+ \Phi_3(e)(v)=\max_{u\in I}\Maj\bigl(e(v+u\be_3),\,e(v+\be_2+u\be_3),\,e(v+\be_1+u\be_3)\bigr),\qquad e\in\{0,1\}^{\Z^3}.
+\]
+
+\begin{lemma}[The envelope on $\Z^3$ is stable]\label{lem:envelope3}
+Let $(F_t)_{t\in\Z}$ be independent random subsets of $\Z^3$, each containing every site independently with probability $\eps$. For $\sigma\ge0$ let $e^{(\sigma)}_{-\sigma}=0$ and $e^{(\sigma)}_{t+1}=\one_{F_{t+1}}\vee\Phi_3(e^{(\sigma)}_t)$ for $t\ge-\sigma$. There is a function $\rho_3$ with $\rho_3(\eps)\to0$ as $\eps\to0$ and $\rho_3(\eps)\ge\eps$ such that $\Prob[e^{(\sigma)}_t(v)=1]\le\rho_3(\eps)$ for all $\sigma\ge0$, $t\ge-\sigma$ and $v\in\Z^3$.
+\end{lemma}
+
+\begin{proof}
+Let $\Gamma_3(\omega)=1-\Phi_3(\one-\omega)(0)=\min_{u\in I}\Maj\bigl(\omega(u\be_3),\omega(\be_2+u\be_3),\omega(\be_1+u\be_3)\bigr)$. It is local, monotone and not constant. Its minimal one-sets are the sets that contain exactly two of the three points $u\be_3$, $\be_2+u\be_3$, $\be_1+u\be_3$ for every $u\in I$, and no other point. Choosing the same two points for every $u$, in the three possible ways, gives three minimal one-sets whose convex hulls lie in the planes $i=0$, $j=0$ and $i+j=1$ of $\R^3$, which have no common point; so $\Gamma_3$ is an eroder by Theorem~\ref{thm:toom}(a), with $\mathfrak d=3$. The rest is the proof of Lemma~\ref{lem:envelope}: $\one-e^{(\sigma)}_t$ is the perturbed process of $\Gamma_3$ started from all ones at time $-\sigma$, its one-site probability of the value $1$ does not increase in time, so $\Prob[e^{(\sigma)}_t(v)=1]\le1-\bar\rho(\eps)=:\rho_3(\eps)$, which tends to $0$ by Theorem~\ref{thm:toom}(b), and $\rho_3(\eps)\ge\Prob[v\in F_t]=\eps$ for $t>-\sigma$.
+\end{proof}
+
+\begin{theorem}[Theorem~\ref{thm:E} in full]\label{thm:E-full}
+Let $\gamma_{*,3}=1/(12|I|)$ and $0<\gamma\le\gamma_{*,3}$, and let $\eps_0>0$ satisfy $\rho_3(\eps_0)<\gamma/2$. Then $\eps_0<\frac14$, and for every PCA $K$ on $\Sigma_3^{\Z^3}$ with $\err_{S_3}(K)\le\eps_0$ and every $n\ge0$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item if $n\in\cN$, there is $\mu\in\cA_\gamma(K)$ with $\mu(R_n)\ge\frac12-2\rho_3(\eps_0)>\frac38$;
+\item if $n\in\cH$, then $\mu(R_n)\le\frac18+2\gamma<\frac3{16}$ for every $\mu\in\cA_\gamma(K)$.
+\end{enumerate}
+Let $0<\vartheta\le\eps_0$, let $K_\vartheta$ be the PCA that applies $S_3$ and then, with probability $\vartheta$ and independently at each site, replaces the symbol by a uniformly random one, and let $\mathcal U=\{K:d(K,K_\vartheta)<\vartheta/(2|\Sigma_3|)\}$.
+\begin{enumerate}[label=\textup{(\alph*)},resume]
+\item $\mathcal U$ is open, and every $K\in\mathcal U$ has all its transition probabilities larger than $\vartheta/(2|\Sigma_3|)$ and $\err_{S_3}(K)<\vartheta$.
+\item For every $K\in\mathcal U$, $\{n:V^\gamma_n(K)>\frac14\}=\cN$. This set is the same for all $K\in\mathcal U$; it is $\Pi^0_1$-complete, and if it is decidable relative to $K$ then $K$ computes the halting problem.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Proof of Theorem~\ref{thm:E}}\label{sec:three-proof}
+
+\begin{proposition}[The halting bound on $\Z^3$]\label{prop:halting3}
+Let $0<\gamma<\frac12$ and let $K$ be a PCA on $\Sigma_3^{\Z^3}$ with $\err_{S_3}(K)+3|I|\gamma<\frac12$. For every $\mu\in\cA_\gamma(K)$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\mu$-almost surely the majority row $\chi(\eta)$ is the all-$\dead$ row or the row $x_0$ of a live history of $\mathcal F$;
+\item $\mu(R_n)\le\frac18+2\gamma$ for every $n\in\cH$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $\eps=\err_{S_3}(K)$. By Kolmogorov's extension theorem there is a Markov chain $(\eta_t)_{t\in\Z}$ with kernel $K$ and $\eta_t\sim\mu$ for every $t$: the chains started from $\mu$ at the times $-s$, $s\ge0$, have consistent laws because $\mu$ is stationary. Almost surely all majority rows $\chi_t=\chi(\eta_t)$ are defined, and they all have the same law.
+
+\emph{The majority rows follow $\mathcal F$.} Fix $t$ and $z$. For $u\in I$ let $J_u$ be the minority set $\{p:\eta_t(p;z+u)\ne\chi_t(z+u)\}$ of the plane of $z+u$, of upper density at most $\gamma$. Outside $J=\bigcup_{u\in I}(J_u\cup(J_u-\be_2)\cup(J_u-\be_1))$, of upper density at most $3|I|\gamma$, the voted symbols at $(p;z+u)$, $u\in I$, are $\chi_t(z+u)$, and $S_3(\eta_t)(p;z)=\mathcal F(\chi_t)(z)$, since $\mathcal F$ at $z$ reads only $z+I$. The faults $\Psi=\{p:\eta_{t+1}(p;z)\ne S_3(\eta_t)(p;z)\}$ have upper density at most $\eps$ almost surely, by Hoeffding's inequality and the Borel--Cantelli lemma as in the proof of Lemma~\ref{lem:exact}. So $\eta_{t+1}(p;z)=\mathcal F(\chi_t)(z)$ outside a set of upper density less than $\frac12$, and $\chi_{t+1}(z)=\mathcal F(\chi_t)(z)$. Over the countably many $t$ and $z$, almost surely $\chi_{t+1}=\mathcal F(\chi_t)$ for all $t\in\Z$.
+
+\emph{The error symbols do not move.} Fix $t$ and $z$. Since $0\in I$, $\mathcal F(\chi_t)(z)=\dead$ when $\chi_t(z)=\dead$, so $\{\chi_t(z)=\dead\}\subset\{\chi_{t+1}(z)=\dead\}$ up to a null set. The two events have the same probability, so they agree up to a null set. Hence almost surely, for all $t$ and $z$, $\chi_{t+1}(z)=\dead$ if and only if $\chi_t(z)=\dead$. On this event, if $\chi_t(z)=\dead$, then $\chi_{t+1}(z+u)=\mathcal F(\chi_t)(z+u)=\dead$ for every $u\in I$, because $z=(z+u)+(-u)$ with $-u\in I$, and therefore $\chi_t(z+u)=\dead$; as $r\ge1$, $\chi_t$ is the all-$\dead$ row. So almost surely either every $\chi_t$ is all $\dead$, or no $\chi_t$ contains $\dead$ and $(\chi_t)_{t\in\Z}$ is a live history. This proves (a).
+
+(b) As in the proof of Proposition~\ref{prop:halting}(b), $R_n$ is contained in the union of the event that $\pi(\chi_0(0))=\sa$ and $\pi(\chi_0(4^n))=\sbb$ and of two events of probability at most $\gamma$ each, in which a readout site differs from the majority symbol of its plane. The majority-readout event fails when $\chi_0$ is all $\dead$. On the event that $\chi_0$ contains no $\dead$, by (a) and Proposition~\ref{prop:cover}(i) the sequence $y(z)=\pi(\chi_0(z))$ belongs to $Y$. Let $\lambda$ be the image under $\eta\mapsto y$ of $\mu$ restricted to this event. Translation by $\be_3$ preserves the event and shifts $y$ by one, so $\lambda$ is a shift-invariant measure on $Y$ of mass at most $1$, and by Lemma~\ref{lem:frequencies} the majority-readout event has probability at most $\frac18$ for $n\in\cH$.
+\end{proof}
+
+\begin{proposition}[Witnesses on $\Z^3$]\label{prop:nonhalting3}
+Let $0<\gamma\le\gamma_{*,3}$, let $\rho_3(\eps_0)<\gamma/2$, and let $K$ be a PCA on $\Sigma_3^{\Z^3}$ with $\err_{S_3}(K)\le\eps_0$. For every $m\in\cN$ there is $\nu\in\cA_\gamma(K)$ with $\nu(R_n)\ge f_m(n)-2\rho_3(\eps_0)$ for every $n\ge0$, with $f_m(n)$ as in Lemma~\ref{lem:frequencies}.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:Y}(b) $s_m\in Y$, and by Proposition~\ref{prop:cover}(ii) there is a live history $(x_t)_{t\in\Z}$ of $\mathcal F$ with $\pi(x_t(z))=s_m(z)$ for all $t$ and $z$. Let $\hat x_t(p;z)=x_t(z)$ be its plane-constant lifts. The vote returns the common symbol of three equal inputs, so $S_3(\hat x_t)=\hat x_{t+1}$: the lifts form a history of $S_3$, the \emph{reference}.
+
+Define the coupling of Section~\ref{sec:nonhalting} with $S_3$ in place of $S$: the map $g$, the uniform variables $U_t(v)$, the fault candidates $F_t=\{v:U_t(v)<\eps_0\}$, and the chain $\eta_0=\hat x_0$, $\eta_{t+1}(v)=g((\eta_t(v+u))_{u\in N},U_{t+1}(v))$, where $N\subset\Z^3$ contains the sites read by $S_3$ at the origin. Then $(\eta_t)$ is the chain with kernel $K$ started from $\hat x_0$, and $\eta_{t+1}(v)=S_3(\eta_t)(v)$ for $v\notin F_{t+1}$. Let $E_t=\{v:\eta_t(v)\ne\hat x_t(v)\}$. Then
+\[
+ \one_{E_{t+1}}\le\one_{F_{t+1}}\vee\Phi_3(\one_{E_t})\qquad(t\ge0).
+\]
+Indeed, let $v=(p;z)\notin F_{t+1}$ with $\Phi_3(\one_{E_t})(v)=0$. For every $u\in I$ at most one of the three inputs of the vote at $(p;z+u)$ differs from $\hat x_t$, which is constant equal to $x_t(z+u)$ on that plane, so the vote returns $x_t(z+u)$. Hence $\mathcal F$ at $z$ reads $x_t$ on $z+I$, and $\eta_{t+1}(v)=S_3(\eta_t)(v)=\mathcal F(x_t)(z)=x_{t+1}(z)=\hat x_{t+1}(v)$.
+
+With the sets $F_t$ define $e^{(\sigma)}_t$ as in Lemma~\ref{lem:envelope3} and $G_t=\lim_{\sigma\to\infty}e^{(\sigma)}_t$. As in Section~\ref{sec:nonhalting}, $G_{t+1}=\one_{F_{t+1}}\vee\Phi_3(G_t)$, $\one_{E_t}\le G_t$ for $t\ge0$ by induction from $E_0=\emptyset$, $\Prob[G_t(v)=1]\le\rho_3(\eps_0)$, and the translations of the voting planes act ergodically on $G_t$, so that
+\[
+ \beta_L=\Prob\Bigl[\,\bigl|\{p\in Q_L:G_t(p;z)=1\}\bigr|>\tfrac\gamma2|Q_L|\Bigr]\longrightarrow0\qquad(L\to\infty),
+\]
+where $\beta_L$ does not depend on $t$ or $z$.
+
+Let $\mu_t$ be the law of $\eta_t$; it is invariant under the in-plane translations. For $z'\in\Z$ let $(\tau_{z'}\eta)(p;z)=\eta(p;z+z')$, and let
+\[
+ \nu_T=\frac1T\sum_{t=0}^{T-1}\frac1T\sum_{z'=0}^{T-1}\mu_t\circ\tau_{z'}^{-1},
+\]
+with $\nu$ the weak limit of a subsequence. The proof of Lemma~\ref{lem:limit} applies with $\{0,\ldots,T-1\}$ in place of $\Lambda_T$: a unit translation in $z$ changes $\nu_T$ by a signed measure of mass at most $2/T$, and $\nu_TK-\nu_T$ has mass at most $2/T$, so $\nu$ is stationary and invariant; and in the plane of $z+z'$ at time $t$ the configuration $\eta_t$ equals $x_t(z+z')$ outside $E_t\subset\{G_t=1\}$, so the events $\mathcal B_{L,z}$ have $\nu$-probability at most $\beta_L$, and $\nu\in\cA_\gamma(K)$.
+
+The readout sites of $\tau_{z'}\eta_t$ are the sites $(0;z')$ and $(0;z'+4^n)$ of $\eta_t$, where $\hat x_t$ reads $s_m(z')$ and $s_m(z'+4^n)$ through $\pi$, and each of them lies in $E_t$ with probability at most $\rho_3(\eps_0)$. So
+\[
+ \mu_t\circ\tau_{z'}^{-1}(R_n)\ge\one\bigl[s_m(z')=\sa,\ s_m(z'+4^n)=\sbb\bigr]-2\rho_3(\eps_0).
+\]
+The indicator has period $2\cdot4^m$ and mean $f_m(n)$ (Lemma~\ref{lem:frequencies}), so its average over $z'\in\{0,\ldots,T-1\}$ is at least $f_m(n)-2\cdot4^m/T$. Hence $\nu_T(R_n)\ge f_m(n)-2\cdot4^m/T-2\rho_3(\eps_0)$, and, since $R_n$ depends on two sites, $\nu(R_n)\ge f_m(n)-2\rho_3(\eps_0)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:E-full}]
+As in the proof of Theorem~\ref{thm:A-full}, $\eps_0\le\rho_3(\eps_0)<\gamma/2<\frac14$. Since $r\ge1$, $|I|\ge3$ and $\gamma\le\frac1{36}$. (a) is Proposition~\ref{prop:nonhalting3} with $m=n$, since $f_n(n)=\frac12$ and $\frac12-2\rho_3(\eps_0)>\frac12-\gamma\ge\frac12-\frac1{36}>\frac38$. (b) is Proposition~\ref{prop:halting3}, which applies because $\err_{S_3}(K)\le\eps_0<\frac1{72}$ and $3|I|\gamma\le\frac14$; finally $\frac18+2\gamma\le\frac18+\frac1{18}=\frac{13}{72}<\frac3{16}$.
+
+(c) $\mathcal U$ is an open ball of the metric $d$. Every transition probability of $K_\vartheta$ is at least $\vartheta/|\Sigma_3|$, and $\err_{S_3}(K_\vartheta)=\vartheta(1-1/|\Sigma_3|)$. So for $K\in\mathcal U$, every transition probability of $K$ is larger than $\vartheta/|\Sigma_3|-\vartheta/(2|\Sigma_3|)$, and $\err_{S_3}(K)<\vartheta(1-1/|\Sigma_3|)+\vartheta/(2|\Sigma_3|)<\vartheta$.
+
+(d) By (c), $\err_{S_3}(K)<\vartheta\le\eps_0$, so by (a) and (b) $V^\gamma_n(K)\ge\frac38$ for $n\in\cN$ and $V^\gamma_n(K)<\frac3{16}$ for $n\in\cH$. The set $\cN$ is $\Pi^0_1$-complete; if it were decidable relative to $K$, so would be its complement, the halting problem.
+\end{proof}
+
+Corollary~\ref{cor:degree} and Remarks~\ref{rem:every-centre} and~\ref{rem:order} hold for $S_3$, with $\rho_3$, $|\Sigma_3|$ and $\gamma\le\frac1{36}$, by the same proofs: the bound $\mu(R_n)\le f^*(n)+2\gamma$ follows from the proof of Proposition~\ref{prop:halting3}(b) with $f^*(n)$ in place of $\frac18$, the bound $\nu(R_n)>f^*(n)-\gamma$ is Proposition~\ref{prop:nonhalting3} for an $m\in\cN$ that attains $f^*(n)$, and $2\gamma\le\frac1{18}<\frac1{16}$.
+
+\subsection{The line automaton}\label{sec:cover}
+
+This subsection proves Proposition~\ref{prop:cover}. We build a two-dimensional subshift of finite type, with a column coordinate $z$ and a time coordinate $t$, in which every symbol is computed from its western neighbour in the same row and from three symbols of the previous row, and whose rows display exactly $Y$ (Lemma~\ref{lem:display}). A stretch and a shear then make every symbol a function of earlier ones, and storing a few earlier symbols in each cell gives the line automaton (Lemma~\ref{lem:shear}). Figure~\ref{fig:cover} shows the presentation.
+
+\paragraph{From row recurrences to a line automaton.} Let $\mathsf A$ be a finite alphabet, let $Q=\{-1,0,1\}\times\{-1,0\}$, let $\mathsf g:\mathsf A^4\to\mathsf A$, and let $\mathcal P_{\mathcal X}$ be a set of patterns on $Q$. The \emph{presentation} defined by $\mathsf g$ and $\mathcal P_{\mathcal X}$ is the set $\mathcal X$ of $\xi\in\mathsf A^{\Z\times\Z}$, with points $(z,t)$, such that for every $(z,t)$
+\[
+ \xi(z,t)=\mathsf g\bigl(\xi(z-1,t),\,\xi(z-1,t-1),\,\xi(z,t-1),\,\xi(z+1,t-1)\bigr)
+\]
+and the pattern $(u,s)\mapsto\xi(z+u,t+s)$ on $Q$ is not in $\mathcal P_{\mathcal X}$.
+
+\begin{lemma}[A line automaton from a presentation]\label{lem:shear}
+Let $\mathcal X$ be a presentation as above, and let $\pi_0:\mathsf A\to\{\sa,\sbb\}$ be such that $\pi_0(\xi(z,t))$ does not depend on $t$ for every $\xi\in\mathcal X$. Then there are a finite alphabet $\Theta$, a map $\pi:\Theta\to\{\sa,\sbb\}$ and a cellular automaton $\mathcal F$ on $(\Theta\cup\{\dead\})^\Z$ with neighbourhood $I=\{-2,\ldots,2\}$, for which $\dead$ spreads as in Proposition~\ref{prop:cover}, such that in every live history of $\mathcal F$ the letter $\pi(x_t(z))$ does not depend on $t$, and the sequences $z\mapsto\pi(x_0(z))$ of the live histories are exactly the sequences $z\mapsto\pi_0(\xi(z,0))$, $\xi\in\mathcal X$.
+\end{lemma}
+
+\begin{proof}
+\emph{Stretch and shear.} For $\xi\in\mathsf A^{\Z\times\Z}$ and $a\in\{0,1\}$ define $\zeta^{\xi,a}\in(\mathsf A\times\{0,1\})^{\Z\times\Z}$, with points $(z,T)$, by
+\[
+ \zeta^{\xi,a}(z,T)=\Bigl(\xi\bigl(z,\lfloor(T-z-a)/2\rfloor\bigr),\ (T-z-a)\bmod2\Bigr).
+\]
+Each row of $\xi$ is repeated twice, and row $t$ of column $z$ occupies the times $T=2t+z+a$, with \emph{phase} $0$, and $T+1$, with phase $1$. Write $\zeta=(\theta,\phi)$ for the two components. With $T=2t+z+a$, the cells of $\xi$ that $\mathsf g$ reads at $(z,t)$, namely $(z-1,t)$, $(z-1,t-1)$, $(z,t-1)$ and $(z+1,t-1)$, have their phase-$0$ copies at $(z-1,T-1)$, $(z-1,T-3)$, $(z,T-2)$ and $(z+1,T-1)$; and the cell $(z-1+u,t+s)$ of the pattern of $\xi$ on $(z-1,t)+Q$ has its phase-$0$ copy at $(z-1+u,T-1+2s+u)$, $u\in\{-1,0,1\}$, $s\in\{-1,0\}$. All these times are at most $T-1$, except for the cell $(z,T)$ itself. Let $\mathcal Z$ be the set of $\zeta=(\theta,\phi)$ such that for every $(z,T)$:
+\begin{enumerate}[label=\textup{(Z\arabic*)}]
+\item $\phi(z,T)=1-\phi(z,T-1)$ and $\phi(z,T)=\phi(z-1,T-1)$;
+\item if $\phi(z,T)=1$, then $\theta(z,T)=\theta(z,T-1)$;
+\item if $\phi(z,T)=0$, then $\theta(z,T)=\mathsf g\bigl(\theta(z-1,T-1),\theta(z-1,T-3),\theta(z,T-2),\theta(z+1,T-1)\bigr)$;
+\item if $\phi(z,T)=0$, the pattern $(u,s)\mapsto\theta(z-1+u,T-1+2s+u)$ on $Q$ is not in $\mathcal P_{\mathcal X}$.
+\end{enumerate}
+We claim that $\mathcal Z=\{\zeta^{\xi,a}:\xi\in\mathcal X,\ a\in\{0,1\}\}$. For $\xi\in\mathcal X$, the phase $(T-z-a)\bmod2$ satisfies (Z1), the phase-$1$ cell repeats the phase-$0$ cell below it, and by the index computation above (Z3) and (Z4) at $(z,2t+z+a)$ are the equation of $\mathcal X$ at $(z,t)$ and the pattern condition of $\mathcal X$ at $(z-1,t)$. Conversely, let $\zeta\in\mathcal Z$. By (Z1), $T-z-\phi(z,T)\bmod 2$ does not change when $T$, or $z$ and $T$ together, increase by one, so $\phi(z,T)=(T-z-a)\bmod2$ for some $a$. By (Z2) the two cells of each pair carry the same component $\theta$; let $\xi(z,t)=\theta(z,2t+z+a)$. Then $\zeta=\zeta^{\xi,a}$, and (Z3) and (Z4) at all phase-$0$ cells say that $\xi$ satisfies all equations and all pattern conditions of $\mathcal X$, so $\xi\in\mathcal X$.
+
+\emph{The automaton.} Let $\Theta=(\mathsf A\times\{0,1\})^4$; a letter $x(z)=(\zeta_{-3}(z),\zeta_{-2}(z),\zeta_{-1}(z),\zeta_0(z))$ is read as the column $z$ of $\zeta$ at the times $T-3,\ldots,T$, and $\pi(x(z))=\pi_0(\theta_0(z))$. For $x\in(\Theta\cup\{\dead\})^\Z$ and $z\in\Z$, let $\mathcal F(x)(z)=\dead$ if $x(z+u)=\dead$ for some $u\in I$. Otherwise let $\zeta_1(z)=(\theta_1(z),\phi_1(z))$ with $\phi_1(z)=1-\phi_0(z)$, and $\theta_1(z)=\theta_0(z)$ if $\phi_1(z)=1$, $\theta_1(z)=\mathsf g(\theta_0(z-1),\theta_{-2}(z-1),\theta_{-1}(z),\theta_0(z+1))$ if $\phi_1(z)=0$; this is the cell $(z,T+1)$ given by (Z1)--(Z3). Let $\mathcal F(x)(z)=\dead$ also if $\phi_1(z)\ne\phi_0(z-1)$, or if $\phi_1(z)=0$ and the pattern $(u,s)\mapsto\theta_{2s+u}(z-1+u)$ is in $\mathcal P_{\mathcal X}$; these are the tests (Z1) and (Z4) at $(z,T+1)$, whose cells other than $(z,T+1)$ lie at the times $T-3,\ldots,T$ in the columns $z-2,z-1,z$. Otherwise let $\mathcal F(x)(z)=(\zeta_{-2}(z),\zeta_{-1}(z),\zeta_0(z),\zeta_1(z))$. Then $\mathcal F(x)(z)$ depends on $x$ only through $z+I$.
+
+Let $(x_T)_{T\in\Z}$ be a live history, and let $\zeta(z,T)$ be the last entry of $x_T(z)$. Since $\mathcal F$ shifts the entries, the entry of index $k$ of $x_T(z)$ is $\zeta(z,T+k)$, and since no $\dead$ is written, $\zeta$ satisfies (Z1)--(Z4) everywhere. So $\zeta=\zeta^{\xi,a}$ with $\xi\in\mathcal X$, and $\pi(x_T(z))=\pi_0(\xi(z,t))$ for some $t$, which is $\pi_0(\xi(z,0))$ by hypothesis. Conversely, for $\xi\in\mathcal X$ let $\zeta=\zeta^{\xi,0}$ and $x_T(z)=(\zeta(z,T-3),\ldots,\zeta(z,T))$. By (Z1)--(Z4), $\mathcal F$ computes $\zeta(\cdot,T+1)$ from $x_T$ and writes no $\dead$, so $(x_T)$ is a live history with $\pi(x_T(z))=\pi_0(\xi(z,0))$.
+\end{proof}
+
+\paragraph{A processor on a run.} A \emph{run} of length $L\ge1$ is a row of cells $0,\ldots,L-1$. Each cell holds an \emph{old} letter and a \emph{copy} letter from $\Gamma_{\mathrm R}=\{0,1,\sqcup\}^{c_{\mathrm R}}$, a \emph{work} letter from a finite alphabet $\Gamma_{\mathrm W}$ with a blank letter, and two flags, the \emph{left-end} flag, which is $1$ only at cell $0$, and the \emph{last} flag, which is $1$ only at cell $L-1$. Each work letter has an \emph{out} component in $\Gamma_{\mathrm R}$, which is $\sqcup^{c_{\mathrm R}}$ for the blank. The letters of a row of $\Gamma_{\mathrm R}$ are read cell by cell and component by component, as a word of length $c_{\mathrm R}L$ over $\{0,1,\sqcup\}$. A \emph{processor machine} is a deterministic Turing machine $\mathsf M$ on such runs, with a finite set $\mathsf Q$ of states containing $q_0$, $q_{\mathrm{acc}}$ and $q_{\mathrm{rej}}$, whose transition reads the state and all letters and flags of the current cell, may change the work letter of that cell, changes the state and moves the head by $-1$, $0$ or $1$. It never moves left from a cell with left-end flag $1$ or right from a cell with last flag $1$, and in the states $q_{\mathrm{acc}}$ and $q_{\mathrm{rej}}$ it neither moves nor writes.
+
+For $n\ge0$ and $\alpha\in\mathsf T_n$, the \emph{code} $\langle\alpha\rangle$ is the binary representation of the position of $\alpha$, counted from $1$, in the list of $\mathsf T_n$ computed by the algorithm of Corollary~\ref{cor:kari}(c). A word of length $c_{\mathrm R}L$ over $\{0,1,\sqcup\}$ is the \emph{padded code} of $\alpha$ if it is $\langle\alpha\rangle$ followed by blanks.
+
+\begin{lemma}[A stripe processor]\label{lem:processor}
+There are an integer $c_{\mathrm R}\ge1$, a work alphabet $\Gamma_{\mathrm W}$ and a processor machine $\mathsf M$ with the following property. Let $L\ge1$ and $u,v\in\Gamma_{\mathrm R}^L$. Start $\mathsf M$ in state $q_0$ at cell $0$ of a run of length $L$ whose old letters form $u$ and whose work letters are blank, and whose copy letters may change during the initial $L$ steps and form $v$ from step $L$ on.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If $\mathsf M$ reaches $q_{\mathrm{acc}}$, then $L=4^n$ for some $n\ge0$, $v$ and $u$ are the padded codes of tiles $\alpha,\beta\in\mathsf T_n$, the tile $\mathsf G_n(\alpha,\beta)$ is defined, the head is at cell $0$, and the out components form the padded code of $\mathsf G_n(\alpha,\beta)$.
+\item If $L=4^n$, $v$ and $u$ are the padded codes of tiles $\alpha,\beta\in\mathsf T_n$, and $\mathsf G_n(\alpha,\beta)$ is defined, then $\mathsf M$ reaches $q_{\mathrm{acc}}$ within $2L-1+|\mathsf Q|\,L\,|\Gamma_{\mathrm W}|^L$ steps.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+$\mathsf M$ initially moves right until the cell with last flag $1$, then left until the cell with left-end flag $1$, and then waits one step; in this phase it reads only the flags and writes nothing. It takes $2L-1$ steps, and afterwards the copy letters form $v$. So its run is the same as if the copy letters formed $v$ from the start, and we assume this.
+
+Then $\mathsf M$ carries out the following algorithm, written for a machine that reads the run with one head and has a separate work tape over a finite alphabet $\Gamma_0$. $\mathsf M$ simulates this machine with its single head in the standard way: each work letter consists of an out component, $c_{\mathrm W}$ letters of $\Gamma_0$, which hold $c_{\mathrm W}$ consecutive cells of the work tape, and markers for the positions of the two simulated heads. If the work tape would need more than $c_{\mathrm W}L$ cells, $\mathsf M$ moves to cell $0$ and enters $q_{\mathrm{rej}}$; the same happens at every rejection below.
+\begin{enumerate}
+\item Count the cells of the run in binary. Reject unless $L=4^n$ for some $n\ge0$, and compute $n$.
+\item Compute the list $\mathsf T_n$ by the algorithm of Corollary~\ref{cor:kari}(c).
+\item Reject unless $v$ is the padded code of a tile $\alpha$ and $u$ is the padded code of a tile $\beta$ of $\mathsf T_n$.
+\item Search the list for a tile $\kappa$ with $\kappa_{\mathrm W}=\alpha_{\mathrm E}$ and $\kappa_{\mathrm S}=\beta_{\mathrm N}$; reject if there is none. Otherwise $\kappa=\mathsf G_n(\alpha,\beta)$ by SW-determinism; write its padded code into the out components.
+\item Move to cell $0$ and enter $q_{\mathrm{acc}}$.
+\end{enumerate}
+By Corollary~\ref{cor:kari}(c) the list $\mathsf T_n$ has length bounded by a polynomial in $n$, and there is a polynomial $P$ such that, when $L=4^n$, every code $\langle\alpha\rangle$, $\alpha\in\mathsf T_n$, has length at most $P(n)$, and the steps above use at most $P(n)$ cells of the work tape: the registers are read in place, so this bound does not depend on $c_{\mathrm R}$. Choose $c_{\mathrm R}$ and $c_{\mathrm W}$ with $P(n)\le c_{\mathrm R}4^n$ and $P(n)\le c_{\mathrm W}4^n$ for all $n\ge0$; this is possible because $P(n)4^{-n}$ is bounded. This fixes $\Gamma_{\mathrm R}$, $\Gamma_{\mathrm W}$ and $\mathsf M$.
+
+(a) $\mathsf M$ enters $q_{\mathrm{acc}}$ only in step~5, after the tests of steps~1, 3 and~4 have passed and the padded code of $\mathsf G_n(\alpha,\beta)$ has been written; nothing changes afterwards.
+
+(b) Under these hypotheses no test fails and the algorithm fits into the run, so $\mathsf M$ reaches $q_{\mathrm{acc}}$. After the initial phase, $\mathsf M$ is a deterministic system whose configuration consists of its state, its head position and the work letters, so it has at most $|\mathsf Q|\,L\,|\Gamma_{\mathrm W}|^L$ configurations. Before reaching $q_{\mathrm{acc}}$ it cannot repeat a configuration, since it would then cycle forever without reaching $q_{\mathrm{acc}}$. So it reaches $q_{\mathrm{acc}}$ within $|\mathsf Q|\,L\,|\Gamma_{\mathrm W}|^L$ steps after the initial phase.
+\end{proof}
+
+\paragraph{The presentation.} Fix $c_{\mathrm R}$, $\Gamma_{\mathrm W}$ and $\mathsf M$ as in Lemma~\ref{lem:processor}, and let $\mathfrak b=4|\mathsf Q|\,|\Gamma_{\mathrm W}|$. Then for every $L\ge1$
+\begin{equation}\label{eq:radix}
+ \mathfrak b^L-1\ \ge\ 2L-1+|\mathsf Q|\,L\,|\Gamma_{\mathrm W}|^L,
+\end{equation}
+because $\mathfrak b^L\ge4^L|\mathsf Q|\,|\Gamma_{\mathrm W}|^L$ and $|\mathsf Q|\,|\Gamma_{\mathrm W}|^L(4^L-L)\ge3L\ge2L$. A symbol of the alphabet $\mathsf A$ has the following components: a \emph{display} letter $y\in\{\sa,\sbb\}$; a \emph{wall} bit $f$ and a \emph{last} bit $\ell$; a \emph{digit} $d\in\{0,\ldots,\mathfrak b-1\}$, a \emph{carry} $c\in\{0,1\}$ and a \emph{pulse} $p\in\{0,1\}$; a \emph{token} bit $o$ and a \emph{scan} letter $\varsigma\in\Gamma_{\mathrm R}$; an old letter and a copy letter in $\Gamma_{\mathrm R}$, a work letter in $\Gamma_{\mathrm W}$, and a \emph{head} $h\in\mathsf Q\cup\{\bot\}$, where $\bot$ means that no head is present. For $\xi\in\mathsf A^{\Z\times\Z}$ we write $y(z,t)$, $f(z,t)$ and so on for the components of $\xi(z,t)$, and call $z$ a \emph{wall} if $f(z,t)=1$.
+
+\begin{definition}[The presentation $\mathcal X$]\label{def:presentation}
+$\mathcal X$ is the set of $\xi\in\mathsf A^{\Z\times\Z}$ such that for all $(z,t)$:
+\begin{enumerate}[label=\textup{(X\arabic*)}]
+\item $y(z,t)=y(z,t-1)$, $f(z,t)=\one[y(z,t)\ne y(z-1,t)]$, $\ell(z,t)=\ell(z,t-1)$, and $\ell(z,t)=f(z+1,t)$.
+\item $d(z,t)=d(z,t-1)+c(z,t-1)\bmod\mathfrak b$; $c(z,t)=1$ if $f(z,t)=1$, and $c(z,t)=c(z-1,t)\cdot\one[d(z-1,t)=\mathfrak b-1]$ otherwise.
+\item $p(z,t)=p(z-1,t)$.
+\item (Reset.) If $p(z,t-1)=1$: the old letter of $(z,t)$ is the out component of the work letter of $(z,t-1)$; the work letter of $(z,t)$ is blank; $h(z,t)=q_0$ and $o(z,t)=1$ if $f(z,t)=1$, and $h(z,t)=\bot$ and $o(z,t)=0$ otherwise.
+\item (Run.) If $p(z,t-1)=0$: the old letter of $(z,t)$ is that of $(z,t-1)$; $o(z,t)=o(z-1,t-1)\cdot(1-f(z,t))$; and the work letter and the head of $(z,t)$ result from one step of $\mathsf M$ applied to the cells $z-1,z,z+1$ of row $t-1$, with the flags $f$ and $\ell$: the work letter of $z$ changes only if $h(z,t-1)\ne\bot$, and $h(z,t)=q$ if exactly one head of row $t-1$ moves to $z$, or stays at $z$, and enters the state $q$, and $h(z,t)=\bot$ otherwise.
+\item The copy letter of $(z,t)$ is $\varsigma(z-1,t-1)$ if $o(z,t-1)=1$, and that of $(z,t-1)$ otherwise.
+\item $\varsigma(z,t)$ is the old letter of $(z,t)$ if $o(z,t)=1$, and $\varsigma(z,t)=\varsigma(z-1,t)$ otherwise.
+\item If $f(z,t)=1$, then $p(z,t)=c(z-1,t)\cdot\one[d(z-1,t)=\mathfrak b-1]$, and if moreover $p(z,t)=1$, then $h(z,t)=q_{\mathrm{acc}}$.
+\item If $p(z,t)=1$, then $d(z,t)=\mathfrak b-1$.
+\end{enumerate}
+\end{definition}
+
+Conditions (X1)--(X7), apart from the condition $\ell(z,t)=f(z+1,t)$ in (X1), determine every component of $\xi(z,t)$ from $\xi(z-1,t)$ and from $\xi(z-1,t-1)$, $\xi(z,t-1)$, $\xi(z+1,t-1)$: the head and work letter of $(z,t)$ need the letters, flags and heads of the cells $z-1,z,z+1$ of row $t-1$, which is why each cell stores both of its flags. The remaining conditions are pattern conditions on $(z,t)+Q$. So $\mathcal X$ is a presentation in the sense of Lemma~\ref{lem:shear}, and $\pi_0(\xi(z,t))=y(z,t)$ does not depend on $t$ by (X1). The display is frozen, and the walls are the places where it changes letter. Between two consecutive walls, the digits form a counter that (X2) increments by one at every step; (X3) and (X8) make every counter overflow at the same steps, the \emph{pulses}. At each pulse every run reloads, by (X4), and then copies the old word of its left neighbour with the token, by (X5)--(X7), while $\mathsf M$ runs; (X8) requires $\mathsf M$ to have accepted at the next pulse.
+
+\begin{lemma}[A forced clock]\label{lem:clock}
+Let $\xi\in\mathcal X$ have at least two walls. Then there are $L\ge1$ and $w_0,t_0\in\Z$ such that the walls are the points $w_0+iL$, $i\in\Z$, and $p(z,t)=1$ if and only if $t\in t_0+\mathfrak b^L\Z$, for all $z$.
+\end{lemma}
+
+\begin{proof}
+By (X1) the walls do not depend on $t$, and by (X3) $p(z,t)=p(t)$ does not depend on $z$. Let $w<w'$ be consecutive walls, $L=w'-w$, and $N_t=\sum_{k=0}^{L-1}d(w+k,t)\,\mathfrak b^k$. By (X2), $c(w+k,t)=\prod_{j<k}\one[d(w+j,t)=\mathfrak b-1]$; these are the carries of adding one to $N_t$, so $N_{t+1}=N_t+1\bmod\mathfrak b^L$. By (X8) at $w'$, $p(t)=\prod_{j<L}\one[d(w+j,t)=\mathfrak b-1]=\one[N_t=\mathfrak b^L-1]$. So the set of $t$ with $p(t)=1$ is $t_0+\mathfrak b^L\Z$ for some $t_0$; its least period is $\mathfrak b^L$, so all pairs of consecutive walls have the same distance $L$.
+
+Suppose that there is a largest wall $w_*$; the wall before it is $w_*-L$. Let $p(t_1)=1$. By (X9) all digits of row $t_1$ are $\mathfrak b-1$, and by (X2) all carries on $[w_*,\infty)$ are $1$, so all digits on $[w_*,\infty)$ are $0$ at time $t_1+1$. There is no wall in $(w_*,w_*+L]$, so, as above, $N'_t=\sum_{k=0}^{L}d(w_*+k,t)\,\mathfrak b^k$ satisfies $N'_{t+1}=N'_t+1\bmod\mathfrak b^{L+1}$. At the next pulse $t_1+\mathfrak b^L$ we get $N'=\mathfrak b^L-1$, while (X9) requires $N'=\mathfrak b^{L+1}-1$, a contradiction.
+
+Suppose that there is a smallest wall $w_*$, and let $p(t_1)=1$. By (X8) at $w_*$, $c(w_*-1,t_1)=1$. No $z<w_*$ is a wall, so $c(z,t_1)=c(z-1,t_1)\one[d(z-1,t_1)=\mathfrak b-1]$, and by downward induction $c(z,t_1)=1$ for all $z<w_*$; with (X9), all digits on $(-\infty,w_*)$ are $0$ at time $t_1+1$. If all digits on $(-\infty,w_*)$ are $0$ at a time $t$, then $c(z,t)=0$ for all $z<w_*$, because $d(z-1,t)=0\ne\mathfrak b-1$, and so all these digits are $0$ at time $t+1$. So they stay $0$, while (X9) requires $\mathfrak b-1$ at the next pulse, a contradiction. Hence the walls are unbounded in both directions, with consecutive distance $L$.
+\end{proof}
+
+\begin{lemma}[The presentation displays exactly $Y$]\label{lem:display}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For every $\xi\in\mathcal X$, $y(z,t)$ does not depend on $t$, and $z\mapsto y(z,0)$ belongs to $Y$.
+\item For every $y\in Y$ there is $\xi\in\mathcal X$ with $y(z,t)=y(z)$ for all $(z,t)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) The time-constancy claim is (X1). A sequence with at most one change belongs to $Y$, because each of its words has at most one change and so occurs in $s_m$ for every $m\in\cN$ with $4^m$ larger than its length (proof of Lemma~\ref{lem:Y}). So configurations with at most one wall need no further argument, whatever their other components; their processor tracks may be arbitrary. Let $\xi$ have at least two walls, and take $L$, $w_0$, $t_0$ from Lemma~\ref{lem:clock}. Write $w_i=w_0+iL$ and $t_k=t_0+k\mathfrak b^L$, call $[w_i,w_i+L)$ the run $i$, and call row $t_k+1+s$, $0\le s\le\mathfrak b^L-1$, the step $s$ of cycle $k$; the pulse rows are $t_k$ and $t_{k+1}$, and $p=0$ in between.
+
+At step $0$, by (X4), each run has blank work letters, one head, at its wall, in state $q_0$, and tokens exactly at the walls; let $u_{i,k}$ be the word of old letters of run $i$. By (X5) the old letters stay $u_{i,k}$ throughout the cycle, the tokens are exactly at the cells $w_i+s$ at the steps $s\le L-1$, since a token disappears when it reaches the next wall, and there are none at later steps. At step $s\le L-1$ the cells strictly between $w_{i-1}+s$ and $w_i+s$ carry no token, so by (X7) the scan letter at $w_i+s-1$ is the old letter at $w_{i-1}+s$, and by (X6) the copy letter of $w_i+s$ becomes this letter at step $s+1$ and does not change later in the cycle. So the copy letters of run $i$ form $u_{i-1,k}$ from step $L$ on, and change only at the steps $1,\ldots,L$. The flags $f$ and $\ell$ are $1$ exactly at the leftmost and the rightmost cell of each run, by (X1). By (X5), heads never cross a wall, each run keeps exactly one head, and the cells of run $i$ at step $s$ form the configuration of $\mathsf M$ at step $s$ on a run of length $L$ with old letters $u_{i,k}$ and these copy letters. By (X8) the head at $w_i$ is in $q_{\mathrm{acc}}$ at row $t_{k+1}$, the step $\mathfrak b^L-1$. By Lemma~\ref{lem:processor}(a), $L=4^n$ for some $n$, the words $u_{i-1,k}$ and $u_{i,k}$ are the padded codes of tiles $q_{i-1,k},q_{i,k}\in\mathsf T_n$, the tile $\mathsf G_n(q_{i-1,k},q_{i,k})$ is defined, and at row $t_{k+1}$ the out components of run $i$ form its padded code. By (X4), $u_{i,k+1}$ is this padded code, that is, $q_{i,k+1}=\mathsf G_n(q_{i-1,k},q_{i,k})$.
+
+This holds for all $i,k\in\Z$, with one $n$. By Corollary~\ref{cor:kari}(b), $\tau(i,j)=q_{i,i+j}$ is a tiling by $\mathsf T_n$, so $n\in\cN$ by Corollary~\ref{cor:kari}(a). The display has walls exactly at the points $w_0+i4^n$ and two letters, so it is a translate of $s_n$, which belongs to $Y$ by Lemma~\ref{lem:Y}(b).
+
+(ii) The conditions of $\mathcal X$ are invariant under translations of $\Z\times\Z$. Let $n\in\cN$ and $L=4^n$; we construct $\xi\in\mathcal X$ with display $s_n$. By Corollary~\ref{cor:kari}(a),(b) there are tiles $q_{i,k}\in\mathsf T_n$ with $q_{i,k+1}=\mathsf G_n(q_{i-1,k},q_{i,k})$ for all $i,k\in\Z$; let $u_{i,k}$ be the padded code of $q_{i,k}$, which fits into $c_{\mathrm R}L$ letters by the choice of $c_{\mathrm R}$. Let $y(z,t)=s_n(z)$, so that the walls are the points $iL$, and let $f$ and $\ell$ be given by (X1). Let the digits of run $i$ at time $t$ be the base-$\mathfrak b$ digits of $t\bmod\mathfrak b^L$, the carries be given by (X2), and $p(z,t)=\one[t\equiv-1\bmod\mathfrak b^L]$; then (X2), (X3), (X9) and the pulse equation in (X8) hold. Let $t_k=k\mathfrak b^L-1$ and define cycles and steps as in (i). In cycle $k$, let the old letters of run $i$ be $u_{i,k}$; let the tokens be at the cells $iL+s$ at the steps $s\le L-1$ and absent at later steps; let the scan letters be given by (X7) at the steps $s\le L-1$ and be $\sqcup^{c_{\mathrm R}}$ everywhere at later steps; let the copy letter of the cell $iL+j$ be the letter $j$ of $u_{i-1,k}$ from step $j+1$ on and the letter $j$ of $u_{i-1,k-1}$ before; and let the work letters and heads of run $i$ at step $s$ be the configuration of $\mathsf M$ at step $s$, started as in Lemma~\ref{lem:processor} with old letters $u_{i,k}$ and these copy letters. By Lemma~\ref{lem:processor}(b) and~\eqref{eq:radix}, $\mathsf M$ reaches $q_{\mathrm{acc}}$ by step $\mathfrak b^L-1$, which is row $t_{k+1}$, and by Lemma~\ref{lem:processor}(a) the out components of run $i$ then form the padded code of $\mathsf G_n(q_{i-1,k},q_{i,k})=q_{i,k+1}$. So the reset (X4) at the beginning of cycle $k+1$ loads $u_{i,k+1}$, and the remaining conditions (X4)--(X8) hold by construction; for (X6) at the beginning of a cycle note that no token is present at the last step of the previous cycle, since $\mathfrak b^L-1\ge L$.
+
+If $y\in Y$ is not a translate of some $s_n$, it is constant or has exactly one change (Lemma~\ref{lem:Y}(b)), and it is a pointwise limit of translates of $s_{m_k}$ with $m_k\in\cN$, $m_k\to\infty$: place the middle of a run, or a change of the right direction, of $s_{m_k}$ at the right point. Such $m_k$ exist because $\cN$ is infinite. The corresponding $\xi_k\in\mathcal X$ have a limit point $\xi$ in the compact space $\mathsf A^{\Z\times\Z}$, which belongs to $\mathcal X$ because its conditions are local, and the display of $\xi$ is $y$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:cover}]
+Apply Lemma~\ref{lem:shear} to the presentation $\mathcal X$ of Definition~\ref{def:presentation}, with $\pi_0$ the display letter. By Lemma~\ref{lem:display}, the sequences $z\mapsto\pi_0(\xi(z,0))$, $\xi\in\mathcal X$, are exactly the sequences of $Y$. Lemma~\ref{lem:shear} gives $\mathcal F$ with $r=2$ and properties (i) and (ii).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.5]
+ \foreach \x/\l in {0/{\sa},4/{\sbb},8/{\sa}} {\fill[gray!12] (\x,0) rectangle (\x+4,9.6); \node at (\x+2,10.1) {\small $\l$};}
+ \foreach \x in {0,4,8,12} {\draw[very thick] (\x,0) -- (\x,9.6);}
+ \foreach \y in {0.4,4.8} {\draw[dashed] (-0.6,\y) -- (12.6,\y);}
+ \node[left] at (-0.6,0.4) {\scriptsize pulse};
+ \node[left] at (-0.6,4.8) {\scriptsize pulse};
+ \foreach \x in {0,4,8} {\foreach \y in {0.4,4.8} {\draw[blue!70!black] (\x+0.1,\y+0.15) -- (\x+3.9,\y+1.25);}}
+ \foreach \x/\i in {0/{i-1},4/{i},8/{i+1}} {
+   \node[fill=white,inner sep=1.5pt] at (\x+2,2.9) {\scriptsize $q_{\i,k}$};
+   \node[fill=white,inner sep=1.5pt] at (\x+2,7.3) {\scriptsize $q_{\i,k+1}$};}
+ \draw[->,thick] (1.9,3.3) -- (5.3,6.85);
+ \draw[->,thick] (6,3.3) -- (6,6.85);
+ \draw[->] (-0.4,8.6) -- (-0.4,9.6) node[left] {\scriptsize $t$};
+ \draw[->] (12.4,-0.5) -- (13.6,-0.5) node[right] {\scriptsize $z$};
+ \draw[<->] (4,-0.5) -- (8,-0.5);
+ \node[below] at (6,-0.5) {\scriptsize $L=4^n$};
+\end{tikzpicture}
+\caption{The presentation $\mathcal X$ before the shear, in the coordinates $(z,t)$. The display (shaded, letters on top) is frozen in time, and the walls (thick) separate runs of one width $L=4^n$. All runs overflow their counters together, every $\mathfrak b^L$ steps (dashed). After each pulse, run $i$ loads the tile $q_{i,k}$, a token (thin line) brings it the tile $q_{i-1,k}$ of its left neighbour, and the processor computes $q_{i,k+1}=\mathsf G_n(q_{i-1,k},q_{i,k})$ before the next pulse. In cycle $k$ the runs hold the diagonal $i+j=k$ of a tiling by $\mathsf T_n$ (Corollary~\ref{cor:kari}(b)), so the computation can continue forever exactly when program $n$ never halts.}\label{fig:cover}
+\end{figure}
+
+\subsection{Why the construction uses three dimensions}\label{sec:planar}
+
+The witnesses of Theorems~\ref{thm:A}, \ref{thm:B} and~\ref{thm:E} are built from noise-free histories protected by Toom's vote. To make this precise, let $S$ be a cellular automaton on $\mathsf B^{\Z^{\mathfrak d}}$, for a finite alphabet $\mathsf B$, and let $N\subset\Z^{\mathfrak d}$ be a finite set such that $S(\eta)(v)$ depends only on $\eta$ on $v+N$. A finite set $P\subset\Z^{\mathfrak d}$ \emph{forces} a history $(x_t)_{t\in\Z}$ of $S$ if $S(\eta)(v)=x_{t+1}(v)$ for every $t\in\Z$, every $v\in\Z^{\mathfrak d}$ and every $\eta$ that agrees with $x_t$ on $v+P$. A \emph{Toom certificate} of the history is a family $\mathcal P$ of finite sets that force it, such that the convex hulls of the members of $\mathcal P$ have no common point. The family is the same at every site and time, but it may depend on the history.
+
+For the material on $\Z^3$, let $(x_t)$ be a live history of $\mathcal F$ and $\hat x_t$ its plane-constant lifts. The proof of Proposition~\ref{prop:nonhalting3} shows that each of the sets $\{u\be_3,\be_2+u\be_3:u\in I\}$, $\{u\be_3,\be_1+u\be_3:u\in I\}$ and $\{\be_2+u\be_3,\be_1+u\be_3:u\in I\}$ forces $(\hat x_t)$: if $\eta$ agrees with $\hat x_t$ on one of them, translated to $v$, then two of the three inputs of every vote read at $v$ carry the reference symbol. Their convex hulls lie in the planes $i=0$, $j=0$ and $i+j=1$, so they form a Toom certificate, and by Proposition~\ref{prop:cover}(ii) there are infinitely many such histories, one for each translate of each $s_m$, $m\in\cN$. The same holds on $\Z^4$ for the lifts $\hat x$ of the tilings $x\in X$. In the plane this is impossible.
+
+\begin{proposition}[Finitely many certified histories in the plane]\label{prop:planar}
+Let $S$ be a cellular automaton on $\mathsf B^{\Z^2}$, with $\mathsf B$ finite. Only finitely many histories of $S$ have a Toom certificate. Each of them is periodic in time, and each of its configurations is periodic in two independent directions.
+\end{proposition}
+
+\begin{proof}
+\emph{One family.} If $P$ forces a history, so does $P\cap N$: if $\eta$ agrees with $x_t$ on $v+(P\cap N)$, let $\eta'$ agree with $x_t$ on $v+P$ and with $\eta$ on $v+N$, which is consistent; then $S(\eta)(v)=S(\eta')(v)=x_{t+1}(v)$. Convex hulls only shrink. So every history with a Toom certificate has one whose members are subsets of $N$, and there are finitely many such families. Fix one, $\mathcal P$, and let $\mathcal H$ be the set of histories for which $\mathcal P$ is a Toom certificate; it suffices to show that $\mathcal H$ is finite. Translations in space and time map $\mathcal H$ to itself.
+
+\emph{Gluing.} Let $x,x'\in\mathcal H$, $t,t'\in\Z$, $P,P'\in\mathcal P$ and $v\in\Z^2$, and suppose that $x_t$ and $x'_{t'}$ agree on $v+(P\cap P')$. Let $\eta$ agree with $x_t$ on $v+P$ and with $x'_{t'}$ on $v+P'$, which is consistent. Then $x_{t+1}(v)=S(\eta)(v)=x'_{t'+1}(v)$.
+
+\emph{Disjoint members.} Suppose that $P\cap P'=\emptyset$ for some $P,P'\in\mathcal P$, possibly equal. By gluing, $x_{t+1}(v)=x'_{t'+1}(v)$ for all $x,x'\in\mathcal H$, all $t,t'$ and all $v$. Taking for $x'$ the translate of $x$ by a vector $a$ shows that each configuration $x_{t+1}$ is constant, and so all configurations of all histories in $\mathcal H$ are one and the same constant configuration; $\mathcal H$ has at most one element.
+
+Otherwise all members of $\mathcal P$ are nonempty and any two of them intersect. By Helly's theorem in the plane, some three members $P_1,P_2,P_3$ have convex hulls $C_1,C_2,C_3$ without a common point, and the sets $D_{ij}=P_i\cap P_j$ are nonempty.
+
+\emph{Geometry.} We show that there are $p\in\R^2$ and $\delta>0$ such that for every unit vector $u\in\R^2$ there are $i\ne j$ with $u\cdot(h-p)\le-\delta$ for all $h\in D_{ij}$. The compact convex set $C_1\times C_2\times C_3\subset(\R^2)^3$ misses the diagonal $\{(y,y,y)\}$, a closed linear subspace, so there are linear forms $\ell_1,\ell_2,\ell_3$ on $\R^2$ and a number $\alpha$ such that $\Lambda(y_1,y_2,y_3)=\ell_1(y_1)+\ell_2(y_2)+\ell_3(y_3)$ is less than $\alpha$ on $C_1\times C_2\times C_3$ and larger than $\alpha$ on the diagonal. Being bounded below on a linear subspace, $\Lambda$ vanishes on it, so $\ell_1+\ell_2+\ell_3=0$ and $\alpha<0$, and the numbers $a_i=\max_{C_i}\ell_i$ satisfy $a_1+a_2+a_3=\max_{C_1\times C_2\times C_3}\Lambda<0$. The forms $\ell_i$ span the dual of $\R^2$. They are not all zero, since otherwise $\sum a_i=0$. If $\ell_i=\lambda_i\varphi$ for one form $\varphi$, then $\sum\lambda_i=0$, and the intervals $\varphi(C_i)$ intersect pairwise, since $C_i\cap C_j\supset D_{ij}$, hence have a common point $s$; choosing $y_i\in C_i$ with $\varphi(y_i)=s$ gives $\sum a_i\ge\sum\lambda_is=0$, a contradiction. So the linear map $p\mapsto(\ell_1(p),\ell_2(p),\ell_3(p))$ is injective and its image is the plane of triples with sum zero. Let $\kappa=-(a_1+a_2+a_3)/3>0$ and choose $p$ with $\ell_i(p)=a_i+\kappa$. Every linear form $\mu$ on $\R^2$ is a combination $\sum c_i\ell_i$; subtracting $\min_kc_k$ from all coefficients, which does not change the sum since $\sum\ell_i=0$, gives $\mu=\alpha\ell_i+\beta\ell_j$ with $i\ne j$ and $\alpha,\beta\ge0$. For $\mu(h)=u\cdot h$ with $|u|=1$ this gives $1\le(\alpha+\beta)\max_k\|\ell_k\|$, and for $h\in D_{ij}\subset C_i\cap C_j$,
+\[
+ u\cdot(h-p)=\alpha\bigl(\ell_i(h)-a_i-\kappa\bigr)+\beta\bigl(\ell_j(h)-a_j-\kappa\bigr)\le-\kappa(\alpha+\beta)\le-\delta,\qquad\delta=\kappa/\max_k\|\ell_k\|.
+\]
+
+\emph{Expansion.} Let $M=\max\{|h-p|:h\in D_{ij},\ i\ne j\}$, $\lambda_0=\max(M^2/\delta,\delta)$ and $R_0=\lambda_0+M$, and for $c\in\R^2$ and $R\ge0$ let $B(c,R)$ be the set of lattice points in the closed disk of radius $R$ about $c$. We claim: if $x,x'\in\mathcal H$, $R\ge R_0$, and $x_t$ and $x'_{t'}$ agree on $B(c,R)$, then $x_{t+1}$ and $x'_{t'+1}$ agree on $B(c-p,R+\delta/2)$. Let $v\in B(c-p,R+\delta/2)$, $w=v+p-c$ and $\lambda=|w|$. If $\lambda\ge\lambda_0$, choose $i\ne j$ for the unit vector $w/\lambda$; for $h\in D_{ij}$,
+\[
+ |v+h-c|^2=|w+(h-p)|^2\le\lambda^2-2\lambda\delta+M^2\le\lambda^2-\lambda\delta\le(\lambda-\delta/2)^2,
+\]
+so $|v+h-c|\le\lambda-\delta/2\le R$. If $\lambda<\lambda_0$, take any $i\ne j$; then $|v+h-c|\le\lambda+M<R_0\le R$. In both cases $x_t$ and $x'_{t'}$ agree on $v+D_{ij}$, and gluing gives $x_{t+1}(v)=x'_{t'+1}(v)$.
+
+\emph{Finiteness.} Let $b$ be the largest number of lattice points in a closed disk of radius $R_0$. By induction with the expansion, if $x,x'\in\mathcal H$ and $x_{-T}$ and $x'_{-T}$ agree on $B(Tp,R_0)$, then $x_0$ and $x'_0$ agree on $B(0,R_0+T\delta/2)$. Let $\mathcal R=\{x_0:x\in\mathcal H\}$, which is also the set of all configurations of the histories in $\mathcal H$. If $\mathcal R$ had $|\mathsf B|^b+1$ distinct elements $x^0_0,x^1_0,\ldots$, choose for each pair a site where they differ, and $T$ such that all these sites lie in $B(0,R_0+T\delta/2)$. Two of the histories have the same pattern on $B(Tp,R_0)$ at time $-T$, so they agree on all these sites at time $0$, a contradiction. So $\mathcal R$ is finite. The translations of $\Z^2$ map $\mathcal R$ to itself, so every element has a finite orbit, and its stabilizer contains two independent vectors. $S$ maps $\mathcal R$ onto $\mathcal R$, since $x_0=S(x_{-1})$, hence bijectively. So every history in $\mathcal H$ is determined by $x_0$, which gives $|\mathcal H|\le|\mathcal R|$, and it is periodic in time.
+\end{proof}
+
+\begin{remark}[What the proposition does and does not say]\label{rem:planar-scope}
+The automaton $S$ may have any finite alphabet, so auxiliary tracks are allowed, the protected histories may move, and the certificate may depend on the history. For each $m\in\cN$, the witnesses of Theorem~\ref{thm:E} use a reference history with a Toom certificate whose readout is $s_m$. These readouts are distinct for distinct $m$, so these histories are distinct. Proposition~\ref{prop:planar} excludes such an infinite family of certified histories for any fixed planar cellular automaton, so this construction of the witnesses cannot be carried out in two spatial dimensions. The proposition says nothing about the halting half, and it does not exclude a planar version of Theorem~\ref{thm:E} by other means: families of correct inputs that vary with the site or the time, hierarchical error correction as in Gács's one-dimensional automaton \cite{gacs01}, multi-level eroders \cite{gacstorma}, or witnesses of another kind. Whether a planar material with the properties of Theorem~\ref{thm:E} exists is open.
+\end{remark}
