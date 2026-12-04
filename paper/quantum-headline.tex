@@ -1,4 +1,4 @@
-Here $\mathscr L_0$ is the four-dimensional material of Section~\ref{sec:quantum}, and $W$ is its tiling-check window. The value $V_n(\mathscr L)$ is the supremum, over translation-invariant stationary states of the tested generator whose computational-basis statistics almost surely have a letter of frequency at least $1-\gamma$ and kill bits of frequency at most $\gamma$ in every voting plane, of the probability of reading $\sa$ at the origin and $\sbb$ at $4^n\be_3$. Put $\gamma_*=1/(12|W|)$ as in Theorem~\ref{thm:A}; $\cN$ and $\cH$ denote nonhalting and halting programs. The incident norm takes the infimum of $\sup_x\sum_{Y\ni x}\|G_Y\|_\diamond$ over translation-invariant Hermiticity-preserving decompositions with $G_Y^*(1)=0$; $\|\cdot\|_\mu$ inserts the weight $e^{\mu|Y|}$, pricing the number of sites rather than diameter; $\operatorname{rng}$ is the largest sup-metric diameter of the terms (Definitions~\ref{def:incident} and~\ref{def:weighted-incident}).
+Here $\mathscr L_0$ is the four-dimensional material of Section~\ref{sec:quantum}, and $W$ is its tiling-check window. The value $V_n(\mathscr L)$ is the supremum, over translation-invariant stationary states of the tested generator whose computational-basis statistics almost surely have a letter of frequency at least $1-\gamma$ and kill bits of frequency at most $\gamma$ in every voting plane, of the probability of reading $\sa$ at the origin and $\sbb$ at $4^n\be_3$. Put $\gamma_*=1/(12|W|)$ as in Theorem~\ref{thm:A}; $\cN$ and $\cH$ denote nonhalting and halting programs. The incident norm takes the infimum of $\sup_x\sum_{Y\ni x}\|G_Y\|_\diamond$ over translation-invariant Hermiticity-preserving decompositions with $G_Y^*(1)=0$; $\|\cdot\|_\mu$ inserts the weight $e^{\mu|Y|}$, and $\|\cdot\|_{[p]}$ inserts $|Y|^p$. Both weights price cardinality. Here $\operatorname{rng}$ is the least possible maximum sup-metric diameter in a physical Lindblad representation (Definitions~\ref{def:incident} and~\ref{def:weighted-incident}).
 
 Fixing the interaction range gives a ball in the unweighted norm.
 \setcounter{mainthm}{3}
@@ -21,4 +21,15 @@ There is one $\mu>0$, fixed by the material through the Toom modulus of its coar
 \]
 Hence $\{n:V_n(\mathscr L)>\frac14\}=\cN$ on this ball. The exponent is specified in \eqref{eq:exponential-mu} and is not computed.
 \end{mainthm}
+The boundary for power weights can be located exactly.
+
+\begin{mainthm}[A quantum ball sharp among power weights]\label{thm:G}
+For every $p>2$ and $0<\gamma\le\gamma_*$ there is $\eps(p,\gamma)>0$ such that every translation-invariant finite-range Lindbladian $\mathscr L$ on the site space of $\mathscr L_0$ with $\|\mathscr L-\mathscr L_0\|_{[p]}<\eps(p,\gamma)$ satisfies
+\[
+ V_n(\mathscr L)\ge\tfrac38\quad(n\in\cN),\qquad
+ V_n(\mathscr L)\le\tfrac18+2\gamma<\tfrac3{16}\quad(n\in\cH).
+\]
+The radius is uniform over the range, and $\{n:V_n(\mathscr L)>\frac14\}=\cN$ on this ball. Each lower bound is attained by a state of the class defining $V_n(\mathscr L)$, in infinite volume and with its almost-sure kill-bit bound. At $p=2$ every $\|\cdot\|_{[2]}$-ball about $\mathscr L_0$ contains a finite-range classical reset perturbation with $V_n=0$ for all $n$.
+\end{mainthm}
+For finite-range generators this gives Theorem~\ref{thm:F} at every $\mu>0$ with radius $\eps(p,\gamma)/\sup_{k\ge1} k^p e^{-\mu k}$. The quasi-local extension in Theorem~\ref{thm:F-full} retains its separate hypotheses and proof. Corollary~\ref{cor:poly-range} recovers Theorem~\ref{thm:D} in the unweighted infimum norm through a box decomposition, with radius $c(\gamma)(1+r_0)^{-15}$.
 \setcounter{mainthm}{0}

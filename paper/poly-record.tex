@@ -1,0 +1,58 @@
+\subsection{The original local maps and their records}\label{sec:poly-record}
+The power-weight norm in the following statement is the infimum in Definition~\ref{def:weighted-incident}.
+
+\begin{theorem}[Theorem~\ref{thm:G} in full]\label{thm:G-full}
+Fix $p>2$ and $0<\gamma\le\gamma_*$. There is a radius $\eps(p,\gamma)>0$ such that for every translation-invariant finite-range Lindbladian $\mathscr L$ on the original site space with $\|\mathscr L-\mathscr L_0\|_{[p]}<\eps(p,\gamma)$, every $n\in\cN$ admits a witness $\psi\in\cA_\gamma(\mathscr L)$ with $\psi(\Pi_\sa(0)\Pi_\sbb(4^n\be_3))\ge3/8$. For $n\in\cH$, $V_n(\mathscr L)\le1/8+2\gamma<3/16$. The radius is independent of the range of $\mathscr L$. For $p\le2$ every ball instead admits a finite-range classical reset perturbation for which $V_n=0$ for every $n$.
+\end{theorem}
+
+We prove the positive assertion of Theorem~\ref{thm:G} in this and the next four subsections. Fix $p>2$ and $0<\gamma\le\gamma_*$. Choose a translation-invariant decomposition $\mathscr L-\mathscr L_0=\sum_iG_i$ as in Definition~\ref{def:weighted-incident}. Write $Y_i$ for its support, $k_i=|Y_i|$, $\lambda_i=\|G_i\|_\diamond$ and
+\[
+ \eta=\sup_x\sum_{Y_i\ni x}k_i^p\lambda_i .
+\]
+A strict bound on the infimum permits this choice with mass below the same bound. Terms on disconnected sets are included. Constants used to choose $\eta$ may depend on the native stencils and on $p$ and $\gamma$, and are independent of the physical range.
+
+Work in a tracially compressed box. On states the compression adjoins a maximally mixed exterior and traces it out after the map acts. Its adjoint on an interior observable is the conditional expectation of the infinite-volume drift. Thus it agrees for the physical and signed decompositions. As in Lemma~\ref{lem:cardinality-existence}, a physical jump with exterior matrix entries $J_{ab}$ compresses to the jumps $J_{ab}/\sqrt{d_{\rm out}}$, including the corresponding loss, and a Hamiltonian compresses by normalized partial trace. Both physical box generators have Lindblad form. Each signed map costs at most its original $\lambda_i$. Keep its original label and $k_i$ when charging a box. Labels meeting it have absolutely summable norm.
+
+\paragraph{Signed channels at diamond cost.}
+For a Hermiticity-preserving, trace-annihilating map $G$ of diamond norm $\lambda>0$, write $H$ for its unnormalized Choi matrix, output factor first. The Choi-form dual program of Watrous \cite[Section~3.2, dual problem following (12)]{watrous-sdp} gives $\lambda=\min_{Z\ge\pm H}\|\operatorname{Tr}_{\rm out}Z\|$. Indeed average the two feasible diagonal blocks of a dual optimum with their interchange, using $H=H^\dagger$, then diagonalize the resulting two-by-two block matrix. Take a minimizer $Z$. The positive matrices $(Z\pm H)/2$ have the same partial trace $E=\operatorname{Tr}_{\rm out}Z/2$, since $\operatorname{Tr}_{\rm out}H=0$. Add the same $\omega\otimes(\lambda I/2-E)$ to both, with $\omega$ any output density matrix. The results divided by $\lambda/2$ are Choi matrices of channels. Their difference represents $G$ at total absolute cost $\lambda$. The triangle inequality shows that this cost is exact. Regula, Takagi and Gu state the same program for every Hermiticity-preserving map, as a minimum over splittings $H=M_+-M_-$ with $M_\pm\ge0$ \cite[Lemma~1]{rtg}, and the decomposition into two channels at total cost equal to the diamond norm for trace-preserving maps \cite[Theorem~3]{rtg}. The bounded-support splitting in Theorem~\ref{thm:D-full} costs a dimension-dependent factor. Here the exact cost is needed uniformly in the support. Discard zero terms. Apply this construction on each original support and compress the channels separately. Denote the resulting full Kraus columns by $V_i^\pm$ and their channels by $\mathcal E_i^\pm$. Then $G_i=s_i(\mathcal E_i^+-\mathcal E_i^-)$ with $s_i=\lambda_i/2$, also after compression.
+
+\paragraph{Extracting the recorded jumps.}
+Use the normalized Hilbert--Schmidt product $\langle U,V\rangle=\tau(U^\dagger V)$ and the traceless jump matrices $C_0,C$ of \eqref{eq:fixed-1}. We use the probes from the proof of Theorem~\ref{thm:D-full}, from \emph{Canonical coefficients and locality} through \emph{A protected bin passes except on prescribed rare clocks}, with the boundary stencils of Theorem~\ref{thm:F-full}. Keep the tested anchors buffered inside the box. Write $S_\ell$ for a probe and $A_\ell$ for a fixed native stencil containing its support, jump and classical update. For a changing symbol at $v$, take the columns of $(B_vB_v^\dagger)^+B_v$ for the native changing columns $B_v$. Multiplication by $C_0$ returns $B_v$ and the resulting probe Gram block is a projection. For each unordered pair of full symbols the probe is a scaled difference of their one-site projectors. These form a bounded frame and \eqref{eq:fixed-2} gives a positive lower bound on every compatible pair intensity. In particular, for the matrix $S$ of probes,
+\[
+ \|S\|\le C_s,\qquad S^\dagger C_0S\le I,\qquad
+ J_\ell^0=C_0 S_\ell+c_\ell^0 I .
+\]
+Here a coefficient column also denotes its operator. These extracted jumps include every native change on protected symbols. The native residual commutes there with the full-symbol projectors and has zero Hamiltonian.
+
+For a channel column $V=(V_r)_r$, let $\|V\|^2=\|\sum_r V_r^\dagger V_r\|=1$. Set
+\[
+ B(V,S_\ell)=\sum_r V_r\,\overline{\tau(S_\ell^\dagger V_r)},\qquad
+ D_{\ell i}=t s_i\{B(V_i^+,S_\ell)-B(V_i^-,S_\ell)\},
+\]
+where $t\le1$ will be chosen below. The traceless part of $B(V,S_\ell)$ is the channel's traceless Choi block applied to $S_\ell$. Its scalar part enters the gauge of the recorded jump. A source missing the probe stencil gives zero. Enlarge $Y_i$ to $Z_i$ by adjoining all $A_\ell$ meeting it. This costs at most a fixed factor in cardinality. Incidence at $x$ in the enlarged list can be charged to original incidence in a fixed neighborhood of $x$. Hence
+\begin{equation}\label{eq:poly-records}
+ \sup_x\sum_{Z_i\ni x}k_i^p\lambda_i\le C\eta,\qquad
+ \sum_\ell\|D_{\ell i}\|\le C\sqrt{k_i}\lambda_i,\qquad
+ \sup_\ell\sum_i\|D_{\ell i}\|\le C\eta .
+\end{equation}
+Indeed the column inequality followed by the frame bound gives
+\[
+ \sum_\ell\|B(V,S_\ell)\|^2
+ \le \|V\|^2\sum_{\ell,r}|\langle S_\ell,V_r\rangle|^2
+ \le C_s^2\|V\|^2\sum_r\tau(V_r^\dagger V_r).
+\]
+At most $Ck_i$ stencils contribute. Cauchy--Schwarz gives the middle bound in \eqref{eq:poly-records}, and summing the individual bound over sources incident on one stencil gives the last.
+
+The square-root dependence cannot be improved for a general probe frame. On $k$ qubits take $S_j=X_j$, a single-site Pauli matrix, and $U=\exp(-i\sum_jX_j/\sqrt{k})$. In the product expansion of $U$ the coefficient of $X_j$ has modulus $\operatorname{sin}(1/\sqrt{k})\operatorname{cos}(1/\sqrt{k})^{k-1}$. Thus $\sum_j\|B(U,S_j)\|\sim e^{-1/2}\sqrt{k}$, whereas $B(I,S_j)=0$. For $k\ge3$ the eigenvalues $\exp(im/\sqrt{k})$, $m=-k,-k+2,\ldots,k$, have a convex hull containing zero. The smallest nonnegative angle has positive cosine, and a grid angle between $\pi/2$ and $3\pi/2$ occurs since $\sqrt{k}>\pi/2$ and the spacing is $2/\sqrt{k}<\pi$. Conjugate pairs give real midpoints of opposite signs. A superposition with the corresponding convex weights has zero overlap with its $U$ image. Hence $\|\operatorname{Ad}_U-\mathrm{id}\|_\diamond=2$. For these Pauli probes, summing absolute record changes costs order $\sqrt{k}$ per unit diamond norm.
+
+\paragraph{Feasibility and locality.}
+In one row of a probe Gram matrix, a channel contributes only if it meets that probe, and it pairs with at most $Ck_i$ other probes. Each entry is bounded by a constant by the column inequality. The absolute row and column sums of $S^\dagger(C-C_0)S$ are consequently at most $C\eta$. The same estimate holds for the sum of the positive Grams of both sign lists, weighted by $s_i$, for any subset of labels. This step needs just $k_i$-weighted incidence. Choose $t=(1+K\eta)^{-1/2}$ so that the Gram of the actual probes plus two such positive lists is a contraction after multiplication by $t^2$.
+
+Define $J^a_\ell=tJ^0_\ell+\sum_iD_{\ell i}$. Its traceless part is $tCS_\ell$. If $C=VV^\dagger$ in coefficient space, the environment matrix $tV^\dagger S$ is a contraction. Complete the mixing of jumps with the square root of the complementary effect. This extracts the desired traceless jumps, leaving a positive residual jump matrix. Shift each extracted operator by the scalar needed for $J^a_\ell$, compensating in the Hamiltonian as after \eqref{eq:fixed-3}. Thus $F_a=\mathscr L-\sum_\ell\mathcal D[J_\ell^a]$ is Lindblad, with $\mathcal D[J](x)=JxJ^\dagger-\{J^\dagger J,x\}/2$. For fixed physical range, $CS_\ell$ uses only physical jumps meeting the probe. Each $J_\ell^a$ therefore has bounded range, even for a norm decomposition containing arbitrarily distant sites.
+
+With a recorded click apply the native update $T_\ell$ of the estimate and last pair. On record-diagonal states the resulting generator is
+\[
+ A_a=\mathscr L_{\rm phys}+\sum_\ell(T_\ell-I)\mathcal M_{J_\ell^a},
+ \qquad \mathcal M_J(x)=JxJ^\dagger .
+\]
+This is the extension by recorded gains of $F_a$ and the extracted dissipators. Tracing out the records recovers the physical generator. The displayed local representation has bounded incident norm at each fixed physical generator, uniformly in boxes. At grid dates copy estimates to immutable classical registers. At the terminal date measure the actual letters.

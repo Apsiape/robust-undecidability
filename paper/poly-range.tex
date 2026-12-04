@@ -1,0 +1,42 @@
+\subsection{Radius at fixed range and comparison with the exponential ball}\label{sec:poly-range}
+\begin{corollary}[A polynomial lower bound at fixed range]\label{cor:poly-range}
+For $0<\gamma\le\gamma_*$ there is $c(\gamma)>0$ such that, at every integer $r\ge\operatorname{rng}(\mathscr L_0)$, the conclusions of Theorem~\ref{thm:D} hold for $\operatorname{rng}(\mathscr L)\le r$ and
+\[
+ \|\mathscr L-\mathscr L_0\|_{\rm inc}<c(\gamma)(1+r)^{-15}.
+\]
+If a particular translation-invariant decomposition is supplied with all terms of diameter at most $r$, unweighted incident mass below $c'(\gamma)(1+r)^{-7}$ in that list suffices.
+\end{corollary}
+
+\begin{proof}
+The infimum in Definition~\ref{def:incident} permits arbitrary finite supports even at fixed physical range. We first produce a bounded-span list. Set $D=\mathscr L-\mathscr L_0$ and take any unweighted list of mass $\eta_0$. For a box $B$ its tracial compression $D_B$ satisfies $\|D_B\|_\diamond\le |B|\eta_0$: a term disjoint from $B$ vanishes and each remaining one costs at most its original norm. For each of the $2^4$ boxes based at zero with sides $l_j=r+1$ or $r+2$ sum all translates of $D_B$, extended by the identity map outside the box. Give each type sign $(-1)^{\#\{j:l_j=r+1\}}$. This signed sum equals $D$.
+
+Indeed expand a finite-range \emph{physical} representation of $D$ in a one-site tensor basis of superoperators consisting of the identity map and a basis of the kernel of $U\mapsto\tau(U(I))$. The latter functional takes value one on the identity map, so these span. A tensor pattern survives tracial compression precisely when its nonidentity factors are in the box, since every outside factor is evaluated by this functional. For a nonempty pattern of coordinate spans $s_j\le r$, its placement multiplicity is $\prod_{j=1}^4(l_j-s_j)$. Taking the mixed first difference in all four side lengths multiplies its coefficient by $\prod_j[(r+2-s_j)-(r+1-s_j)]=1$. This proves equality termwise on local actions. The all-identity coefficient of each physical generator term vanishes by trace annihilation. No bound on basis expansion coefficients is needed. The new terms are signed Hermiticity-preserving, trace-annihilating compressions. There are $|B|$ translates of $B$ through one site, so their first-power incident mass $\eta_1$ satisfies
+\begin{equation}\label{eq:poly-box}
+ \eta_1\le \sum_B |B|\cdot |B|\cdot |B|\eta_0
+       \le 2^4(r+2)^{12}\eta_0 .
+\end{equation}
+
+Use the extraction and the zero-base estimate of Sections~\ref{sec:poly-record}--\ref{sec:poly-windows}, whose Gram and rough-cost bounds need at most first-power incidence. Take $h$ above the native clock threshold and a fixed affine function of $r$. Choose a fixed coloring so simultaneous windows of one color are farther apart than twice the box span plus the native collars. The enlarged source sets then have span at most $r+O(1)$. A two-source recorded product has span at most $2r+O(1)$ since the two factors meet a common anchor. Thus each insertion hits at most one active window. Any extra native stencil width is a constant of $\mathscr L_0$ and only changes this affine choice of $h$. The number $M_c$ of colors is independent of $r$.
+
+For $s$ specified same-color cells mask every source meeting their active collars. Their rough budget is at most $C h^3\eta_1s$: use $\sqrt{k_i}\le k_i$ in the enlarged incidence sum, integrate over $O(h^2)$ sites per double slab and time $O(h)$. At the true parameters expand about the zero base in signed polynomial insertions. A schedule of $n$ insertions leaves at least $s-n$ unhit tests. Apply \eqref{eq:poly-window} on these tests, using $K_0=1$ for the native defects and the same rough budget even if some tests have been exempted. Bound $b^{s-n}$ by charging $b^{-1}$ to each insertion against $b^s$, and sum the ordered integrals. Increasing the native constant $C$ gives the joint bound
+\[
+ b^s\exp(C h^3\eta_1s/b).
+\]
+Take $\rho_*$ as in Section~\ref{sec:poly-witness}. Choose $q>0$ with the coarse Toom modulus $\rho_\Gamma(2q)<\rho_*$ as in the proof of Theorem~\ref{thm:D-full}, and let $b=q^{M_c}/2$. Choose $h$ to be the least integer above the native threshold for $Q_h\le b$ (valid for all larger $h$) and the required affine separation bound. If $\eta_1\le\min(1,b\log2/(C h^3))$, the joint bound is at most $(2b)^s$. The largest color class gives $q^{|S|}$ on an arbitrary set $S$. The conditioning and translation argument in \emph{A uniform spatial consequence of sparse-fault stability} in the proof of Theorem~\ref{thm:D-full}, specifically \eqref{eq:fixed-7}, gives the plane-density bound for this $q$-sparse fault law. The marginal bound is Theorem~\ref{thm:toom}(c). Ideal prehistory and tracial box limits give both hypotheses of Proposition~\ref{prop:qwitness} at every date as above.
+
+In the unrestricted infimum norm a sufficient radius is consequently
+\[
+ \min\left\{\frac\gamma2,\ \frac34-2\gamma,\
+       \frac{\min(1,b\log2/(C h^3))}{2^4(r+2)^{12}}\right\}.
+\]
+A strict inequality allows a list with $\eta_0$ below this bound. Since $h=O_\gamma(1+r)$, this proves the exponent $15$. For a supplied list of span at most $r$ one may instead use $\eta_1\le(r+1)^4\eta_0$ directly, giving the exponent $7$. The latter hypothesis concerns the mass of that list. The constant $c(\gamma)$ depends on the coarse Toom modulus and has no numerical value supplied by the argument.
+\end{proof}
+
+Corollary~\ref{cor:poly-range} recovers Theorem~\ref{thm:D} in its original norm through the box conversion. Its earlier proof also supplies the native records and protected tests used here. For the threshold-$1/4$ radius, Corollary~\ref{cor:cross-ceiling} gives, with its hypotheses on $H=\lfloor r/65\rfloor$,
+\[
+ c(\gamma)(1+r)^{-15}\le\eps_*(r)\le C_H,\qquad
+ C_H\sim (260\log4)\,65^2/r^2 .
+\]
+The ceiling coefficient is approximately $1.52\times10^6$. A radius uniform in range in Theorem~\ref{thm:G} is possible because its norm charges the number of sites.
+
+For each $\mu>0$ and fixed $p>2$, $K_{p,\mu}=\sup_{k\ge1}k^pe^{-\mu k}<\infty$. Comparing weights on the same list and then taking infima gives $\|D\|_{[p]}\le K_{p,\mu}\|D\|_\mu$. Thus Theorem~\ref{thm:G} implies the finite-range statement of Theorem~\ref{thm:F} for every $\mu>0$, with radius $\eps(p,\gamma)/K_{p,\mu}$. The quasi-local assertion of Theorem~\ref{thm:F-full} uses Lemmas~\ref{lem:cardinality-existence}--\ref{lem:quasilocal-halting} and its separate proof at the exponent in \eqref{eq:exponential-mu}.

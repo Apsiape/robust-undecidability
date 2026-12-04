@@ -1,0 +1,30 @@
+\subsection{Complex interpolation of the recorded evolution}\label{sec:poly-corner}
+Assign a deterministic multiplier $z_i(u)$ to each original map at time $u$. On the finitely many slab intervals in an experiment each multiplier is either one or one of finitely many complex variables. Denote by $D(u)$ the labels selected to carry a variable or a fixed value other than one. Set
+\begin{align}
+ J_\ell(z)&=tJ_\ell^0+\sum_i z_iD_{\ell i},\notag\\
+ A(z)&=\left(\mathscr L+\sum_{i\in D(u)}(z_i-1)G_i\right)_{\rm phys}
+ +\sum_\ell(T_\ell-I)\big[J_\ell(z)(\,\cdot\,)J_\ell(\bar z)^\dagger\big].
+ \label{eq:poly-analytic}
+\end{align}
+Only the parameters are conjugated in $\bar z$, so the second line is holomorphic. At all ones it is the true recorded evolution. In a box the ordered series, with intervening copies and final measurement, converges uniformly on compact parameter sets. The resulting measure $\mu(z)$ on outcomes is entire. We claim that, for every entrance state of trace one,
+\begin{equation}\label{eq:poly-tv}
+ \|\mu(z)\|_{\rm TV}\le
+ \exp\left(\frac32\int\sum_{i\in D(u)}\lambda_i(1+|z_i-1|^2)\dd u\right).
+\end{equation}
+Here total variation is the sum of absolute outcome weights. The estimate charges a source once even if it changes many recorded jumps.
+
+Use Paulsen's off-diagonal technique for completely bounded maps \cite[Chapter~8, Lemma~8.1]{paulsen}. We construct a Lindblad evolution on two copies of the physical Hilbert space in direct sum. Its left-right corner will carry \eqref{eq:poly-analytic} with a scalar loss. Begin with identical actual traceless canonical jumps and the same true Hamiltonian in both sectors. For each selected $i$ and sign $\sigma=\pm1$, put $\alpha=\sigma(z_i-1)$ and write $V_r$ for the full channel column $V_{ir}^\sigma$. Add three lists of block-diagonal jumps $\sqrt{s_i}\operatorname{diag}(l_g V_r,r_g V_r)$ with
+\[
+ (l_g,r_g)=(\alpha,1),\quad(\alpha,0),\quad(0,\bar\alpha).
+\]
+On a corner $x$, the sum of their gains is $s_i\alpha\mathcal E_i^\sigma(x)$, since $\sum_g l_g\bar r_g=\alpha$. The left and right effects are $2s_i|\alpha|^2I$ and $s_i(1+|\alpha|^2)I$. Thus the loss in this corner is $s_i(1+3|\alpha|^2)x/2$. Summing signs gives the desired physical increment $(z_i-1)G_i$ with additional scalar loss $s_i(1+3|z_i-1|^2)$.
+
+To retain the correct record, use the same environment coefficients in both sectors. Start the extraction with the actual rows $tV^\dagger S$ of Section~\ref{sec:poly-record}. Append zero to the first new list, and to each of the second and third lists the coefficients $t\sqrt{s_i}\,\overline{\tau(S_\ell^\dagger V_r)}$ multiplying the Kraus legs in the monitored operator. In coefficient space its Gram is
+\[
+ t^2\left(S^\dagger C S+
+ 2\sum_{i\in D(u),\,\sigma} s_i H(V_i^\sigma)\right)\le I,\qquad
+ H(V)_{\ell m}=\sum_r\langle S_\ell,V_r\rangle\overline{\langle S_m,V_r\rangle}.
+\]
+This is precisely the bound used to choose $K$ and is independent of $z$. Completing it isometrically preserves the entire physical superoperator. The new left contribution to jump $\ell$ is $t s_i\alpha B(V,S_\ell)$, and the right one is $t s_i\bar\alpha B(V,S_\ell)$. Now add the true gauge scalar of $J_\ell^a$ to the extracted jump as an identity on the \emph{whole} direct sum and compensate in the Hamiltonian. The scalar shift preserves the generator on every block. Together the two signs give precisely $J_\ell(z)$ on the left and $J_\ell(\bar z)$ on the right. Recording the gains with $T_\ell$ now gives \eqref{eq:poly-analytic} on the corner, less the scalar loss already calculated.
+
+Insert the entrance state into the left-right corner alone. This operator has trace norm one. The doubled evolution with the copies and measurement is completely positive and trace preserving (CPTP), hence trace-norm contractive also for this non-Hermitian input, by duality with its unital completely positive adjoint. The sum of absolute outcome traces is at most the trace norm of the block-diagonal output indexed by outcomes. Removing the integrated scalar loss therefore costs at most its exponential. Since $s_i=\lambda_i/2$, the exponent is bounded by that in \eqref{eq:poly-tv}. Countably many labels meeting a box follow by absolute convergence of their added lists and coefficients, or by taking limits of finite selected lists. Outside a selected time interval the corresponding lists are omitted.

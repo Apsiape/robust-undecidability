@@ -112,7 +112,6 @@ The condition $r\ge274{,}755=65\cdot4227$ ensures $H\ge4227$, proving the first 
 This proves the second strict comparison.
 \end{proof}
 
-\paragraph{Scope of the weighted arguments.}
-Theorem~\ref{thm:F} gives a ball with no common range bound at $w(k)=e^{\mu k}$ for its one material-dependent exponent $\mu$, and therefore at every weight at least that large by monotonicity of the infimal norms. Proposition~\ref{prop:crosses} rules out such a ball at $w(k)=k^p$ for every $p<2$, including the unweighted norm. The arguments here do not settle the weights that are at least quadratic and below $e^{\mu k}$, in particular $k^p$ for every $p\ge2$, starting with $p=2$, and $e^{ck}$ for every $0<c<\mu$. The exponent $\mu$ in \eqref{eq:exponential-mu} is specified through the Toom modulus of the coarse vote and is not computed. The crosses' opportunity exponent $\eps H^3/(4(130H+1)^{p+1})$ stays bounded at $p=2$; the joint estimate used for stability is proved only with the weight $e^{\mu|Y|}$.
+\paragraph{The endpoint.} The cross calculation gives a quantitative ceiling at fixed range, even though its opportunity exponent stays bounded at $p=2$. Section~\ref{sec:poly-endpoint} uses segments of several lengths, together with singleton writes, to erase the readout at the quadratic price.
 
 Theorems~\ref{thm:A} and~\ref{thm:B} allow all finite PCA ranges: conditional independence of site updates couples their faults inside independent Bernoulli sets (Section~\ref{sec:nonhalting}), so an $m$-site simultaneous fault costs $\eps^m$. The cross and segment perturbations instead price correlated classical stochastic updates.

@@ -1,0 +1,76 @@
+\subsection{Erasure at the quadratic endpoint}\label{sec:poly-endpoint}
+At the quadratic price a single cross no longer gives arbitrarily many opportunities in its useful space-time window. Instead we use a finite distribution of segment lengths. Longer segments help a growing face advance through rows of shorter ones.
+
+\begin{proposition}[Total erasure at quadratic weight]\label{prop:poly-endpoint}
+For every $\eps>0$ there is a translation-invariant finite-range sum $\mathscr G$ of classical reset generators with $\|\mathscr G\|_{[2]}<\eps$ such that every stationary state of $\mathscr L_0+\mathscr G$ has $\psi(\Pi_\sa(v))=0$ at each site $v$. In particular $V_n=0$ for all $n$ and every ordered-state tolerance, also when the ordered class is empty.
+\end{proposition}
+
+\begin{proof}
+First work with a binary north-east-centre majority in one plane, with rate-one vote clocks. A one will certify a fixed tile. All extra clocks write ones, so monotonicity gives a common lower comparison from the all-zero start. Choose a classical budget $0<\zeta<\eps/2$. Give each site an independent singleton write of rate $0<a<\zeta/2$. All clocks below are independent, including the clocks of different segment lengths, translates and orientations.
+
+\paragraph{Retreat of an occupied interval.}
+For an occupied horizontal row interval, pin the north and east exteriors to zero, keeping only singleton writes on the row. First losses must run from east to west, since a one with an eastern one survives its vote. From the first loss of an eastern neighbor let $A$ be the wait for the western site's next vote. If the last event of the eastern site during $A$ was a write (event $E$), the western site must wait at least one further vote time $B$. The successive interior delays dominate copies of
+\[
+ D=A+\one_E B,\qquad
+ \Prob(E\mid A)=\frac{a}{1+a}(1-e^{-(1+a)A}),\qquad
+ \E D=1+\frac{a}{2+a}.
+\]
+The two vote waits are mean-one exponentials. Integrating over $A$ gives $\Prob(E)=a/(2+a)$. All randomness counted in $D$, including $B$ only on $E$, is observed by the next first loss. Such losses occur almost surely in a finite pinned interval by a prescribed sequence of votes with no writes. The strong Markov property at each loss therefore gives independent lower delays of this law. Choose $1/\E D<e<1$. For $b_T=\lceil eT\rceil$, the probability that any of the sites left of the rightmost $b_T$ is lost by time $T$ is at most $Ce^{-cT}$ if the interval is longer than $b_T$. Indeed reaching them requires at least $b_T$ delays and $e^{\theta T}(\E e^{-\theta D})^{b_T}$ decays exponentially for sufficiently small $\theta>0$. The same bound holds in the vertical orientation.
+
+\paragraph{The segment rates.}
+Let $J$ be bounded, integer valued and nonnegative with $\Prob(J\ge1)\le1/2$. Its law will be fixed below. For $w\ge1$ set
+\[
+ A_w=-\log\Prob(J<w),\qquad r_{2w}=(A_w-A_{w+1})/w .
+\]
+Give each translate of a contiguous segment of $2w$ sites this rate in each orientation. At a frontier $f$ the $w$ left endpoints $f-u$, $w\le u\le2w-1$, cover $[f-w,f]$. The largest offered $w$ in one unit of time, or zero if none occurs, has law $J$: its probability of being below $w$ is $\exp(-\sum_{j\ge w}jr_{2j})=e^{-A_w}$. The incident quadratic price of both orientations, counting $2w$ translates through each site, is
+\begin{equation}\label{eq:poly-segment-price}
+ 2\sum_w(2w)^3r_{2w}
+ =16\sum_w(2w-1)A_w\le32\E J^2 .
+\end{equation}
+This is summation by parts followed by $-\log(1-x)\le2x$ on $[0,1/2]$ and the tail sum for $\E J^2$.
+
+\paragraph{Growth along anchored rows.}
+Pin the site of horizontal coordinate zero in $n$ consecutive rows indexed $j=1,\ldots,n$ from north to south. We certify contiguous intervals west of these anchors. A certified site remains occupied as long as its eastern neighbor does. Fix a depth cap $h$ and run $n$ rounds $i$ in each row. Write $H_{ij},C_{ij}$ for the attained depth and completion time in round $i$ of row $j$, zero on both axes. Let $s=H_{i-1,j}$ and $B=\max(s,H_{i,j-1})$. Copy depths $s+1,\ldots,B$ successively. Each copy waits for the first vote strictly after both the preceding depth is ready locally and the northern row has \emph{first certified that depth}. Use $C_{i-1,j}$ for the initial local prerequisite. The east and north inputs force the new site to one. Begin a fresh unit segment window after copying and after both parent epochs have finished. Use the offer at depth $B$, certifying all the jumped levels at the end of the window. The selected write had already made them one and their eastern chain holds them to the anchor. Thus
+\[
+ H_{ij}=\min\{h,\max(H_{i-1,j},H_{i,j-1})+J_{ij}\}.
+\]
+
+The offers have independent law $J$ and the copy waits can be drawn from an independent array of mean-one exponentials. To see this, expose rows from north to south. Conditional on the completed northern rows, a new local copy probes a vote tape at a site whose tape has never been inspected. Its start depends only on earlier data. In that row the segment windows are disjoint, and their fronts and start times are determined by exposed offers and copy waits. The strong Markov property of the segment clocks, also with the filtration enlarged by independent vote tapes, gives the same fresh law at each such window. Induction gives the asserted arrays, filling unused waits independently. The offers alone determine which depths are copied. In particular $H_{nn}=\min(h,\mathcal L_n(J))$, where $\mathcal L_n$ is the maximum weight of an up-right path between opposite corners of $[1,n]^2$, including its endpoints. This follows by the maximum recursion and nonnegativity on the boundaries.
+
+We give a time bound that is uniform in this depth table. Write $z=(i,j)$, $\mathcal P(z)$ for its two parents, and $E_{z,l}$ for the copy waits, filled independently even on the boundary. Put
+\[
+ P(z,l)=|z|_1+\max_{\pi:(0,0,0)\to(i,j,l)}
+                     \sum_{(y,k)\in\pi} E_{y,k}.
+\]
+Each path uses positive coordinate unit steps. Thus $P(z,l)\ge P(z,l-1)+E_{z,l}$ and $P(z,l)\ge1+P(y,l)+E_{z,l}$. By induction in epochs and levels, each copy in this epoch is ready by $P(z,l)$, each level first reached by the epoch is ready by $1+P(z,l)$, and $C_z\le1+P(z,H_z)$. In detail, $1+P((i-1,j),s)\le P(z,s)$ covers the starting local completion. The transverse prerequisite at level $l$ costs at most $1+P((i,j-1),l)$, and the two recursions absorb the wait. Every parent completion is at most $P(z,B)$ whether or not copying occurs. Thus the window ends by $1+P(z,B)$, which bounds the times for all jumped levels $l\ge B$, including an epoch at the cap. The induction starts on the axes.
+
+A path to $(n,n,h)$ uses $h+2n+1$ distinct exponentials. There are at most $\binom{h+2n}{2n}2^{2n}$ paths. Given all the offers, a Chernoff bound for one path, including the deterministic delays, is
+\[
+ \Prob\left(1+2n+\sum_{\pi}E_{z,l}>h/v\,\big|\, (J_{ij})\right)
+ \le e^{-\theta(h/v-2n-1)}(1-\theta)^{-(h+2n+1)} .
+\]
+For fixed $v<1$ choose $0<\theta<1$ with $-\theta/v-\log(1-\theta)<0$. The log path count divided by $h$ tends to zero as $n/h\to0$ and $h\to\infty$, by $\binom Nk\le\exp(k)(N/k)^k$. Therefore for sufficiently small $n/h$ and large $h$ the conditional probability of $C_{nn}>h/v$ is at most $Ce^{-ch}$.
+
+\paragraph{A finite law for all stages.}
+Choose $e<v<1$ and $0<\xi<v-e$ so small that $n=\lfloor\xi T\rfloor$, $h=\lfloor vT\rfloor$ meet this time bound for large $T$. Use the planar last-passage theorem of Ganguly, Ginsburg and Nam \cite[Theorem~5 and Section~4.4, Proposition~4.7]{ggn}. For independent weights $X$ with $\Prob(X>t)\sim t^{-2}(\log t)^{-5/4}$ it gives $\mathcal L_n(X)/n\to\infty$ almost surely, while $\E X^2<\infty$ by tail integration. Take $M$ large enough that $J'=\lfloor X/M\rfloor$ has $32\E(J')^2<\zeta-a$ and $\Prob(J'\ge1)\le1/2$. Each path uses fewer than $2n$ vertices, so $\mathcal L_n(J')\ge \mathcal L_n(X)/M-2n$. Fatou's lemma gives a finite side $m$ with $\E\mathcal L_m(J')/m>4(v+1)/\xi$. Truncate at a finite integer on that one square. By monotone convergence the resulting bounded law $J$ has $\E\mathcal L_m(J)/m>3(v+1)/\xi$ and still meets the price bound. This fixes all rates for all later stages.
+
+Place $\lfloor n/m\rfloor$ disjoint $m$-squares along the diagonal. Connect optimal paths in consecutive squares by up-right steps. Nonnegative weights make the sum of their independent bounded optimal weights a lower bound for $\mathcal L_n(J)$. Its mean exceeds $h$ by a linear margin for large $T$, and its lower-tail probability is at most $Ce^{-cn}$ by the exponential moment bound for bounded independent variables. Hence with probability at least $1-Ce^{-cT}$ the last row reaches $h$ by time $T$, since $h/v\le T$. This uses only $n$ occupied anchors.
+
+\paragraph{A growing square from the zero start.}
+Suppose a full rectangle $[l,r]\times[d,u]$ is occupied, with both side lengths of order $T$ and at least $2T$. In a horizontal stage of duration $T$, the retreat bound, unioned over rows, retains $[l,r-b_T]\times[d,u]$ throughout except with probability $O(Te^{-cT})$. Thus column $l$ provides anchors. Run the pinned-row experiment ending at each target row from $d$ to $u-n$. On the event of actual anchor persistence the conclusions transfer by comparison on the same tapes; apply the two probability bounds without conditioning the pinned tests on persistence. A union bound gives the occupied rectangle $[l-h,r-b_T]\times[d,u-n]$ at the end. A subsequent vertical stage with fresh increments gives
+\[
+ [l-h,r-b_T-n]\times[d-h,u-n-b_T]
+\]
+with the same order of failure probability. In particular the second stage fills the newly extended southwest corner.
+
+From a square of side $W_0$ large use $T=\lfloor W_0/4\rfloor$ and then iterate this prescription with each new side. The intermediate side lengths suffice, and the final side is $W_1=W_0+h-b_T-n\ge(1+c_1)W_0$ for a fixed $c_1>0$ because $v-e-\xi>0$. Corners, times and sides are deterministic relative to the start. The sum of the conditional failure bounds $C W_j e^{-c_2W_j}$ over all stages tends to zero as $W_0\to\infty$, uniformly over the exterior and the number of stages.
+
+At time one, a singleton write and no vote on $[0,1]$ certify a site with positive probability independently from site to site. For fixed $W_0$ a specified starting square is therefore certified with positive probability, independently on disjoint squares. After $m'$ stages there are $W_{m'}^2$ translates of the starting square whose predicted final square contains the origin. They include arbitrarily many disjoint possible starts as $m'\to\infty$. Choose a successful starting square using only the clocks through time one. Its subsequent failure probability is bounded by the same sum. Letting $m'\to\infty$ and then $W_0\to\infty$ gives occupation probabilities arbitrarily close to one at arbitrarily late dates. Attractiveness gives $\delta_0P_{s+t}\ge\delta_0P_t$ for the binary semigroup $P_t$, so the probabilities tend to one at all late dates. The zero start gives a lower bound for every initial configuration.
+
+\paragraph{Transfer to the Lindbladian.}
+Choose a tile $\beta$ with projected letter $\sbb$ from an allowed stripe. In every voting plane reset each marked support $Y$ to the product basis state $(\beta,0)^Y$. For the replacement channel $\mathcal R_Y$ the term $r_Y(\mathcal R_Y-\mathrm{id})$ has jumps $\sqrt{r_Y}|(\beta,0)^Y\rangle\langle\zeta'|$ over all basis inputs $\zeta'$. The translated sum is Lindblad, translation invariant and finite range. Each term is Hermiticity preserving, trace annihilating and costs at most $2r_Y$ in diamond norm. By \eqref{eq:poly-segment-price}, the displayed decomposition has incident $[2]$-mass at most $2(a+32\E J^2)<\eps$. Four-dimensional translates put exactly the intended clocks in each plane.
+
+The native channels and these resets preserve the algebra of diagonal observables in the Heisenberg picture. A basis transition $\zeta'\mapsto f(\zeta')$ pulls a diagonal function back to its value on $f(\zeta')$. Thus from any quantum input the measured basis law evolves by the classical kernels from its initial basis law, on cylinders by the finite-range volume limit. Certify $\beta$ by the binary comparison from zero. A reset certifies its entire support. Two certified inputs to a vote force $\beta$, while checks, kill resets and dephasing preserve the letter. The probability of $\Pi_\sa(v)$ tends to zero uniformly over all inputs. For this finite-range generator, stationarity on local generator images implies invariance by Lemma~\ref{lem:cardinality-existence} (its finite reset list has finite exponential mass). Hence $\psi(\Pi_\sa(v))=0$ in every stationary state. The two-site projector is bounded by $\Pi_\sa(0)$, proving the proposition.
+\end{proof}
+
+This completes Theorem~\ref{thm:G} since $\|\cdot\|_{[p]}\le\|\cdot\|_{[2]}$ for $p\le2$. The ranges of erasing resets must grow as the quadratic radius shrinks, by Theorem~\ref{thm:D}. Moreover \emph{every} admissible range-uniform radius tends to zero as $p\downarrow2$. Given any $\zeta>0$, choose one erasing list of quadratic mass below $\zeta$. If its largest support has $K$ sites, the same list has $[p]$-mass at most $K^{p-2}\zeta$, below $2\zeta$ for all $p$ sufficiently close to two. A ball retaining the margins must exclude this generator.

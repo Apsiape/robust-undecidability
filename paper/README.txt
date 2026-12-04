@@ -1,14 +1,16 @@
 Undecidability that survives every small change of the noise
 One cellular automaton on Z^3 and an open ball with the same undecidable
-ordered stationary readout; quantum balls with fixed range, and with no common
-range bound under one exponential weight in support size
+ordered stationary readout; quantum balls with no common range bound at every
+support weight |Y|^p with p > 2, and none at p = 2
 Seth Douglas and Nidhal Mghirbi
-Version 3.0.0, December 2026
+Version 4.0.0, December 2026
 
-Theorem D gives the fixed-range ball about the original generator. Theorem F
-gives a ball with no common range bound for one exponential weight in support
-size, with a quasi-local extension. Classical cross resets obstruct every
-polynomial weight below quadratic and give a quadratic fixed-range ceiling.
+Theorem G gives a ball uniform over finite interaction ranges for every power
+p > 2. At p = 2 every ball contains classical resets with zero readout at all
+distances. The same construction works below two. Theorem 9.25, Proposition
+9.26 and Corollary 9.27 give the full theorem, endpoint proof and unweighted
+fixed-range lower bound. Theorem D supplies the native records. Theorem F in
+full retains its quasi-local extension at its exponential weight.
 
 Build from this directory with an existing pdfLaTeX installation:
 python build.py

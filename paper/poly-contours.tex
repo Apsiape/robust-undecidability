@@ -1,0 +1,53 @@
+\subsection{Counting the sources that reach a contour}\label{sec:poly-contours}
+In the classical record, a bad terminal block from clean initial estimates implies a rooted walk visiting many distinct violations. Indeed, forcing a bad output at every observed violation dominates the recorded bad indicators by monotonicity of $\Phi$. Complement the bits to the good eroder of Lemma~\ref{lem:T} and extend its past by the clean rule. Its three forcing sets in \emph{Coarse domination} supply the sets $A_s$ for a polar function as in \cite[Lemma~10 and (5.7)]{sst}. For the deterministic field of forced cells, \cite[Theorem~22 and Definitions~17(i) and~21(i)]{sst} gives a connected contour at the bad root whose sinks are distinct defects. By \cite[Section~5.1, (5.7), Lemmas~38 and~40]{sst} its edges have bounded steps and their number is bounded by a constant times the number of sinks. Traversing a spanning tree twice gives the walk, also allowing a single sink at the root. Consequently, in a dyadic length band $(L/2,L]$ it suffices to bound the event that a walk of length at most $L$ visits at least $\delta L$ distinct violations of one color. The fixed $\delta>0$ includes the number of colors. Round integer counts upwards when necessary. The short one-vertex case needs one violation. Only the implication from an error uses a clean start. We estimate the certificate events on arbitrary entrances to their histories.
+
+\paragraph{Counting by incidence.}
+Fix the color. For a finite set $T$ of fine cells let $j_i(u,T)$ count its active collars meeting $Z_i$ at time $u$. Disjointness gives $j_i\le C k_i$. Write $B(T,m)$ for the integral of $\sum_{i:j_i\ge m}\lambda_i$ and $B^{\rm r}(T,m)$ for the same quantity with $\sqrt{k_i}\lambda_i$. Then
+\begin{equation}\label{eq:poly-incidence}
+ B(T,m)\le C_h\eta |T|m^{-(p+1)},\qquad
+ B^{\rm r}(T,m)\le C_h\eta |T|m^{-(p+1/2)}.
+\end{equation}
+For each eligible source use $1\le j_i/m$ and $k_i\ge m/C$. For the original budget bound $\lambda_i$ by $(C/m)^p k_i^p\lambda_i$ and for the rough budget use the exponent $p-1/2$ instead. Summing $j_i k_i^p\lambda_i$ over actual incidences with collar sites and integrating costs $C_h\eta |T|$ by \eqref{eq:poly-records}. A disconnected source still pays for the distinct collars that it reaches.
+
+\paragraph{The longest jumps.}
+A walk from the root lies in a ball of $O(L^3)$ fine cells in planar space-time. Put $m_j=2^j$. For large $L$ take $m_{J+1}$ dyadic and comparable to $L/(1+\log L)^6$. Give a common complex variable $z_*$ to the source-times meeting at least $m_{J+1}$ active collars in the ball. Their two budgets obey
+\begin{align}
+ B_*&\le C_h\eta L^{2-p}(1+\log L)^{6(p+1)},\notag\\
+ B_*^{\rm r}&\le C_h\eta L^{5/2-p}(1+\log L)^{6(p+1/2)}.\label{eq:poly-top}
+\end{align}
+Split the outcome measure at $z_*=1$ into its constant term and its positive Taylor degrees about zero. If $0<B_*\le1/4$, take the circle $|z_*|=B_*^{-1/2}$. The exponent in \eqref{eq:poly-tv} is at most $(3/2)[B_*+(1+\sqrt{B_*})^2]\le15/4$. Summing the coefficient bounds from Cauchy's formula gives total variation at most $2e^{15/4}\sqrt{B_*}$ for the positive degrees. At zero cost these degrees vanish. The upper bound is summable in dyadic $L$ for $p>2$. Keep $z_*=0$ on the other branch.
+
+\paragraph{Successive grades of multiplicity.}
+Choose $\theta_j=\theta/(j+1)^2$ with $\sum_j\theta_j<\delta/2$. Put
+\[
+ d_j=L\theta_j/m_j,\qquad \ell_j=\lceil A m_j/\theta_j\rceil,\qquad 0\le j\le J.
+\]
+Here $A$ is a fixed large constant. We have $d_{j+1}/d_j\le1/2$, $J=O(\log L)$, $d_J\ge c(\log L)^4$ and $\ell_j\le L$ for large $L$. A walk of length at most $L$ lies in one of at most $\exp(C L/\ell_j)$ tubes, each with at most $CL\ell_j^2$ fine cells. In fact sample the walk every $\ell_j$ steps, locate its sampled points in grid cubes of side $\ell_j$, and enlarge those cubes by a fixed factor. There are boundedly many offsets for consecutive cubes, and $O(L/\ell_j)$ cubes of volume $O(\ell_j^3)$ cover the walk.
+
+Descend from $J$ to zero. Restrict to walks in one chosen tube at grade $j$ and intersect it with the preceding tubes and the top ball. Call the intersection $T_j$. Attach a new common variable $z_j$ to previously unselected source-times with $j_i(u,T_j)\ge m_j$. Setting $z_j=1$ recovers exactly the previous family for all ancestor parameters. Nesting and the parent cutoff imply each newly selected source-time meets fewer than $2m_j$ collars in $T_j$. By \eqref{eq:poly-incidence},
+\begin{align}
+ B_j/d_j&\le C_h\eta A^2\theta_j^{-3}m_j^{2-p},\notag\\
+ B_j^{\rm r}&\le C_h\eta L A^2\theta_j^{-2}m_j^{3/2-p}. \label{eq:poly-grade}
+\end{align}
+The first bound uses $\ell_j^2=O(A^2m_j^2/\theta_j^2)$ and divides by $L\theta_j/m_j$. Thus for every $p>2$ one can impose $B_j\le u_0 d_j$ simultaneously in all grades. The supremum of $(j+1)^6 2^{-(p-2)j}$ diverges as $p\downarrow2$: its continuous log maximum occurs at $j+1=6/((p-2)\log2)$ near the endpoint. At $p=2.01$ the maximizing index is $j=865$ and the log supremum is about $34.6$. At $p=2.1$ and $2.5$ the corresponding log suprema are about $20.8$ and $11.5$. The radius furnished by this estimate degenerates as $p$ decreases to two. The rough costs satisfy $B_*^{\rm r}+\sum_j B_j^{\rm r}\le C L$ when $C_h\eta$ is suitably bounded, since $B_*^{\rm r}=o(L)$ and $\sum_j(j+1)^4 2^{(3/2-p)j}<\infty$.
+
+At a given tube split evaluation at one into Taylor degrees $<N_j$ and $\ge N_j$, where $N_j=\lceil d_j/2\rceil$. End a branch the first time it takes high degrees. At radius two the sums of the Cauchy coefficient factors are at most $2$ and $2^{1-N_j}$ respectively. For ancestors take a separate circle integral in each variable and then the total variation norm: the factors multiply. On these circles \eqref{eq:poly-tv} costs at most $\exp(CB_*+C\sum_{i=j}^J B_i)$. The sum of the $d_i$ for $i\ge j$ is at most $2d_j$. The logarithm of the number of tube histories through this grade is at most $C'\sum_{i\ge j}d_i/A$. The combined cost of all high branches at grade $j$ is therefore bounded by
+\[
+ 2^{J-j+2-N_j}\exp(CB_*+2Cu_0d_j+2C'd_j/A)
+ \le \exp(CB_*-c d_j).
+\]
+Choose $A$ large, then $u_0$ small, so both positive linear terms fit inside the decay from $N_j$. The remaining $O(\log L)$ terms fit inside the same strict margin for large $L$. Summing over grades and dyadic lengths gives a vanishing long-length tail.
+
+These bounds can be applied to different masks on different branches. Cover the event of a dense walk by the events for its covering tubes and use subadditivity of the variation of the \emph{current projected measure}. On each event setting the new variable to one recovers this measure, including all ancestor projections. Split there. Bound a high branch by its unrestricted variation and descend on a low branch with the restricted event. Thus the masks in each integral are fixed before outcomes are drawn.
+
+\paragraph{The branch with only low degrees.}
+In a fixed tube history expand the ordered evolution about the base with all selected variables zero. Propagate by $A_b$ between insertions of the nonconstant coefficient maps of \eqref{eq:poly-analytic}. Each insertion carries one or two variable occurrences, counting repetitions. In a product with a factor from an unselected label, that factor misses the final active collars since $m_0=1$. A native anchor in the product is already covered by the contributing label's enlarged support. Thus each occurrence at grade $j$ can contribute fewer than $2m_j$ hits to final cells at its insertion time. For every retained monomial its degree at grade $j$ is at most $N_j-1<d_j/2$. Its entire schedule hits fewer than $\sum_jm_j d_j=\sum_j\theta_j L<\delta L/2$ final cells, even after signed-channel splitting.
+
+Fix the schedule and a walk. At least $\lceil\delta L/2\rceil$ unhit cells on it must violate. Sum over subsets of that size. Every source meeting a selected collar is deleted there in the base, and all prescribed insertions miss that collar. Apply \eqref{eq:poly-window}. There are at most $\exp(CL)$ walks, subsets and tube histories altogether, by the bounded step set and the tube count. After this hit estimate, drop degree restrictions in the positive bound on the absolute insertion integrals. The sum is at most $\exp(C\sum_j B_j^{\rm r})$ by the last paragraph of Section~\ref{sec:poly-windows}. The base itself costs an additional $\exp(C[B_*^{\rm r}+\sum_jB_j^{\rm r}]+C_h\eta b^{-1}|S'|)$. Imposing $C_h\eta/b\le1$, the resulting bound is
+\[
+ \exp(C''L)b^{\delta L/2}.
+\]
+The constant is independent of $h$ once $C_h\eta$ has its prescribed upper bound. Small $b$ makes this at most $e^{-L}$. This last estimate has order $L$ available in the exponent. The higher-grade bounds had only $d_j$, which is why the original diamond cost in \eqref{eq:poly-tv} matters.
+
+\paragraph{Uniform choice of parameters.}
+Fix a desired marginal $\alpha>0$. Fix $\delta,\theta,A,u_0$, a preliminary upper bound on $C_h\eta$ giving \eqref{eq:poly-top}--\eqref{eq:poly-grade} and a preliminary $b$ giving the $e^{-L}$ bound. The sums of the top, high and fully low bounds beyond a length cutoff are arbitrarily small, uniformly under these restrictions and $C_h\eta/b\le1$. Include the finite color sum and take a cutoff giving a tail below $\alpha/2$. The shorter walks lie in a fixed finite set of cells. For one such cell mask all source-times meeting its active collar with one variable. Both budgets are at most $C_h\eta$ by \eqref{eq:poly-incidence} at $m=1$. Its constant term has variation on a violation at most $b\exp(CC_h\eta+C_h\eta/b)$ by \eqref{eq:poly-window}; the rest costs $O(\sqrt{C_h\eta})$ by the circle estimate. Decrease $b$ to cover this finite union, choose $h$ with $Q_h\le b$, and finally take $\eta$ small enough for all inequalities, including a short-cell sum below $\alpha/2$. This gives a bound $\alpha$ for any certificate and a bound $\beta_M\to0$ for certificates of length above $M$. Both are uniform in planes, valid lifts, boxes containing the tests, observation dates and interaction ranges. For a short certificate its necessary history includes the calibration slab. The bounds on that history hold for every entrance.

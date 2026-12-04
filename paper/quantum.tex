@@ -1,6 +1,6 @@
 \section{An open quantum version}\label{sec:quantum}
 
-This section builds a Lindbladian with the same two halves. The halting half (Theorem~\ref{thm:C}) holds for every translation-invariant finite-range Lindbladian with small kill-bit drift deviation, without a common range bound. Both halves hold on a fixed-range ball (Theorem~\ref{thm:D}) and on a ball with no common range bound when terms are priced by $e^{\mu|Y|}$ for one material-dependent exponent (Theorem~\ref{thm:F}). These balls allow entangling and non-additive changes. Their classical input is the dependent sparse-noise Toom theorem, Theorem~\ref{thm:toom}(c), and the clock tests of Lemma~\ref{lem:T}. We retain the single-site proof, prove the fixed-range ball theorem and an independent buffered-centre theorem, then prove the exponential ball and its quasi-local lemmas. Classical segment and cross resets give the unweighted and subquadratic obstructions and fixed-range ceilings.
+The Lindbladian $\mathscr L_0$ stores the same ordered two-site readout as the four-dimensional automaton. Small kill-bit drift gives the upper bound for halting programs (Theorem~\ref{thm:C}). To produce a state for each nonhalting program we use local records of the north-east-centre votes. Theorem~\ref{thm:D} uses separation at fixed range and Theorem~\ref{thm:F-full} uses an exponential support weight, also for its quasi-local generators. For finite-range generators of any range, Theorem~\ref{thm:G} locates the boundary among power weights. Its proof counts how many distinct blocks a single perturbation can reach along a Toom contour. At the endpoint a finite family of classical resets suffices for erasure. We retain the single-site proof, prove the fixed-range ball and an independent buffered-centre theorem, then the exponential ball with its quasi-local lemmas and the segment and cross obstructions; Sections~\ref{sec:poly-record}--\ref{sec:poly-range} prove Theorem~\ref{thm:G}, the endpoint and the fixed-range lower bound.
 
 \subsection{The Lindbladian}
 
@@ -201,7 +201,7 @@ In each plane, $e$ is the process of Lemma~\ref{lem:T} with mark rate $\mathfrak
 \end{proof}
 
 \begin{remark}[Entangling and non-additive perturbations]\label{rem:entangling}
-The conditional product description of Proposition~\ref{prop:product} can fail under entangling two-site noise. This limits that proof: Theorem~\ref{thm:D-full} below recovers local records from the total generator and proves the same margins throughout a fixed-range ball, including non-additive changes. Theorem~\ref{thm:buffered} gives an independent argument at buffered centres. Theorem~\ref{thm:F-full} gives a ball with no common range bound under one exponential support weight. Classical segment and cross resets destroy the readout in every incident-norm ball about $\mathscr L_0$, unweighted or weighted by $|Y|^p$ with $p<2$ (Propositions~\ref{prop:segments} and~\ref{prop:crosses}).
+The conditional product description of Proposition~\ref{prop:product} can fail under entangling two-site noise. This limits that proof: Theorem~\ref{thm:D-full} below recovers local records from the total generator and proves the same margins throughout a fixed-range ball, including non-additive changes. Theorem~\ref{thm:buffered} gives an independent argument at buffered centres. Theorem~\ref{thm:F-full} gives a ball with no common range bound under one exponential support weight. Propositions~\ref{prop:segments} and~\ref{prop:crosses} give classical obstructions below quadratic weight. Theorem~\ref{thm:G} includes the quadratic endpoint and protects every larger power.
 \end{remark}
 
 \input{quantum-fixed}
@@ -209,3 +209,10 @@ The conditional product description of Proposition~\ref{prop:product} can fail u
 \input{quantum-boundary}
 \input{quantum-exponential}
 \input{quantum-crosses}
+\input{poly-record}
+\input{poly-corner}
+\input{poly-windows}
+\input{poly-contours}
+\input{poly-witness}
+\input{poly-endpoint}
+\input{poly-range}
