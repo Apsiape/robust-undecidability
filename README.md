@@ -2,7 +2,7 @@
 
 ## One cellular automaton on Z^3 and an open ball with the same undecidable ordered stationary readout; quantum balls with no common range bound at every support weight |Y|^p with p > 2, and none at p = 2
 
-Seth Douglas and Nidhal Mghirbi. Preprint, version 4.0.0, December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.24775910) (all versions); version 3.0.0: [10.5281/zenodo.24816486](https://doi.org/10.5281/zenodo.24816486); version 2.0.0: [10.5281/zenodo.24798392](https://doi.org/10.5281/zenodo.24798392); version 1.1.0: [10.5281/zenodo.24777786](https://doi.org/10.5281/zenodo.24777786); version 1.0.0: [10.5281/zenodo.24775911](https://doi.org/10.5281/zenodo.24775911).
+Seth Douglas and Nidhal Mghirbi. Preprint, version 4.0.0, December 2026. [Archive DOI](https://doi.org/10.5281/zenodo.24775910) (all versions); version 4.0.0: [10.5281/zenodo.24823426](https://doi.org/10.5281/zenodo.24823426); version 3.0.0: [10.5281/zenodo.24816486](https://doi.org/10.5281/zenodo.24816486); version 2.0.0: [10.5281/zenodo.24798392](https://doi.org/10.5281/zenodo.24798392); version 1.1.0: [10.5281/zenodo.24777786](https://doi.org/10.5281/zenodo.24777786); version 1.0.0: [10.5281/zenodo.24775911](https://doi.org/10.5281/zenodo.24775911).
 
 ## Abstract
 
