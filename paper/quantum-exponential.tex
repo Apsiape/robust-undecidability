@@ -1,0 +1,207 @@
+\subsection{An exponential weight with no common range bound}\label{sec:exponential-ball}
+
+The number of sites in one term, rather than their diameter, can be used to price a perturbation. We first specify the norm and the infinite-volume class used below.
+
+\begin{definition}[Weighted incident distances and quasi-local generators]\label{def:weighted-incident}
+For a positive weight $w$ on the positive integers, set
+\[
+ \|\mathscr H\|_w=\inf_{\mathscr H=\sum_YG_Y}
+       \sup_x\sum_{Y\ni x}w(|Y|)\|G_Y\|_\diamond .
+\]
+The decompositions are translation invariant, the sets $Y$ are finite, and every $G_Y$ is Hermiticity preserving with $G_Y^*(1)=0$, as in Definition~\ref{def:incident}; there is no common range bound on the decompositions. Write $\|\mathscr H\|_\mu$ for $w(k)=e^{\mu k}$ and $\|\mathscr H\|_{[p]}$ for $w(k)=k^p$. In particular diameter is not priced in $\|\cdot\|_\mu$: a two-site support has weight $e^{2\mu}$ at any separation.
+
+The quasi-local class at exponent $\mu>0$ consists of formal translation-invariant sums $\mathscr L=\mathscr L_0+\sum_YG_Y$ with finite weighted incident norm in some such decomposition and with every total tracial box compression
+\[
+ \mathscr L_\Lambda^*=E_\Lambda\mathscr L^*|_{\mathfrak A_\Lambda}
+\]
+a GKLS generator. Here $E_\Lambda$ is normalized trace on the exterior. On a local observable $x$, $\mathscr L^*x$ is the norm-convergent sum of the incident terms. Stationarity, $\mathrm{dev}(\mathscr L)$, $\cA_\gamma(\mathscr L)$ and $V_n(\mathscr L)$ have exactly the definitions of Section~\ref{sec:quantum}, using this action; in particular the almost-sure kill-bit condition is retained.
+\end{definition}
+
+\begin{lemma}[Existence from cardinality summability]\label{lem:cardinality-existence}
+Every generator in the quasi-local class of Definition~\ref{def:weighted-incident} generates a strongly continuous unital completely positive semigroup on $\mathfrak A$. Its action on local observables is the limit of its tracial box evolutions, uniformly on compact time intervals. A state is stationary in the local-generator sense if and only if it is invariant under this semigroup. Every finite-range Lindbladian with a weighted decomposition belongs to this class.
+\end{lemma}
+
+\begin{proof}
+A compressed signed term acts on $Y\cap\Lambda$, annihilates the identity in the adjoint, and has completely bounded norm at most $\|G_Y\|_\diamond$; an empty intersection contributes zero. For a physical finite-range jump, write $J=\sum_{i,j}J_{ij}\otimes|i\rangle\langle j|$ across the box boundary. Normalized exterior trace of its gain term is $d_{\mathrm{out}}^{-1}\sum_{i,j}J_{ij}^\dagger A J_{ij}$, and its loss term is the corresponding anticommutator. Thus its compression is a sum of dissipators with jumps $J_{ij}/\sqrt{d_{\mathrm{out}}}$. Hamiltonians compress by partial trace. This proves the final assertion and the GKLS property for finite-range total generators, without requiring signed difference terms to be GKLS.
+
+Include the finite native list in the interaction and choose $0<\nu\le\mu$ with
+\[
+ M_\nu=\sup_x\sum_{Y\ni x}e^{\nu|Y|}\|\mathscr L_Y\|_\diamond<\infty.
+\]
+For a list of local observables $A_X$ with declared supports, give it mass $\sum_X e^{v|X|}\|A_X\|$. A generator application replaces $X$ by $X\cup Y$ for $Y$ meeting $X$. For $0\le v'<v\le\nu$, its mass is at most
+\[
+ \sum_X e^{v'|X|}\|A_X\|\,|X|M_\nu
+ \le\frac{M_\nu}{e(v-v')}\sum_Xe^{v|X|}\|A_X\|,
+\]
+using $s e^{-(v-v')s}\le1/(e(v-v'))$. The same estimate holds in every box, retaining original supports as dominating labels. Dividing the exponent interval $[0,\nu]$ into $j$ equal parts gives, on a local input $A_X$,
+\[
+ \| (\mathscr L_\Lambda^*)^jA_X\|
+ \le e^{\nu|X|}\|A_X\|(M_\nu j/(e\nu))^j
+ \le e^{\nu|X|}\|A_X\|j!(M_\nu/\nu)^j.
+\]
+For each fixed $j$, the absolutely summable expansion over overlapping ordered supports converges to the infinite-volume coefficient: every fixed tuple is eventually inside the box, and the displayed bounds give dominated summation. Hence the exponential series converges in norm for $|t|<\nu/M_\nu$, uniformly on smaller time intervals and uniformly in the box.
+
+Extend each box semigroup by the identity outside the box. For positive times it is a unital completely positive contraction. The short-time convergence on local observables, density of these observables and the contraction bound give strong convergence on all of $\mathfrak A$ for short times. To iterate it, use the semigroup identity and insert the already convergent short-time maps one factor at a time; contraction controls each error. This gives convergence on every compact positive time interval, the semigroup law, strong continuity and complete positivity of the limit. Its derivative on locals is the prescribed norm-convergent sum. Translated boxes give the same coefficients, so the limit is translation covariant.
+
+If $\psi(\mathscr L^*A)=0$ on locals, the expectation of every positive-order series coefficient is zero. Indeed its overlapping-support expansion is absolutely convergent, and each last generator application to a local summand has zero expectation. One can retain a positive exponent before that last application in the mass estimate above. Thus $\psi$ is invariant for short times on locals, then on all observables by density, and for all times by iteration. The converse follows by differentiation on locals.
+
+This adapts the cardinality-weighted analytic-vector argument of Bratteli--Robinson, volume~2, Section~6.2, Theorem~6.2.4, as presented by Benoist et al.\ in condition (SR) and Theorem~3.1 \cite{benoist}, to dissipative maps and tracial compressions.
+\end{proof}
+
+\begin{lemma}[The stationarity identity for the quasi-local class]\label{lem:quasilocal-identity}
+Lemma~\ref{lem:identity} holds for every $\mathscr L$ in Definition~\ref{def:weighted-incident}, with $\overline{\mathscr L^*a}$ defined by norm approximation of the drift by local observables.
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:central} extends to a quasi-local observable by norm approximation: its averages and their central limits change by at most the approximation error. Let $M_1=\sup_x\sum_{Y\ni x}|Y|\|\mathscr L_Y\|_\diamond$, including the native list. It is finite by exponential summability.
+
+Expand a product of $j$ plane averages into products of individual local translates. For one summand $G_Y^*$ the product-rule defect is zero unless $Y$ meets at least two of those translated supports. If it meets none, identity annihilation gives zero. If it meets only one, all the exterior factors pull through the map, which acts on $Y$ alone, and the product rule is exact. In any other case the defect has norm at most $(j+1)\|G_Y\|_\diamond$ times the product of the fixed observable norms. Fix a pair of hit factors. Summing the first translation and its incident supports costs $O(|Q_L|)$ times the incident sum; for each $Y$ the second factor has at most a fixed support-size constant times $|Y|$ possible translations. The other $j-2$ translations are free. After division by $|Q_L|^j$, the total defect is $O(M_1/|Q_L|)$, which tends to zero. The finite native terms obey the same estimate.
+
+Apply local stationarity to a polynomial in the local plane averages. Translation covariance identifies the averaged drifts, and the extended central-means assertion passes their products to strong limits. The vanishing defect proves the identity for polynomials. Simultaneous uniform approximation of a continuously differentiable function and its first derivatives on the box proves the stated identity, exactly as in Lemma~\ref{lem:identity}.
+\end{proof}
+
+\begin{lemma}[The halting bound for the quasi-local class]\label{lem:quasilocal-halting}
+For $0<\gamma\le\gamma_*$ and a generator in Definition~\ref{def:weighted-incident} with $\mathrm{dev}(\mathscr L)<3/4-2\gamma$, the majority field of every $\psi\in\cA_\gamma(\mathscr L)$ lies in $X$ almost surely, and $V_n(\mathscr L)\le1/8+2\gamma<3/16$ for $n\in\cH$.
+\end{lemma}
+
+\begin{proof}
+Fix a forbidden pattern $w\in\Pat$ in the planes $c+W$. Their central letter frequencies lie almost surely in the disjoint compact sets $\mathcal Q_\varsigma$ defined in the proof of Theorem~\ref{thm:C-full}. These sets are separated by at least $1-2\gamma$. The local kill-drift inequality is unchanged:
+\[
+ \mathscr L^*\mathsf K_v\ge\mathsf F_v-2\mathsf K_v-\mathrm{dev}(\mathscr L).
+\]
+On $\mathcal Q_w$, each of the $3|W|$ input letters has wrong frequency at most $\gamma$, so the central forbidden-check frequency is at least $1-3|W|\gamma\ge3/4$. The central kill frequency is at most $\gamma$. Its drift is therefore at least $3/4-2\gamma-\mathrm{dev}(\mathscr L)>0$ on this event.
+
+Choose a smooth function of the letter frequencies equal to one near $\mathcal Q_w$ and zero near all the other $\mathcal Q_\varsigma$. Apply Lemma~\ref{lem:quasilocal-identity} to the product of this function and the kill frequency. Its gradient in the letter variables vanishes on the support of their law, so stationarity says that the expectation of the strictly positive kill drift on $\mathcal Q_w$ is zero. Hence this event has probability zero. Countably many planes and finitely many forbidden patterns show that the majority field lies in $X$ almost surely. Lemma~\ref{lem:diagonal} identifies these frequencies with the measured ones. The translation-invariant stripe-frequency argument of Proposition~\ref{prop:halting}(b) gives $1/8+2\gamma$ for each halting readout, since the two minority letters cost at most $2\gamma$. The same bound holds for the supremum, with $\sup\emptyset=0$.
+\end{proof}
+
+\begin{theorem}[Theorem~\ref{thm:F} in full, with its quasi-local extension]\label{thm:F-full}
+There is one exponent $\mu>0$, defined by \eqref{eq:exponential-mu} from the material and the Toom modulus of its coarse vote, such that for every $0<\gamma\le\gamma_*$ there is $\eps_\mu(\gamma)>0$ with the following property. Every translation-invariant finite-range Lindbladian $\mathscr L$ on the site space of $\mathscr L_0$, of any range, satisfying $\|\mathscr L-\mathscr L_0\|_\mu<\eps_\mu(\gamma)$ has
+\[
+ V_n(\mathscr L)\ge\tfrac38\quad(n\in\cN),\qquad
+ V_n(\mathscr L)\le\tfrac18+2\gamma<\tfrac3{16}\quad(n\in\cH).
+\]
+The same conclusions hold in the quasi-local class of Definition~\ref{def:weighted-incident}. The radius is uniform in the range and in $n$; the tested generator defines the infinite-volume ordered class, including its kill-bit condition. No numerical value of $\mu$ or of the radius is computed.
+\end{theorem}
+
+\begin{proof}
+Choose a translation-invariant decomposition with weighted incident sum $\eta<\eps_\mu(\gamma)$. The strict inequality permits this without attainment of the norm infimum. Work first in a tracially compressed box. All estimates below are uniform in that box, which may subsequently increase to the whole lattice by Lemma~\ref{lem:cardinality-existence}.
+
+\paragraph{Native probes and the coefficient cost.}
+Use the Hermitian product basis and canonical brackets of ``Canonical coefficients and locality'' in the proof of Theorem~\ref{thm:D-full}. The change is to compress each declared signed term separately, rather than recover a bounded-range coefficient table. In the normalized Choi basis, each coefficient of a compressed $G_Y$ has absolute value at most $\|G_Y\|_\diamond$. Trace annihilation allows its expansion to be written in the brackets of \eqref{eq:fixed-1}; the identity legs give the Hamiltonian linearly. If the compressed support has $k\le|Y|$ sites, there are at most $d^{4k}$ ordered coefficients, and the two operator norms in each bracket have product at most $d^k$. Thus their sum with these norm factors is at most
+\[
+                     d^{5|Y|}\|G_Y\|_\diamond,
+\]
+up to fixed factors for brackets and Hermitian grouping. Tensor extension pads indices by identities. A nonidentity row index uses a site belonging to every contributing $Y$, so its row sum is $O(\eta)$ once the exponential weight pays this dimension factor. Column sums have the same bound. Hence $\|C-C_0\|=O(\eta)$, independently of diameter.
+
+Use only the native probes from ``Extracting local records from the total positive matrix'' in that proof. At a box boundary a native clock is a finite mixture obtained by fixing its exterior basis labels and then averaging them uniformly. Its retained update changes only its anchor, when present; if the anchor is absent it only measures. There are finitely many resulting native stencils and rates. Their changing-column matrices $B_v$ and Gram matrices $M_v=B_vB_v^\dagger$ therefore give uniformly bounded probes $M_v^+B_v$. Multiplication by $C_0$ recovers $B_v$, and $B_v^\dagger M_v^+B_v$ is a projection. Changing spaces at distinct sites are orthogonal. For the diagonal pair probes, let $\lambda_{\mathrm{nat}}$ bound $\sum_{U\ni v}c_Ud^{-|U|}$ over all boundary menus and sites. One clock's Gram operator is bounded by $c_Ud^{-|U|}$ times the projection onto strings in $U$. For a traceless diagonal vector, $\sum_{i<j}|a_i-a_j|^2/d^2=\sum_i|a_i|^2/d$, so the unscaled pair probes form a Parseval frame. Taking $\alpha=(1+\lambda_{\mathrm{nat}})^{-1/2}$ bounds their contribution by $\alpha^2\lambda_{\mathrm{nat}}<1$. The changing and diagonal probe spaces have zero cross entries. Thus their combined matrix $\mathsf S$ satisfies $\|\mathsf S^\dagger C_0\mathsf S\|\le1$. These are the Gram and Parseval steps of that paragraph, with the maximum now taken over the finite boundary menus. Each probe and its native jump lies in a fixed neighbourhood $A_v$ of $v$. The ideal pair jump, with its real scalar restored, is
+\[
+ \alpha w_v(\xi)(1_{\xi(v)=i}-1_{\xi(v)=j}),\qquad
+ w_v(\xi)=\sum_{U\ni v}c_Ud^{-|U|}
+                  1_{\{f_U(\xi_U)=\xi_U\}}\ge1/d.
+\]
+Here $c_U$ is the rate, including boundary mixture weights, of a labelled native clock. Pairing its no-change projector with the probe gives this formula by normalized trace, just as in \eqref{eq:fixed-2}. Onsite dephasing supplies the lower bound even at the boundary. Every compatible pair has intensity at least $\kappa=\alpha^2/d^2$.
+
+Choose a fixed $c_0$ with $\|\mathsf S^\dagger(C-C_0)\mathsf S\|\le c_0\eta$, put $\theta=(1+c_0\eta)^{-1/2}$ and extract the columns $\mathsf Q=\theta C\mathsf S$. Then
+\[
+ C^{\mathrm{rem}}=C-\mathsf Q\mathsf Q^\dagger
+ =C^{1/2}(I-\theta^2 C^{1/2}\mathsf S\mathsf S^\dagger C^{1/2})C^{1/2}\ge0.
+\]
+Restore the same real scalar to the pair jumps and subtract the resulting linear scalar-gauge Hamiltonian from the residual. At the native point that Hamiltonian is zero and the residual has only diagonal-string pairs. Attach the records of ``What is recorded'' in the proof of Theorem~\ref{thm:D-full}: a changing jump writes its native output and clears the pair register; pair labels write a singleton intersection with the preceding pair when one exists. For a recorded jump $J$ and record update $u$, use $J\otimes|u(m')\rangle\langle m'|$ over the old local record values $m'$. Their loss terms sum to $J^\dagger J\otimes I$. Thus the records remain classical and tracing them out gives the prescribed box dynamics exactly. A physical-plus-record site has dimension
+\[
+                 D_{\mathrm{rec}}=d^2(1+\tbinom d2).
+\]
+
+\paragraph{Protecting an arbitrary union.}
+We replace the separated-switch interpolation of Theorem~\ref{thm:D-full} by one completely positive reference evolution for any currently protected union $\mathcal U$. Expand each recorded operator as its ideal operator plus corrections from $(\theta-1)C_0\mathsf S$ and individual coefficients of $\theta(C-C_0)\mathsf S$. A correction at $v$ is declared to act on $A_v\cup(Y\cap\Lambda)$, even if an expanded string is trivial on part of that set. Drop precisely the corrections whose declared supports meet $\mathcal U$ and take the dissipator of the retained operator, with its record update. A retained recorded operator is consequently ideal on the protected sites or is supported outside them. Project both indices of $C^{\mathrm{rem}}$ onto the coordinate strings diagonal on $\mathcal U$ and drop residual Hamiltonian strings off-diagonal there. Positive congruence preserves the GKLS property. Factoring the retained matrix shows that each residual jump commutes with the protected symbol projectors.
+
+The actual generator minus this reference generator is a list of local Hermiticity-preserving, trace-annihilating maps. Each declared support $Z$ meets $\mathcal U$. Split every map into signed channels on $Z$, with sum of absolute coefficients $a_Z$, retaining repeated labels. For every $\sigma\ge0$, if
+\begin{equation}\label{eq:exponential-dimension}
+ \mu\ge5\log d+2\log D_{\mathrm{rec}}+\sigma+1,
+\end{equation}
+there is a constant $C_\sigma\ge1$, depending only on the native material and $\sigma$, such that for $\eta\le1$
+\begin{equation}\label{eq:exponential-shield}
+       \sup_x\sum_{Z\ni x}a_Ze^{\sigma|Z|}\le C_\sigma\eta.
+\end{equation}
+For each fixed chosen interaction the same incident sum restricted to $\operatorname{diam}Z>\mathfrak d$ is bounded by $b_{\mathrm{tail}}(\mathfrak d;\mathscr L)$, which tends to zero as $\mathfrak d\to\infty$, uniformly in box and protected union. We give the summations establishing both assertions.
+
+Put $\sigma_{\mathrm{rec}}=\sigma+2\log D_{\mathrm{rec}}$. Counting the elementary Choi coefficients with their operator-norm factors and the weight $e^{\sigma_{\mathrm{rec}}|Y|}$ costs at most the original weighted incident sum, by the $d^{5|Y|}$ estimate. In a corrected column the contracted nonidentity index belongs both to $Y$ and to $A_v$. For each such index, one of its sites lies in only boundedly many possible native neighbourhoods $A_v$, and the probe coefficients and labels are bounded. Extending a support to $Y\cup A_v$ costs only a fixed factor $e^{\sigma_{\mathrm{rec}}|A_v|}$. To count incidence at a site in the added part, sum over the boundedly many $v$ whose $A_v$ contains that site and over the boundedly many sites of $A_v$ at which $Y$ must meet it. Incidence in $Y$ uses the original incident bound and the bounded anchor multiplicity per coefficient. Any remaining factor $|Y|$ is absorbed by the extra $e^{|Y|}$ in \eqref{eq:exponential-dimension}. This proves $O(\eta)$ weighted incident mass for anchored corrections; $(\theta-1)$ terms are local and obey it too. Ideal lists have $O(1)$ mass.
+
+For products at the same anchor, the weight of a union is bounded by the product of the weights. Charge an incident site to either factor containing it, and sum the other factor using its incident bound at that anchor. This proves the product estimate with the sum of the two possible charges. Apply it to $\mathsf Q\mathsf Q^\dagger-\mathsf Q_0\mathsf Q_0^\dagger$ and to recorded dissipators before and after dropping corrections. Each difference product has a small factor. The scalar-gauge Hamiltonian has one as well. Entries removed by the residual projection have an off-diagonal leg on $\mathcal U$; their total native residual coefficient is zero. They may therefore be expanded using the residual difference. Group conjugate entries to obtain Hermiticity-preserving brackets. The record matrix units add only boundedly many norm-one factors per anchor. This gives $O(\eta)$ weighted diamond mass at exponent $\sigma_{\mathrm{rec}}$, with every removed contribution declared to meet $\mathcal U$.
+
+In ``Bounding joint violations in the actual process'' in the proof of Theorem~\ref{thm:D-full}, the channel splitting has a bounded support dimension. Here that dimension is charged to the support weight: for a signed map $H_Z$ take the completely depolarizing channel $C_-$ on the physical-plus-record support and set
+\[
+ s_{\mathrm{ch},Z}=D_{\mathrm{rec}}^{2|Z|}\|H_Z\|_\diamond,\qquad
+ C_+=C_-+H_Z/s_{\mathrm{ch},Z}.
+\]
+The normalized Choi matrix of $C_-$ has least eigenvalue $D_{\mathrm{rec}}^{-2|Z|}$, whereas $\|\operatorname{Ch}(H_Z)\|_{\mathrm{op}}\le\|H_Z\|_\diamond$. Thus $C_+$ is completely positive and trace preserving; it preserves record diagonality, as do $H_Z$ and $C_-$. Omit zero summands. The two signs cost $2s_{\mathrm{ch},Z}$, proving \eqref{eq:exponential-shield}. The immutable copied records are spectators.
+
+Finally, translation invariance and absolute convergence make the original weighted incident diameter tail at the origin tend to zero. Compression shrinks supports. Adding $A_v$ increases diameter by a fixed amount because $Y$ meets $A_v$. In an anchored product both enlarged supports contain $v$, so large union diameter requires large diameter in one factor. The preceding product estimate with one tail factor proves the asserted $b_{\mathrm{tail}}$, with no required rate of convergence.
+
+\paragraph{Coarse violations and the joint estimate.}
+Use the fixed coarse rule $\Phi$ and the blocks of ``Observed block violations'' in the proof of Theorem~\ref{thm:D-full}. Write $\rho_{\mathrm{er}}(q)\to0$ for its nondecreasing Toom error modulus: from zero, the process $X_{j+1}=\Phi(X_j)\vee1_{F_{j+1}}$ has one-site error probability at most $\rho_{\mathrm{er}}(q)$ whenever $F$ is $q$-sparse. This is Theorem~\ref{thm:toom}(c), applied to $\Gamma_{\mathrm c}=1-\Phi(1-\cdot)$ as in Lemma~\ref{lem:T}. For completeness, $\Phi$ is the AND of the ORs over $N_1,N_2,N_3$ there. On predecessor offsets the linear forms $g_1,g_2,-g_1-g_2$ are bounded below by $0,0,1$, respectively. For a nonempty finite occupied set the sum of their maxima decreases by at least one each step, proving erosion. The forced process, run from every initial configuration with the same $F$, disagrees with its prescribed deterministic update only on $F$. These are precisely the eroder and dependent-perturbation hypotheses of G\'acs--T\"orm\"a, Section~2, and Section~3, Definition~2 and Proposition~8 \cite{gacstorma}.
+
+Let block side be $h$, $T=12h$, $D=256$, and let $U_g$ be the square of side $(2D+1)h$. Enlarge it in four dimensions by a fixed collar of width $a_0$ containing all native probe and update neighbourhoods. Call the result $W_g$. Set $\mathfrak m=2D+3+2a_0$ and $c_{\mathrm{pack}}=2\mathfrak m^2$. Same spatial residue modulo $\mathfrak m$ gives disjoint collared windows at every $h\ge1$; selecting one parity of slab indices gives disjoint double slabs or simultaneous spatially disjoint windows. Every finite family has a class of size at least its cardinality divided by $c_{\mathrm{pack}}$. This packing uses native collars only and is independent of the perturbation range.
+
+Start in a valid basis lift with correct symbol estimates. Copy estimates at grid dates and measure physical letters only at the final date. Let $\Xi_j(g)$ be the indicator of any wrong estimated letter in the block, with measured letters used at the terminal date. A violation is $\Xi_{j+1}(g)=1$, $\Phi(\Xi_j)(g)=0$. Protect each selected window through its test slab and preceding calibration slab. In the first slab the correct initialization supplies calibration. For bins without an insertion on their protected windows, the joint violation cost is
+\begin{equation}\label{eq:exponential-clock}
+ Q_h=h^2e^{-(6-3\log4)h}+3h^2 2^{-Dh}
+                 +|U_g|\tbinom d2e^{-\kappa T}\longrightarrow0
+\end{equation}
+to the number of bins. Here are the changes to ``A protected bin passes except on prescribed rare clocks'' in Theorem~\ref{thm:D-full} that allow arbitrary ranges.
+
+At one double slab resolve entrance sectors only on the union of unhit windows. Residual jumps commute with the full-symbol projectors there. Ideal changing jumps specify their native inputs and map distinct supported sectors to distinct sectors, since untouched coordinates retain their differences; ideal pair jumps and losses are diagonal. Exterior insertions and record copies preserve this block-diagonal observable algebra, with arbitrary exterior and reference operators inside its blocks. Consequently the probability effect is block diagonal and entrance resolution preserves it. Forward evolution from a resolved sector also stays in the sector algebra, with positive histories of protected symbols.
+
+At a site of $U_g$ its native neighbourhood is definite. The vote and its loss form a rate-one channel attempt, including identity on an unchanged input. A compatible pair has intensity at least $\kappa$, so split off a rate-$\kappa$ attempt and retain the nonnegative excess. The remaining evolution is positive and trace preserving on the sector algebra. Independent Poisson tapes for these constant-rate channels therefore give the exact sector law, by conditional evolution between attempts. An actual change writes its output and clears the pair. If all pair tapes have attempted in the preceding slab, two distinct compatible labels calibrate a constant symbol; after a change the output estimate is already correct. The estimate then stays correct throughout the test slab. The chance of failed calibration is at most the last term of \eqref{eq:exponential-clock}.
+
+With clean predecessors, two correct letters force the correct vote. Lemma~\ref{lem:T}'s three clock tests dominate every exterior history by an all-wrong boundary. An incoming path needs $Dh$ ordered rings and costs at most $h^2(24e/D)^{Dh}\le h^2 2^{-Dh}$. The two static half-planes persist. For the advancing half-plane, decreasing coordinate-sum order gives independent exponential waiting times; at most $3h$ waits and $2^{3h}$ paths, with moment at $1/2$, cost $h^2 4^{3h}e^{-T/2}$. These are the first two terms of \eqref{eq:exponential-clock}. The independent tapes on disjoint $U_g$ give the product in one double slab. Chronological conditioning, uniform in entrance states and records, gives the product over disjoint double slabs. This argument requires insertions to miss the unhit windows while they are protected; it requires no diameter bound on the other positive evolution.
+
+For one selected class $K$, use the reference generator for the union of all its currently active windows and expand the actual evolution in its difference from that reference. In finite volume the time-ordered Dyson series is absolutely convergent, including the deterministic log copies. After signed-channel splitting, a term is a scalar times the probability of a time-dependent completely positive evolution: reference evolution between insertions and the channels $C^\pm_{Z_i}$ at their times. If $\mathfrak n_i$ active windows meet $Z_i$, at most $\sum_i\mathfrak n_i$ bins have any hit. Drop tests on hit bins. The sector and tape argument, conditioned chronologically and uniform in entrance states, gives $Q_h^{\#\mathrm{unhit}}\le b^{|K|-\sum_i\mathfrak n_i}$ when $Q_h\le b<1$. Active windows are disjoint, so $\mathfrak n_i\le|Z_i|$. With $\sigma=\log(1/b)$, summing ordered scalar integrals and using \eqref{eq:exponential-shield} gives
+\begin{equation}\label{eq:exponential-joint}
+ \Prob[K\text{ all violate}]
+ \le b^{|K|}\exp(2T|W_g|C_\sigma\eta |K|).
+\end{equation}
+Indeed every difference support meets the active union, whose integrated cardinality is at most $2T|W_g||K|$. There is no factor growing with total volume or elapsed time outside these double slabs.
+
+Let $q_0\le1/16$ be the largest integer power of $1/2$ with $\rho_{\mathrm{er}}(4q_0)<1/2$. Put $q_1=2q_0$, $q_2=4q_0$ and $b=q_0^{c_{\mathrm{pack}}}/2$. Fix, once for the material,
+\begin{equation}\label{eq:exponential-mu}
+ \mu=1+5\log d+2\log D_{\mathrm{rec}}
+                         +\log(2/q_0^{c_{\mathrm{pack}}}).
+\end{equation}
+It satisfies \eqref{eq:exponential-dimension} with $\sigma=\log(1/b)$. This definition uses the qualitative Toom modulus and gives no numerical value. If $Q_h\le b$ and $2T|W_g|C_\sigma\eta\le\log2$, a largest class in \eqref{eq:exponential-joint} makes the entire violation field $q_0$-sparse.
+
+\paragraph{Small tolerances at the fixed exponent.}
+Set $\varrho=\min\{1/16,\gamma/(12|W|)\}$, with $W$ the tiling-check window. Choose $k_\gamma\ge1$ with $(q_1/q_2)^{k_\gamma}\le\varrho$ and put $\ell=\varrho q_2^{k_\gamma}/2$. Any $q_1$-sparse forcing law whose singleton probabilities are at most $\ell$ has forced-comparison error at most $\varrho$ at every site and date. Otherwise condition on an endpoint error of probability $>\varrho$. A prescribed inclusion of size $k\ge k_\gamma$ then has probability at most $q_1^k/\varrho\le q_2^k$; for $1\le k<k_\gamma$ it is at most $\ell/\varrho\le q_2^k$. This conditioned field is $q_2$-sparse, but its deterministic comparison errs at the endpoint with probability one, contradicting $\rho_{\mathrm{er}}(q_2)<1/2$.
+
+Put $b_1=\ell/4$. Choose $h$ with $Q_h\le\min(b,b_1)$, and choose
+\begin{equation}\label{eq:exponential-radius}
+ \eps_\mu(\gamma)=\min\{1,\gamma/2,
+                 b_1\log2/(4T|W_g|C_\sigma)\}.
+\end{equation}
+For each fixed $s\ge1$ and interaction there is a separation $\mathfrak d_s$ such that $s$ same-date bins at pairwise window distance $>\mathfrak d_s$ all violate with probability at most $(\ell/2)^s$, uniformly in date, tiling and box. In the Dyson calculation with base $b_1$, a support of diameter at most $\mathfrak d_s$ hits at most one window and costs at most $b_1^{-1}$; a longer support costs at most $b_1^{-s}$. The exponential correction per bin is at most
+\[
+ 2T|W_g|\bigl(C_\sigma\eta/b_1+
+               b_{\mathrm{tail}}(\mathfrak d_s;\mathscr L)/b_1^s\bigr)
+ \le\log2.
+\]
+The radius makes the first contribution at most $(\log2)/2$; choose $\mathfrak d_s$ to make the second at most $(\log2)/2$. The unseparated one-bin bound follows by omitting the tail contribution. The separation depends on the interaction and $s$, while the exponent and radius do not.
+
+We need the spatial-density conclusion of ``A uniform spatial consequence of sparse-fault stability'' in Theorem~\ref{thm:D-full}, now at an arbitrarily small $\varrho$ while $q_0$ is fixed. Suppose the forced-comparison error fraction on finite distinct spatial sites $\mathcal Z$ exceeds $\varrho$ with probability at least $p_0>0$ along unbounded $|\mathcal Z|$. Condition on this event and translate a uniform member of $\mathcal Z$ to the origin. The translated law is $q_1$-sparse for sufficiently large $|\mathcal Z|$. For a pattern $S$ of size $k$, $q_0^k/p_0$ suffices above a fixed cutoff. Below it, let $\mathsf Z_S$ be the fraction of shifts with $S+g$ included in the forcing field. Sampling $s$ shifts independently yields
+\[
+ \E\mathsf Z_S^s\le q_0^{ks}+\tbinom s2 k^2/|\mathcal Z|,
+ \qquad
+ \E[\mathsf Z_S\mid\text{density event}]
+                  \le(\E\mathsf Z_S^s/p_0)^{1/s}.
+\]
+Two patterns collide at only $k^2$ possible relative spatial offsets. Choose $s$ with $p_0^{-1/s}q_0^k<q_1^k$ for the finitely many remaining $k$, then enlarge $|\mathcal Z|$ to absorb collisions. This proves the required uniform inclusion bounds.
+
+The translated singleton probabilities are also at most $\ell$. For $k=1$ the sampled bins all have the same date. The chance that a pair of windows is within $\mathfrak d_s$ is at most $\binom s2 N(\mathfrak d_s,h)/|\mathcal Z|$, where $N(\mathfrak d_s,h)$ is the finite number of such relative coarse displacements. Outside that event, the separated-bin estimate bounds the joint probability by $(\ell/2)^s$. Choose $s$ with $p_0^{-1/s}<2$, then take $|\mathcal Z|$ sufficiently large. Conditional Jensen gives the singleton bound $\ell$. The preceding conditioning argument now bounds the shifted origin error by $\varrho$, but translation equivariance and the conditioned density event make its probability exceed $\varrho$. This contradiction proves that the excessive-density probability tends to zero, uniformly in date and tiling for each fixed interaction. Actual coarse errors are dominated pathwise by the forced comparison. Covering a physical square by coarse blocks costs a volume ratio tending to one, so its wrong-letter fraction exceeds $2\varrho$ with probability tending to zero as well.
+
+\paragraph{Infinite volume and the ordered witness.}
+The changes to ``Times, volume and the readout'' in Theorem~\ref{thm:D-full} are as follows. For observation time $t>0$, end the grid at $t$ and start at $t-\lceil t/T\rceil T$. Initialize symbols and records correctly at that date. Use ideal evolution up to zero and actual evolution thereafter. Correct initialization supplies the first calibration; every later protected test includes its predecessor slab. The ideal portion has zero switching cost. For any finite target choose a box containing its finite coarse backward cone, native collars and tested plane patches in its interior. Extend violations by zero outside the tested cone and dates. The joint estimates apply to every finite subset there and give clean initialization for the comparison. Lemma~\ref{lem:cardinality-existence} passes the terminal cylinder probabilities to infinite volume. The ideal infinite-volume prehistory fixes the valid basis lift, so this is precisely the physical evolution from that lift at zero. The bounds are uniform in $t$ and tiling; time zero is clean.
+
+For $n\in\cN$, take the invariant transverse orbit-average of a tiling with the $n$-stripe sequence from (T2) of Corollary~\ref{cor:tiling}. Its reference readout has probability $1/2$. Retain the reference beside a terminal computational measurement and take common subsequential Ces\`aro limits of these joint laws and the physical states. Compactness and semigroup invariance give a translation-invariant stationary state $\psi$. Cylinder projectors identify its measurement law with the measured marginal of the joint limit. A site is wrong with probability at most $\varrho$. In each plane, the in-plane ergodic theorem gives a limiting wrong fraction; the excessive-density events on finite squares are cylinders. Their uniform probability bound and Fatou's inequality put that limiting fraction at most $2\varrho$ almost surely, simultaneously in all countably many planes. A forbidden check needs a wrong letter among $3|W|$ inputs, so its central frequency is at most $6|W|\varrho\le\gamma/2$.
+
+By incidence at the origin, $\mathrm{dev}(\mathscr L)\le\eta<\gamma/2$. The upper kill drift gives $\dot k_c\le\gamma-k_c$ for each central kill frequency. Apply Lemma~\ref{lem:quasilocal-identity} to $g(k_c)=(k_c-\gamma)_+^2$. Its integrand is at most $-2(k_c-\gamma)_+^2$, so $k_c\le\gamma$ almost surely. The reference letter has frequency at least $1-2\varrho\ge1-\gamma$, hence $\psi\in\cA_\gamma(\mathscr L)$. Errors at the two readout sites cost at most $2\varrho$, giving $V_n(\mathscr L)\ge1/2-2\varrho\ge3/8$.
+
+For finite-range $\mathscr L$ the halting half is Theorem~\ref{thm:C}, since $\mathrm{dev}(\mathscr L)\le\eta<\gamma/2<3/4-2\gamma$. For the quasi-local extension it is Lemma~\ref{lem:quasilocal-halting}. This proves both assertions.
+\end{proof}

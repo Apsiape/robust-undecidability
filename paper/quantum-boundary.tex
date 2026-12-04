@@ -1,0 +1,75 @@
+\subsection{The boundary without a common range bound}\label{sec:quantum-boundary}
+
+The range in Theorem~\ref{thm:D} must be fixed before the radius in the unweighted incident norm. The following perturbation preserves the computational-basis algebra: the obstruction already occurs for classical stochastic noise. Rakovszky, Gopalakrishnan and von Keyserlingk use a weak global replacement in \cite[Section~III.C]{rgvk}, explaining why spatial locality matters for open-system phases. The segment resets below realize a related mechanism with translation-invariant finite supports at bounded unweighted incident cost.
+
+\begin{proposition}[Segment resets at the original generator]\label{prop:segments}
+For every $\eps>0$ there is a translation-invariant finite-range Lindbladian $\mathscr L$ with $\|\mathscr L-\mathscr L_0\|_{\mathrm{inc}}<\eps$ and $V_n(\mathscr L)<1/4$ for every $n$. More precisely, choose a tile $\beta\in B$ with $\pi(\beta)=\sbb$. Let $\mathcal B_{v+I_m}$ replace the letters on $v+I_m$, $I_m=\{0,\be_1,\ldots,(m-1)\be_1\}$, by $\beta$, and act as the identity on the kill registers. Then
+\begin{equation}\label{eq:segment-generator}
+ \mathscr L_m=\mathscr L_0+\frac\lambda m
+           \sum_v(\mathcal B_{v+I_m}-\mathrm{id}),\qquad
+ \|\mathscr L_m-\mathscr L_0\|_{\mathrm{inc}}\le2\lambda .
+\end{equation}
+Every stationary state $\omega$ of $\mathscr L_m$, including states with coherence, satisfies
+\begin{equation}\label{eq:segment-product}
+ \omega\bigl(\Pi_\sa(0)\Pi_\sbb(4^n\be_3)\bigr)
+ \le\prod_{j=1}^m(1+\lambda j/m)^{-1}\quad\text{for every }n.
+\end{equation}
+If the product without inverses exceeds $4$, every readout is below $1/4$.
+\end{proposition}
+
+\begin{proof}
+A channel minus the identity is a Lindblad generator: use the channel's Kraus operators as jumps. Its diamond norm is at most $2$. Exactly $m$ segment translates contain any site, so the displayed decomposition proves \eqref{eq:segment-generator}. Each added term has diameter $m-1$, leaves kill bits unchanged, and restricts to a classical replacement on diagonal states.
+
+For $k\ge1$ let $E_k$ be the diagonal projector that at least one letter on $\{0,\be_1,\ldots,(k-1)\be_1\}$ differs from $\beta$. For $1\le k\le m$, as an operator inequality,
+\begin{equation}\label{eq:segment-chain}
+ \mathscr L_m^*E_k\le E_{k+1}-E_k-
+                  \frac{\lambda(m-k+1)}m E_k.
+\end{equation}
+Evaluate the diagonal operators on a configuration. When $E_k=1$, a vote cannot increase its indicator. When $E_k=0$, every site of the run except its eastern endpoint has both its own and its eastern letter equal to $\beta$, so a north-east-centre vote preserves $\beta$ there. The endpoint can become wrong only if the next eastern letter is wrong; its clock has rate one. Hence votes contribute at most $E_{k+1}-E_k$. Checks, dephasing and kill resets fix $E_k$. A partial segment replacement can only decrease it, and exactly $m-k+1$ translates cover the entire run, each sending it to zero. This proves \eqref{eq:segment-chain}. All its terms are diagonal, so the inequality also holds in a quantum state.
+
+Stationarity gives
+\[
+ \bigl(1+\lambda(m-k+1)/m\bigr)\omega(E_k)
+                  \le\omega(E_{k+1}).
+\]
+Multiply these inequalities for $k=1,\ldots,m$, or iterate them without dividing by any expectation. Since $\omega(E_{m+1})\le1$, the result is
+\[
+ \omega(E_1)\le\prod_{j=1}^m(1+\lambda j/m)^{-1}.
+\]
+The readout projector is bounded by $E_1$, because $\beta$ reads $\sbb$. This proves \eqref{eq:segment-product} for every stationary state; imposing translation invariance or order only decreases the supremum.
+
+Given $\eps>0$, choose $0<2\lambda<\eps$. At least half the factors are at least $1+\lambda/2$, so their product tends to infinity with $m$. A finite $m$ makes it exceed $4$, completing the proof. The construction needs increasing segment length as the radius shrinks: $\log(1+x)\le x$ gives
+\[
+ \log4<\sum_{j=1}^m\log(1+\lambda j/m)
+       \le\frac{\lambda(m+1)}2<\frac{\eps(m+1)}4,
+\]
+so $m+1>4\log4/\eps$ for this choice of certificate. This is about $5.55/\eps$.
+\end{proof}
+
+\begin{corollary}[A ceiling on the fixed-range radius]\label{cor:range-ceiling}
+For $m\ge2$ let $\lambda_m$ be the unique positive solution of
+$\prod_{j=1}^m(1+\lambda_m j/m)=4$, and set $\eps_m=2\lambda_m$.
+Fix $\gamma$ and an integer $r\ge\operatorname{rng}(\mathscr L_0)$, and let $\eps_*(r)$ be the supremum of the radii $\eps$ such that $\{n:V_n(\mathscr L)>\frac14\}=\cN$ for every translation-invariant $\mathscr L$ on the original site space with $\operatorname{rng}(\mathscr L)\le r$ and $\|\mathscr L-\mathscr L_0\|_{\mathrm{inc}}<\eps$. Then
+\[
+ \eps_*(r)\le\eps_{r+1}<\frac{12}{r+2}.
+\]
+Moreover $(m+1)\eps_m\to4\log4$.
+\end{corollary}
+
+\begin{proof}
+The product is continuous and strictly increasing from $1$ to infinity, which gives the root. At $\lambda=6/(m+1)$ its expansion into nonnegative elementary products gives
+\[
+ \prod_{j=1}^m(1+\lambda j/m)
+ >1+\sum_{j=1}^m\lambda j/m
+ =1+\lambda(m+1)/2=4
+\]
+for $m\ge2$, since at least one quadratic term is positive. Thus $\eps_m<12/(m+1)$. If $\eps_*(r)>\eps_{r+1}$, choose $m=r+1$ and $\lambda>\lambda_m$ with $2\lambda<\eps_*(r)$. Proposition~\ref{prop:segments} gives a counterexample of term diameter $m-1=r$ in that ball, a contradiction.
+
+For the limit, $\lambda_m<6/(m+1)$ and $0\le x-\log(1+x)\le x^2/2$ give
+\[
+ \log4=\frac{\lambda_m(m+1)}2+O(m\lambda_m^2)
+       =\frac{(m+1)\eps_m}{4}+O(1/m).
+\]
+This proves the asymptotic claim.
+\end{proof}
+

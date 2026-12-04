@@ -1,9 +1,14 @@
 Undecidability that survives every small change of the noise
-One cellular automaton on Z^3 and an open ball of its noisy versions that all
-read off the same undecidable set in their ordered stationary states, with an
-open quantum version
+One cellular automaton on Z^3 and an open ball with the same undecidable
+ordered stationary readout; quantum balls with fixed range, and with no common
+range bound under one exponential weight in support size
 Seth Douglas and Nidhal Mghirbi
-Version 2.0.0, December 2026
+Version 3.0.0, December 2026
+
+Theorem D gives the fixed-range ball about the original generator. Theorem F
+gives a ball with no common range bound for one exponential weight in support
+size, with a quasi-local extension. Classical cross resets obstruct every
+polynomial weight below quadratic and give a quadratic fixed-range ceiling.
 
 Build from this directory with an existing pdfLaTeX installation:
 python build.py

@@ -1,9 +1,9 @@
 {
-  "title": "Undecidability that survives every small change of the noise: one cellular automaton on Z^3 and an open ball of its noisy versions that all read off the same undecidable set in their ordered stationary states, with an open quantum version",
+  "title": "Undecidability that survives every small change of the noise: one cellular automaton on Z^3 and an open ball with the same undecidable ordered stationary readout; quantum balls with fixed range, and with no common range bound under one exponential weight in support size",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "2.0.0",
-  "publication_date": "2026-12-03",
+  "version": "3.0.0",
+  "publication_date": "2026-12-04",
   "creators": [
     {
       "name": "Douglas, Seth",
@@ -14,7 +14,7 @@
       "orcid": "0009-0005-6534-1118"
     }
   ],
-  "description": "Is undecidability in physics an artefact of fine-tuning? Known undecidable properties of lattice models hold for engineered interactions, and in one case an arbitrarily small perturbation makes the problem decidable. We show that in noisy dynamics an undecidable family of two-point probabilities can survive every small change of the dynamics. We fix one cellular automaton on the three-dimensional lattice: in each plane perpendicular to the third axis every site takes the majority of itself and its northern and eastern neighbours, as in Toom's model, and then a fixed one-dimensional automaton acts along the third coordinate, running a clocked computation behind a display frozen in time. Consider any translation-invariant, finite-range probabilistic cellular automaton that applies this rule with probability at least 1-ε at every site, with errors that may be biased and state-dependent; for small ε these include an open ball of kernels with all transition probabilities positive. Over its stationary translation-invariant states in which one symbol dominates every voting plane, the supremum of the probability of seeing symbols a and b at distance 4^n along the third axis is at least 3/8 if the n-th program never halts and below 3/16 if it halts. So deciding whether it exceeds 1/4 is equivalent to the halting problem at every automaton of the ball, with no boundary condition or prepared state. A Lindbladian version of a four-dimensional variant keeps the bound for halting programs under every translation-invariant finite-range perturbation that moves one local drift by less than a constant, and both bounds when any sufficiently small single-site Lindbladian is added at every site. The proofs use Toom's theorem, Kari's machine tiles and a stationarity identity for macroscopic observables. Whether the restriction to ordered states can be dropped is open.",
+  "description": "Is undecidability in physics an artefact of fine-tuning? We construct one noisy cellular automaton whose ordered stationary states carry the same undecidable family throughout an open ball of dynamics. On the three-dimensional lattice, each site votes in its plane and a fixed one-dimensional automaton computes behind a frozen display. For every sufficiently accurate translation-invariant probabilistic cellular automaton, with biased and state-dependent errors allowed, the supremum over ordered stationary states of the probability of reading a and b at distance 4^n is at least 3/8 if program n never halts and below 3/16 if it halts. Deciding whether it exceeds 1/4 is therefore equivalent to the halting problem at every kernel in a ball with all transition probabilities positive. A four-dimensional Lindbladian has the same margins on a ball whose interaction range is fixed before its radius, including entangling and non-additive changes. It also has a ball with no common range bound when each local term is priced by e^{mu|Y|} in its number of sites |Y|, for one exponent mu fixed by the material through a Toom stability modulus and not computed. For every weight |Y|^p with p<2, classical cross resets in arbitrarily small balls instead put every readout arbitrarily close to zero. These arguments do not settle the weights that are at least quadratic and below e^{mu|Y|}, such as e^{c|Y|} with c<mu. The proofs combine Toom stability, local quantum records and a stationarity identity for macroscopic observables. The ordered class refers to no boundary condition or prepared state; whether its restriction can be dropped is open.",
   "keywords": [
     "undecidability",
     "halting problem",
@@ -34,15 +34,15 @@
   "access_right": "open",
   "license": "cc-by-4.0",
   "language": "eng",
-  "notes": "Preprint. Version 2.0.0. Text: CC BY 4.0. Programs: MIT or Apache-2.0.\nPrevious version: 1.1.0 (10.5281/zenodo.24777786).",
+  "notes": "Preprint. Version 3.0.0. Text: CC BY 4.0. Programs: MIT or Apache-2.0.\nPrevious version: 2.0.0 (10.5281/zenodo.24798392).",
   "related_identifiers": [
     {
-      "identifier": "https://github.com/Apsiape/robust-undecidability/tree/v2.0.0",
+      "identifier": "https://github.com/Apsiape/robust-undecidability/tree/v3.0.0",
       "relation": "isSupplementTo",
       "scheme": "url"
     },
     {
-      "identifier": "10.5281/zenodo.24777786",
+      "identifier": "10.5281/zenodo.24798392",
       "relation": "isNewVersionOf",
       "scheme": "doi"
     },
@@ -82,12 +82,12 @@
       "scheme": "doi"
     },
     {
-      "identifier": "10.5281/zenodo.24147268",
+      "identifier": "10.5281/zenodo.24757892",
       "relation": "references",
       "scheme": "doi"
     },
     {
-      "identifier": "10.5281/zenodo.24757892",
+      "identifier": "10.5281/zenodo.24457163",
       "relation": "references",
       "scheme": "doi"
     }

@@ -1,0 +1,118 @@
+\subsection{Cross resets and a sharper fixed-range ceiling}\label{sec:crosses}
+
+Fern\'andez and Toom show how thin forced supports produce a macroscopic droplet for the synchronous north-east-centre rule \cite[Section~2, Example~1]{fernandeztoom}. The following asynchronous estimate uses two finite arms and prices their translates in the incident norm.
+
+\begin{proposition}[An obstruction below quadratic support weights]\label{prop:crosses}
+For every $1\le p<2$, $\eps>0$ and $\delta>0$, there is a translation-invariant finite-range Lindbladian $\mathscr L$ on the original site space with
+\[
+ \|\mathscr L-\mathscr L_0\|_{[p]}<\eps,
+ \qquad \psi(\Pi_\sa(0))<\delta
+\]
+for every stationary state $\psi$, including coherent states. Consequently $V_n(\mathscr L)<\delta$ for every $n$ and every tolerance $\gamma$, also when $\cA_\gamma(\mathscr L)$ is empty. The same conclusion holds for every real $p<2$.
+\end{proposition}
+
+\begin{proof}
+Choose a tile $\beta\in B$ with $\pi(\beta)=\sbb$, which exists by (T2) of Corollary~\ref{cor:tiling}. In each voting plane use all translates of the integer cross
+\[
+ \mathcal X_H=([-H,64H]\times\{0\})\cup(\{0\}\times[-H,64H]),
+ \qquad k_H=|\mathcal X_H|=130H+1.
+\]
+The two arms each have $65H+1$ sites and share the origin. Its sup-metric diameter is $65H$. At independent rate $\upsilon>0$ per four-dimensional translate, replace the whole support by the product basis state $(\beta,0)$. Thus these resets include the kill bits, whereas Proposition~\ref{prop:segments} leaves them alone. If $\mathcal R_{v+\mathcal X_H}$ is this replacement channel, set
+\[
+ \mathscr L_{H,\upsilon}=\mathscr L_0+
+       \upsilon\sum_v(\mathcal R_{v+\mathcal X_H}-\mathrm{id}).
+\]
+A channel minus identity is GKLS, by its Kraus operators. Exactly $k_H$ translates contain a fixed site, and the diamond distance of channels is at most two, so
+\begin{equation}\label{eq:cross-cost}
+ \|\mathscr L_{H,\upsilon}-\mathscr L_0\|_{[p]}
+                       \le2\upsilon k_H^{p+1}.
+\end{equation}
+The generator maps diagonal observables to diagonal observables in the Heisenberg picture. Thus its letter statistics from any quantum input are those of the classical clock process started from that input's computational-basis statistics. This follows first for the finite-volume channels and then for cylinder observables by Lemma~\ref{lem:cardinality-existence}. The perturbation is classical stochastic noise.
+
+A certified site in that clock process is one known to hold $\beta$. Two certified inputs to a vote certify its output, regardless of the third letter or the tie rule. Checks, kill resets and dephasing preserve letters; additional cross resets write $\beta$ and can only help the binary comparison below.
+
+Observe the origin at time $9H$. There are $H^2$ reset centres $(i,j)$, $1\le i,j\le H$, in its voting plane. During $[0,H]$ they give total opportunity $H^3$, so the probability that none rings is $e^{-\upsilon H^3}$. If one rings, choose the earliest by inspecting only reset clocks. Its age at observation is between $8H$ and $9H$. Conditional on those clocks, the native vote clocks remain independent Poisson processes of rate one. Relative to the chosen centre, certify its whole cross immediately, give no other sites a certificate, and thereafter use only the native vote clocks and binary NEC majority. This process is a pathwise lower bound for the actual indicator of $\beta$, uniformly in the initial measured law and other resets. The origin is the relative target $(-i,-j)$ in $[-H,0]^2$.
+
+\emph{Persistence of the sides.} A horizontal arm site remains certified while its eastern neighbour is certified, since its centre and eastern vote inputs both hold one. A first loss at any site of $[-H,0]\times\{0\}$ must therefore trace eastward to the end of the arm. In particular it requires rings at $64H,64H-1,\ldots,0$ in that order. The earliest possible completion is the sum of $64H+1$ independent mean-one exponential waits. If that sum is $G$, then
+\[
+ \Prob[G\le9H]\le e^{9H}\E e^{-G}
+                         =e^{9H}2^{-(64H+1)}.
+\]
+The vertical arm gives the same estimate with north replacing east. A union bound, slightly enlarged, bounds loss of either side of the southwest square by $2e^{9H}2^{-64H}$.
+
+\emph{Filling behind the sides.} As an auxiliary process pin the north and east sides of $[-H,0]^2$ and start its interior at zero. A site certifies at its first vote after both its northern and eastern predecessors certify, and then remains certified. On the side-persistence event, induction on rings bounds this growth by the actual certificates. A target's certification time is the maximum, over directed paths to a pinned side, of sums of waiting times at their interior sites. The predecessor time of a site depends only on strictly northeast clocks. Ordering sites by decreasing coordinate sum proves that these waits are independent mean-one exponentials, as in the advancing-direction calculation of Lemma~\ref{lem:T}. There are at most $2^{2H}$ paths: their stopped direction words are prefix-free and have length at most $2H$. Each path has at most $2H$ waits. The exponential moment at $1/2$ therefore bounds failure by age $8H$ by
+\[
+                 2^{2H}2^{2H}e^{-4H}
+                          =e^{-(4-2\log4)H}.
+\]
+Once certified, the target remains so through observation on the side-persistence event. The two failure estimates combine by a union bound.
+
+Consequently, uniformly in the quantum input,
+\begin{equation}\label{eq:cross-bound}
+ \Prob[\text{read }\sa\text{ at }0\text{ after }9H]
+ \le e^{-\upsilon H^3}+t_H,\qquad
+ t_H=2e^{-(64\log2-9)H}+e^{-(4-2\log4)H}.
+\end{equation}
+Take $\upsilon=\eps/(4k_H^{p+1})$. Equation~\eqref{eq:cross-cost} is at most $\eps/2<\eps$, and the right side becomes
+\begin{equation}\label{eq:cross-BH}
+ B_H=\exp\!\left[-\frac{\eps H^3}{4(130H+1)^{p+1}}\right]+t_H.
+\end{equation}
+Both tail exponents are positive, and the opportunity exponent is asymptotic to $\eps H^{2-p}/(4\cdot130^{p+1})$, so $B_H\to0$ for $1\le p<2$.
+
+By Lemma~\ref{lem:cardinality-existence}, every locally stationary state of this finite-range generator is invariant under its evolution. Applying \eqref{eq:cross-bound} in such a state proves $\psi(\Pi_\sa(0))\le B_H$. The two-site readout projector is bounded by $\Pi_\sa(0)$. Choose $H$ with $B_H<\delta$. Taking the supremum over any ordered class gives the assertion, including the empty class by its zero-supremum convention. For $p<1$, use the construction at $p=1$, since $|Y|^p\le|Y|$ and hence $\|\cdot\|_{[p]}\le\|\cdot\|_{[1]}$. This proves the final assertion.
+\end{proof}
+
+\begin{corollary}[A quadratic ceiling for the fixed-range radius]\label{cor:cross-ceiling}
+Let $\eps_*(r)$ have exactly the threshold-$1/4$ meaning of Corollary~\ref{cor:range-ceiling}. For an integer $r\ge\operatorname{rng}(\mathscr L_0)$ with $H=\lfloor r/65\rfloor\ge2$, set
+\[
+ C_H=\frac{2(130H+1)}{H^3}
+                       \log\frac1{1/4-t_H}.
+\]
+Then $\eps_*(r)\le C_H$, and
+\[
+ C_H\sim\frac{260\log4\cdot65^2}{r^2}
+              \simeq\frac{1.52\times10^6}{r^2}.
+\]
+For every integer $r\ge274{,}755$ it sharpens the segment ceiling:
+\[
+             C_H<\frac{4\log4}{r+2}<\eps_{r+1}.
+\]
+\end{corollary}
+
+\begin{proof}
+First $t_H<1/4$ for $H\ge2$. Integrating the geometric series gives $\log2=2\sum_{j\ge0}((2j+1)3^{2j+1})^{-1}$. Keeping two terms below and bounding $2j+1\ge3$ in the tail above gives $11/16<\log2<7/10$. Thus $64\log2-9>35$ and $4-2\log4>6/5$, so $t_H\le2e^{-70}+e^{-12/5}<1/4$; the last inequality follows from $e^{12/5}>8$ by the first four terms of its exponential series, and $2e^{-70}<1/16$. The cross has diameter $65H\le r$. In the unweighted incident norm its rate $\upsilon$ costs at most $2\upsilon(130H+1)$. If a radius $\eps>C_H$ had the stability property, choose
+\[
+ H^{-3}\log\frac1{1/4-t_H}<\upsilon
+                          <\frac{\eps}{2(130H+1)}.
+\]
+Equation~\eqref{eq:cross-bound} then puts every readout below $1/4$ in that radius, contradicting its property for nonhalting inputs. This proves $\eps_*(r)\le C_H$. Since $t_H\to0$ and $H/r\to1/65$, the displayed asymptotic follows directly.
+
+We prove the comparison on whole integer blocks of $r$. For $H\ge20$, the two tail exponents exceed $35$ and $1$, respectively, giving $t_H<3e^{-H}<1/(16H^3)$. To see the last inequality, $e^H>2^H$ and $2^{20}>48\cdot20^3$; the ratio $2^H/H^3$ increases for integers $H\ge20$. Hence, using $-\log(1-x)\le2x$ for $0\le x\le1/2$,
+\[
+ \log\frac1{1/4-t_H}
+ =\log4-\log(1-4t_H)
+ <\log4+\frac1{2H^3}
+ <\log4(1+H^{-3}).
+\]
+For $H\ge4227$, put
+\[
+ A_H=\frac{(130H+1)(65H+66)}2
+                  =4225H^2+\frac{8645}{2}H+33.
+\]
+Then $H^3>A_H+1$: subtracting the right side, and using $H-4225\ge2$, bounds the difference below by $H(2H-8645/2)-34>0$. In particular $A_H(1+H^{-3})<A_H+1<H^3$. For every integer in the entire block $65H\le r\le65H+64$, we have $r+2\le65H+66$, and these inequalities imply
+\[
+ \frac{C_H(r+2)}{4\log4}
+       <\frac{A_H(1+H^{-3})}{H^3}<1.
+\]
+The condition $r\ge274{,}755=65\cdot4227$ ensures $H\ge4227$, proving the first strict comparison at every integer $r$ in question. Finally, at the segment root of Corollary~\ref{cor:range-ceiling}, $\log(1+x)<x$ gives
+\[
+ \log4<\frac{\lambda_{r+1}(r+2)}2
+                    =\frac{\eps_{r+1}(r+2)}4.
+\]
+This proves the second strict comparison.
+\end{proof}
+
+\paragraph{Scope of the weighted arguments.}
+Theorem~\ref{thm:F} gives a ball with no common range bound at $w(k)=e^{\mu k}$ for its one material-dependent exponent $\mu$, and therefore at every weight at least that large by monotonicity of the infimal norms. Proposition~\ref{prop:crosses} rules out such a ball at $w(k)=k^p$ for every $p<2$, including the unweighted norm. The arguments here do not settle the weights that are at least quadratic and below $e^{\mu k}$, in particular $k^p$ for every $p\ge2$, starting with $p=2$, and $e^{ck}$ for every $0<c<\mu$. The exponent $\mu$ in \eqref{eq:exponential-mu} is specified through the Toom modulus of the coarse vote and is not computed. The crosses' opportunity exponent $\eps H^3/(4(130H+1)^{p+1})$ stays bounded at $p=2$; the joint estimate used for stability is proved only with the weight $e^{\mu|Y|}$.
+
+Theorems~\ref{thm:A} and~\ref{thm:B} allow all finite PCA ranges: conditional independence of site updates couples their faults inside independent Bernoulli sets (Section~\ref{sec:nonhalting}), so an $m$-site simultaneous fault costs $\eps^m$. The cross and segment perturbations instead price correlated classical stochastic updates.

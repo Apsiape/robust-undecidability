@@ -1,0 +1,24 @@
+Here $\mathscr L_0$ is the four-dimensional material of Section~\ref{sec:quantum}, and $W$ is its tiling-check window. The value $V_n(\mathscr L)$ is the supremum, over translation-invariant stationary states of the tested generator whose computational-basis statistics almost surely have a letter of frequency at least $1-\gamma$ and kill bits of frequency at most $\gamma$ in every voting plane, of the probability of reading $\sa$ at the origin and $\sbb$ at $4^n\be_3$. Put $\gamma_*=1/(12|W|)$ as in Theorem~\ref{thm:A}; $\cN$ and $\cH$ denote nonhalting and halting programs. The incident norm takes the infimum of $\sup_x\sum_{Y\ni x}\|G_Y\|_\diamond$ over translation-invariant Hermiticity-preserving decompositions with $G_Y^*(1)=0$; $\|\cdot\|_\mu$ inserts the weight $e^{\mu|Y|}$, pricing the number of sites rather than diameter; $\operatorname{rng}$ is the largest sup-metric diameter of the terms (Definitions~\ref{def:incident} and~\ref{def:weighted-incident}).
+
+Fixing the interaction range gives a ball in the unweighted norm.
+\setcounter{mainthm}{3}
+\begin{mainthm}[A quantum ball, with range fixed before radius]\label{thm:D}
+For every fixed $r_0\ge\operatorname{rng}(\mathscr L_0)$ and every $\gamma\in(0,\gamma_*]$, there is $\eps(r_0,\gamma)>0$ such that every translation-invariant Lindbladian $\mathscr L$ on the site space of $\mathscr L_0$, of range at most $r_0$, with $\|\mathscr L-\mathscr L_0\|_{\mathrm{inc}}<\eps(r_0,\gamma)$ satisfies
+\[
+ V_n(\mathscr L)\ge\tfrac38\ (n\in\cN),\qquad
+ V_n(\mathscr L)\le\tfrac18+2\gamma<\tfrac3{16}\ (n\in\cH).
+\]
+Thus $\{n:V_n(\mathscr L)>\frac14\}=\cN$ throughout this fixed-range ball, including entangling and non-additive changes.
+\end{mainthm}
+
+One exponential weight in support size also permits a ball with no common range bound.
+\setcounter{mainthm}{5}
+\begin{mainthm}[An exponential support weight, with no common range bound]\label{thm:F}
+There is one $\mu>0$, fixed by the material through the Toom modulus of its coarse vote, such that for every $\gamma\in(0,\gamma_*]$ there is $\eps_\mu(\gamma)>0$ with the following property. Every translation-invariant finite-range Lindbladian $\mathscr L$ on the site space of $\mathscr L_0$, of any range, with $\|\mathscr L-\mathscr L_0\|_\mu<\eps_\mu(\gamma)$ satisfies
+\[
+ V_n(\mathscr L)\ge\tfrac38\ (n\in\cN),\qquad
+ V_n(\mathscr L)\le\tfrac18+2\gamma<\tfrac3{16}\ (n\in\cH).
+\]
+Hence $\{n:V_n(\mathscr L)>\frac14\}=\cN$ on this ball. The exponent is specified in \eqref{eq:exponential-mu} and is not computed.
+\end{mainthm}
+\setcounter{mainthm}{0}

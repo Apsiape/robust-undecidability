@@ -1,0 +1,110 @@
+\subsection{An independent proof at buffered centres}\label{sec:buffered}
+
+\begin{theorem}[Buffered-centre balls]\label{thm:buffered}
+Fix $r_0\ge\operatorname{rng}(\mathscr L_0)$ and $0<\gamma\le\gamma_*$. Add to $\mathscr L_0$ a clock of rate $c>0$ that completely depolarizes the full site space on every translate of every nonempty support shape of diameter at most $r_0$. For every sufficiently small $c>0$, the resulting centre $\mathscr L_*$ has a positive incident-norm radius $\eps_{\mathrm{buf}}>0$ such that every translation-invariant $\mathscr L$ of range at most $r_0$ in that ball satisfies the two margins of Theorem~\ref{thm:D}. These balls never contain $\mathscr L_0$.
+\end{theorem}
+
+\begin{proof}
+\subsubsection*{A ball of generators with a common set of clock rates}
+
+Let $\mathcal S$ contain one representative of each translation class of nonempty supports of diameter at most $r_0$. There are finitely many shapes. Write $b=\sum_{Y\in\mathcal S}|Y|$. This is the number of translated support clocks incident on a specified site when there is one clock per translate of every shape. Set $d_Y=\dim\mathcal H_Y$, $d_*=\max_Y d_Y$, and let $\mathcal D_Y(\sigma)={\rm Tr}(\sigma)\,I_Y/d_Y$. For $c>0$ to be chosen, use the center
+\begin{equation}
+ \mathscr L_* =\mathscr L_0+c\sum_{Y\in\mathcal S,v}(\mathcal D_{v+Y}-{\rm id}).
+ \label{eq:buffer-1}
+\end{equation}
+It has range at most $r_0$ and costs at most $2cb$ in incident norm relative to $\mathscr L_0$.
+
+\emph{The infimum norm.} Consider the real vector space of local tables, one Hermiticity-preserving, trace-annihilating map $H_Y$ per shape, and the linear map taking their translated sum to its action on local observables. Its image is finite dimensional. Subtracting two local generator tables and collecting translates shows that the image contains every difference of range-$r_0$ Lindbladians. The tables are required to satisfy $H_Y^*(1)=0$, as in Definition~\ref{def:incident}. 
+
+Choose a linear right inverse on the image, for instance by taking a complement to the kernel of the table map. Finite dimensionality gives a constant $M_{r_0}<\infty$ for which the representative of every difference $H$ obeys
+\begin{equation}
+     \max_{Y\in\mathcal S}\|H_Y\|_\diamond\le M_{r_0}\|H\|_{\rm inc}.
+ \label{eq:buffer-2}
+\end{equation}
+This is norm equivalence on the \emph{space of generator actions}. It does not require the minimizing representation to be the jump representation, or even the infimum to be attained. The infimum may run over decompositions of any range: by \eqref{eq:incident-action}, $\|H^*A\|\le|\operatorname{supp}A|\,\|A\|\,\|H\|_{\rm inc}$, so $\|\cdot\|_{\rm inc}$ is a norm on this finite-dimensional space.
+
+For $H=\mathscr L-\mathscr L_*$ choose its representative \eqref{eq:buffer-2} and define
+\begin{equation}
+   C_Y=\mathcal D_Y+H_Y/c,\qquad
+   \mathscr L=\mathscr L_0+c\sum_{Y\in\mathcal S,v}(C_{v+Y}-{\rm id}).                  \label{eq:buffer-3}
+\end{equation}
+Take $0<\eps_{\mathrm{buf}}<c/(M_{r_0} d_*^2)$, increasing $M_{r_0}$ to at least one. Use the normalized Choi matrix $\operatorname{Ch}(\mathcal M)=(\mathcal M\otimes{\rm id})(|\Omega\rangle\langle\Omega|)$ for a normalized maximally entangled vector. Then $\operatorname{Ch}(\mathcal D_Y)=I/d_Y^2$ and $\|\operatorname{Ch}(H_Y)\|_{\rm op}\le\|\operatorname{Ch}(H_Y)\|_1\le\|H_Y\|_\diamond$. Thus $\operatorname{Ch}(C_Y)>0$. Each $C_Y$ is trace preserving as $H_Y$ is trace annihilating, so it is a channel by \cite[Theorems~2.22 and~2.26]{watrous}. Equation \eqref{eq:buffer-3} is exact on the whole ball, including for signed differences from changing a rate or rotating a native jump. The ideal terms of $\mathscr L_0$ plus the independent clocks of rate $c$ applying the $C_Y$'s generate exactly $\mathscr L$.
+
+The incident rate of these extra clocks is $a=cb$. For the kill projector $\mathsf K_v$, ${\rm dev}(\mathscr L)=\|(\mathscr L-\mathscr L_0)^*\mathsf K_v\|\le2a$, since only incident channels contribute and each adjoint is a unital contraction. Both $\eps_{\mathrm{buf}}$ and the drift bound are independent of the program and of the generator selected within the ball.
+
+\subsubsection*{Certifying letters and kill bits along a quantum evolution}
+
+Fix an allowed tiling $x$ of the transverse planes, and start the quantum system in its plane-constant basis lift with every kill bit zero. Use independent Poisson clocks for the votes, checks, kill resets, dephasings and channels in \eqref{eq:buffer-3}. The following classical processes depend only on those clocks. They may start with both flags zero, or with any flags that cover the initial errors.
+
+\noindent $E(v)=1$ means the letter at $v=(p;u)$ is suspect. A fault clock marks every site of its footprint. A vote at $v$ replaces $E(v)$ by the Boolean majority of the three pre-vote flags at $v,v+e_1,v+e_2$. All other ideal events leave $E$ alone.
+\noindent $J(v)=1$ means the kill bit at $v$ is suspect. A fault clock sets $J=1$ on its footprint. A kill reset sets $J(v)=0$. A check at $v$ sets $J(v)=1$ if any of its $3|W|$ input letter flags is one, and otherwise leaves $J(v)$ alone.
+
+\emph{Support invariant.} Given the clocks and $x$, a computational-basis measurement has probability one of finding letter $x(u)$ at every $E(v)=0$ and kill bit zero at every $J(v)=0$. This holds jointly on each finite set. In finite volume it is an induction on channel applications. A positive state giving probability one to commuting projections is supported on their common range. A fault channel on $Y$ preserves every certified projection outside $Y$, even on a state entangled across its boundary. The footprint becomes suspect at that event. At a vote with new flag zero, two of the three measured letters equal the same $x(u)$ with certainty, so every measurement outcome of nonzero probability writes that letter. At a check with clean inputs, the entire majority pattern is the allowed pattern of $x$, so the check cannot set a clean kill bit. Every other ideal update preserves the specified clean registers or explicitly clears a kill bit. These arguments apply with any exterior reference. Conditioning on a product of measurement reports is unnecessary.
+
+The infinite-lattice clock construction is valid on any fixed finite time interval. Tracing the dependencies of finitely many tested sites backwards, the total incident clock rate is bounded by a constant times the current number of sites and a ring adds at most a fixed number. The resulting exploration is nonexplosive by comparison with a linear birth process. The vacuum outside a finite simulation box can equally be removed by increasing the box around the finite dependency set. Conditional local output laws agree under restriction, and averaging the clocks yields the finite-range Lindblad evolution. In particular the joint support statements apply in infinite volume.
+
+\subsubsection*{Sparse errors for simultaneous finite-footprint marks}
+
+For this section start $E$ at zero. A plane has ordinary independent rate-one vote clocks and simultaneous forced-one marks from every fault footprint meeting it. For fixed $r_0$ we prove
+\begin{equation}
+ \lim_{c\downarrow0}\ \sup_{t\ge0,v}\Pr[E_t(v)=1]=0.                   \label{eq:buffer-4}
+\end{equation}
+All planes have the same marginal law. Cross-plane independence is unnecessary.
+
+Use the \emph{clock-only tests} in the proof of Lemma~\ref{lem:T}, taking its block side $H=h$. For this side $h$, the voting squares $C(g)$, $g\in\mathbb Z^2$, partition a plane. The test window $U_g$ is a square of $(2D+1)^2$ blocks with $D=256$, and a time slab has length $T=12h$. Inside $U_g$, the three tests use vote clocks, no faults, and exterior boundary fixed to one. They start clean on the respective predecessor shapes and suspect elsewhere. The probability that any test fails is at most
+\[
+ b_h=h^2e^{-(6-3\log4)h}+3h^2\,2^{-Dh}\longrightarrow0 .
+\]
+These are the tests and estimates already proved in Lemma~\ref{lem:T}. They use only the ideal vote clocks. Their predecessor rule $\Phi$ for bad blocks is independent of $h$, and its Boolean complement is a monotone eroder. For clarity, the three coarse predecessor sets in $[-D,D]^2$ are $s_1\ge0$, $s_2\ge0$, and $s_1+s_2\le-1$ in the orientation of that lemma. The bad-block update is the AND, over those sets, of the OR of predecessor flags. For a finite nonempty bad set the sum of maxima of $g_1,g_2,-g_1-g_2$ decreases at least one on every nonempty update, which proves erosion.
+
+In slab $j$ call $(g,j)$ bad if a clock test fails or any fault clock hits $U_g$ within the slab. Its probability is bounded by
+\begin{equation}
+        u_h(c)=b_h+a\,|U_g|\,T,\qquad |U_g|=(2D+1)^2h^2.                \label{eq:buffer-5}
+\end{equation}
+The second term sums the incident rate over the sites of the window. Let $\Xi_j(g)$ record any set flag in $C(g)$ at time $jT$. With all three tests passing and no fault hitting the window, the usual monotone comparison with the all-suspect exterior gives $\Xi_{j+1}(g)\le\Phi(\Xi_j)(g)$. This implication is pathwise for any history beyond the window. At a bad block use the upper bound one.
+
+Choose an integer $s_{r_0}$ bounding the in-plane coordinate span of any footprint. Colour block indices by both coordinates modulo $m=2D+3+s_{r_0}$. At any fixed slab two distinct same-colour test windows are separated by more than $s_{r_0}$ lattice spacings. No fault clock can hit both windows and their vote clocks are disjoint. Different slabs use independent increments, including when the same clock can hit both spatial windows. For a fixed plane and any finite set $F$ of block-slab points, a largest colour class contains at least $|F|/m^2$ points with mutually independent badness tests. Thus, when $u_h(c)<1$,
+\begin{equation}
+        \Pr[\text{all points of }F\text{ are bad}]
+                \le u_h(c)^{|F|/m^2}.                                   \label{eq:buffer-6}
+\end{equation}
+The exponent is independent of $h$, the number of time slabs, the generator in the ball and the tiling.
+
+Start the coarse comparison at zero and apply the update $\Phi$ with a forced one on the bad set. It dominates $\Xi$ by induction. Theorem~\ref{thm:toom}(c) applied to its complement bounds the bad-site probability at all slab endpoints by $\rho_\Gamma(u_h(c)^{1/m^2})$, where $\rho_\Gamma(s)\to0$ as $s\downarrow0$. Given any desired density $\rho>0$, choose $h$ sufficiently large and then $c>0$ sufficiently small in \eqref{eq:buffer-5}. This makes the endpoint bound at most $\rho$. The continuous-time law started from all zero is increasing in time in stochastic order by the graphical monotone coupling. Every time is bounded by a later slab endpoint, proving \eqref{eq:buffer-4}.
+
+\subsubsection*{A stationary quantum witness}
+
+Use clocks on the entire time line. Start the letter flags at zero at time $-s$ and take the increasing pointwise limit at time $t$ as $s\to\infty$. The limit is a stationary solution $E_t$, measurable in the clock past, with mean at most $\rho$ by \eqref{eq:buffer-4}. Monotonicity and the finite-time dependency construction identify its local update rule. For $J_t(v)$, look back to the last ideal kill reset at $v$. Set the flag if there has been an incident fault since then, or a check at $v$ since then with a suspect input at that check. This defines the stationary kill flag with the update rule of the support invariant above. Its mean obeys
+\begin{equation}
+                     {\mathbb E} J_t(v)\le a+3|W|\rho .                  \label{eq:buffer-7}
+\end{equation}
+Indeed, the elapsed time since the last clear has exponential law of mean one, independent of fault clocks, vote clocks and check clocks. The letter field does not use check or clear clocks. The expected number of incident faults since the clear is $a$, and the expected number of checks since the clear that see any suspect input is at most $3|W|\rho$, by stationarity and independence of the check clock. The probability of any such event is bounded by their expected count.
+
+The joint flag field, viewed in any fixed plane at any fixed time, is an equivariant measurable function of the independent clock histories. Grouping every transverse coordinate, clock type and time history into the column at its in-plane coordinate presents the driving field as a Bernoulli shift under in-plane translations. Columns are independent and identically distributed. Thus the joint field is ergodic under in-plane translations. Its square-average letter and kill flag densities are almost surely at most $\rho$ and $a+3|W|\rho$ in \emph{every} plane, by the spatial ergodic theorem and countability. This inference concerns the flag marginal alone.
+
+Choose
+\[
+       0<\rho\le \min\{1/16,\gamma/(12|W|)\}.
+\]
+Choose $c>0$ using \eqref{eq:buffer-4}, decreasing it also to ensure $a=cb\le\gamma/4$. Now \eqref{eq:buffer-7} is at most $\gamma/2$, and $2a\le\gamma/2<3/4-2\gamma$ is within Theorem~\ref{thm:C-full}'s drift range. Choose $\eps_{\mathrm{buf}}$ as in the clock representation above only \emph{after} $c$.
+
+Fix a nonhalting $n$. Take an allowed tiling with the $n$-stripe readout given by (T2) of Corollary~\ref{cor:tiling}. Average its transverse translates over increasing squares and take a weak limit $\mu_n$ on the tiling shift. This is translation invariant, and the reference event $\sa$ at the origin and $\sbb$ at $4^n\be_3$ has probability $1/2$ by the stripe period. Draw $x$ from this law independently of the clocks. Start the physical system in its lift at time zero, with zero kill bits, and use the stationary flags throughout. At time zero the support invariant holds also with these flags, since even their suspect sites start correct. The averaged physical state $\psi_t$ is translation invariant.
+
+At each time $t$ retain the joint classical law of $(x,E_t,J_t,\zeta_t)$, where $\zeta_t$ denotes one final computational-basis measurement. The proof uses the one-time measurement law at each chosen terminal date. Take Cesàro averages jointly of these laws and the quantum states $\psi_t$. Compactness gives a common subsequential limit, with quantum marginal $\psi$ and classical law $\nu$. The $\zeta$ marginal is the computational-basis law of $\psi$, by testing finite cylinder projectors. For local $A$,
+\[
+ \left|\frac1{\mathcal T}\int_0^{\mathcal T}\psi_t(\mathscr L^* A)\,dt\right|
+       =|\psi_{\mathcal T}(A)-\psi_0(A)|/\mathcal T \le 2\|A\|/\mathcal T .
+\]
+Thus $\psi$ is stationary and translation invariant. The marginal of $(E,J)$ in $\nu$ is exactly the stationary flag law, since it was the same at all times. Each cylinder violation of the support invariant had zero probability and therefore still does. Taking the countable intersection over sites, the measured letters differ from the plane-constant $x$ only on $E$, and kill bits one occur only on $J$. Their upper densities give the required bounds in every plane. The frequencies themselves exist by the spatial ergodic theorem for the translation-invariant measurement law, including when that law is a mixture. Consequently $\psi\in\cA_\gamma(\mathscr L)$.
+
+The $x$ marginal is still $\mu_n$. Losing its reference readout requires at least one suspect letter at the two sites, so
+\[
+ \psi\!\left(\Pi_\sa(0)\Pi_\sbb(4^n \be_3)\right)
+          \ge \tfrac12-2\rho\ge\tfrac38 .
+\]
+For halting $n$, Theorem~\ref{thm:C-full} and the drift bound above give $V_n(\mathscr L)<3/16$. The same two bounds hold throughout the ball.
+
+Finally, these balls exclude $\mathscr L_0$. For a traceless one-site observable $P$ with $\|P\|=1$, every incident depolarizing clock sends $P$ to zero, so $(\mathscr L_*-\mathscr L_0)^*P=-cbP$. Equation~\eqref{eq:incident-action} gives $\|\mathscr L_*-\mathscr L_0\|_{\rm inc}\ge cb$, in particular at least $cb/2$. Choose the radius also below $cb/2$, in addition to $c/(M_{r_0}d_*^2)$. This choice leaves a positive radius and excludes $\mathscr L_0$. Since $\|\mathscr L_*-\mathscr L_0\|_{\rm inc}\le2cb$, sending $c$ to zero makes the centres arbitrarily close to $\mathscr L_0$. The original centre is covered by Theorem~\ref{thm:D-full}.
+
+
+\end{proof}
